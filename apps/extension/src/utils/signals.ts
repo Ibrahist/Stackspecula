@@ -4,7 +4,7 @@ import { FINGERPRINT_CATEGORIES, getFingerprints } from '@webnaxx/fingerprints'
 import type { DomRuleQuery, ExtensionSettings, TabNetworkBuffer } from '../types/messages.js'
 
 export const DEFAULT_SETTINGS: ExtensionSettings = {
-  theme: 'dark',
+  theme: 'light',
   enabledCategories: [...FINGERPRINT_CATEGORIES],
   ignoredHosts: [],
   enableDeepProbes: false,
