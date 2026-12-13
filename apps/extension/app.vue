@@ -1,10 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
   <div
-    :data-theme="store.theme"
-    class="min-h-screen bg-wnx-bg text-wnx-text font-sans transition-colors duration-150"
+    class="min-h-screen w-full overflow-x-hidden bg-slate-100/90 text-wnx-text font-sans sm:px-4 md:px-6"
   >
-    <NuxtPage />
+    <div
+      class="min-h-screen w-full max-w-6xl mx-auto bg-wnx-bg sm:shadow-wnx-md sm:border-x border-wnx-border/80 flex flex-col"
+    >
+      <NuxtPage />
+    </div>
   </div>
 </template>
 
