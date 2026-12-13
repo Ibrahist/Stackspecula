@@ -32,12 +32,12 @@ async function getBrowserApi() {
 
 export const useExtensionStore = defineStore('extension', {
   state: () => ({
-    theme: 'dark' as ThemeMode,
+    theme: 'light' as ThemeMode,
     hydrated: false,
     scanning: false,
     hasHostPermission: false,
     settings: {
-      theme: 'dark',
+      theme: 'light',
       enabledCategories: [...FINGERPRINT_CATEGORIES],
       ignoredHosts: [],
       enableDeepProbes: false,
@@ -69,8 +69,8 @@ export const useExtensionStore = defineStore('extension', {
             type: 'WEBNAXX_GET_SETTINGS',
           } satisfies ExtensionMessage)) as ExtensionSettings | undefined
           if (loaded && typeof loaded === 'object') {
-            this.settings = loaded
-            this.theme = loaded.theme
+            this.settings = { ...loaded, theme: 'light' }
+            this.theme = 'light'
           }
         } catch {
           // Fallback to direct storage read
@@ -78,15 +78,12 @@ export const useExtensionStore = defineStore('extension', {
       }
 
       if (api?.storage?.local) {
-        const stored = await api.storage.local.get([SETTINGS_KEY, 'webnaxx_theme'])
+        const stored = await api.storage.local.get([SETTINGS_KEY])
         const s = stored[SETTINGS_KEY] as Partial<ExtensionSettings> | undefined
         if (s) {
-          this.settings = { ...this.settings, ...s }
+          this.settings = { ...this.settings, ...s, theme: 'light' }
         }
-        if (stored.webnaxx_theme === 'light' || stored.webnaxx_theme === 'dark') {
-          this.theme = stored.webnaxx_theme
-          this.settings.theme = stored.webnaxx_theme
-        }
+        this.theme = 'light'
       }
 
       await this.checkHostPermission()
@@ -99,8 +96,8 @@ export const useExtensionStore = defineStore('extension', {
 
     async updateSettings(patch: Partial<ExtensionSettings>) {
       const plainPatch = JSON.parse(JSON.stringify(patch)) as Partial<ExtensionSettings>
-      this.settings = { ...this.settings, ...plainPatch }
-      if (plainPatch.theme) this.theme = plainPatch.theme
+      this.settings = { ...this.settings, ...plainPatch, theme: 'light' }
+      this.theme = 'light'
 
       const api = await getBrowserApi()
       if (api?.runtime?.sendMessage) {
@@ -109,7 +106,7 @@ export const useExtensionStore = defineStore('extension', {
             type: 'WEBNAXX_SET_SETTINGS',
             patch: plainPatch,
           } satisfies ExtensionMessage)) as ExtensionSettings | undefined
-          if (saved) this.settings = saved
+          if (saved) this.settings = { ...saved, theme: 'light' }
         } catch {
           // Fallback below
         }
@@ -118,14 +115,9 @@ export const useExtensionStore = defineStore('extension', {
       if (api?.storage?.local) {
         await api.storage.local.set({
           [SETTINGS_KEY]: JSON.parse(JSON.stringify(this.settings)),
-          webnaxx_theme: this.theme,
+          webnaxx_theme: 'light',
         })
       }
-    },
-
-    async toggleTheme() {
-      const next: ThemeMode = this.theme === 'dark' ? 'light' : 'dark'
-      await this.updateSettings({ theme: next })
     },
 
     async checkHostPermission() {
