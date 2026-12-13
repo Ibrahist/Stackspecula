@@ -20,7 +20,7 @@ export function createManifest(target, version) {
     },
     action: {
       default_title: 'Webnaxx',
-      default_popup: 'index.html',
+      default_popup: 'index.html#/popup',
       default_icon: {
         16: 'icons/icon-16.png',
         32: 'icons/icon-32.png',
