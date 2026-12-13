@@ -1,13 +1,9 @@
 {
   "nav": {
+    "home": "Home",
     "popup": "Popup",
-    "about": "About",
     "options": "Options",
-    "light": "Light",
-    "dark": "Dark",
-    "primaryNav": "Primary pages",
-    "switchToLight": "Switch to light theme",
-    "switchToDark": "Switch to dark theme"
+    "primaryNav": "Primary pages"
   },
   "popup": {
     "activeTab": "Active Tab",
@@ -89,8 +85,6 @@
   "options": {
     "title": "Webnaxx Settings",
     "subtitle": "Local-first extension configuration",
-    "appearance": "Appearance",
-    "themeDesc": "Switch between high-contrast Dark (default) and Light themes.",
     "categoriesTitle": "Enabled Categories",
     "categoriesDesc": "Choose which detection categories appear in scan results.",
     "enableAll": "Enable All",
