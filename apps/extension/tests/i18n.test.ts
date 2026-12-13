@@ -19,9 +19,10 @@ describe('English UI messages', () => {
 
   it('resolves all popup status messages, nav labels, and options labels', () => {
     const keys = [
+      'nav.home',
+      'nav.popup',
+      'nav.options',
       'nav.primaryNav',
-      'nav.switchToLight',
-      'nav.switchToDark',
       'options.uploadCustomLabel',
       'options.customJsonLabel',
       'popup.loading',
