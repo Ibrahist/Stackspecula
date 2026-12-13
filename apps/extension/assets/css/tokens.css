@@ -34,34 +34,34 @@
 
 :root {
   /* Core brand palette */
-  --wnx-black: #0a0a0a;
-  --wnx-surface-1: #141414;
-  --wnx-surface-2: #1f1f1f;
+  --wnx-black: #0f172a;
+  --wnx-surface-1: #f8fafc;
+  --wnx-surface-2: #ffffff;
   --wnx-blue: #2563eb;
   --wnx-blue-hover: #1d4ed8;
   --wnx-blue-light: #60a5fa;
   --wnx-yellow: #facc15;
   --wnx-yellow-hover: #eab308;
   --wnx-white: #ffffff;
-  --wnx-neutral-100: #f5f5f5;
+  --wnx-neutral-100: #f8fafc;
 
-  /* Semantic tokens: Dark theme (default) */
-  --wnx-bg: var(--wnx-black);
-  --wnx-surface: var(--wnx-surface-1);
-  --wnx-surface-elevated: var(--wnx-surface-2);
-  --wnx-border: #2a2a2a;
-  --wnx-text: var(--wnx-white);
-  --wnx-text-muted: #a3a3a3;
-  --wnx-link: var(--wnx-blue-light);
-  --wnx-primary: var(--wnx-blue);
-  --wnx-primary-hover: var(--wnx-blue-hover);
-  --wnx-primary-text: var(--wnx-white);
-  --wnx-accent: var(--wnx-yellow);
-  --wnx-accent-hover: var(--wnx-yellow-hover);
-  --wnx-accent-text: var(--wnx-black);
-  --wnx-focus-ring: var(--wnx-yellow);
-  --wnx-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
-  --wnx-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.55);
+  /* Semantic tokens: Crisp Light Theme */
+  --wnx-bg: #ffffff;
+  --wnx-surface: #f8fafc;
+  --wnx-surface-elevated: #ffffff;
+  --wnx-border: #e2e8f0;
+  --wnx-text: #0f172a;
+  --wnx-text-muted: #475569;
+  --wnx-link: #2563eb;
+  --wnx-primary: #2563eb;
+  --wnx-primary-hover: #1d4ed8;
+  --wnx-primary-text: #ffffff;
+  --wnx-accent: #facc15;
+  --wnx-accent-hover: #eab308;
+  --wnx-accent-text: #0f172a;
+  --wnx-focus-ring: #2563eb;
+  --wnx-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+  --wnx-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.05), 0 20px 44px -16px rgba(37, 99, 235, 0.14);
 
   /* Typography */
   --wnx-font-sans: 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -70,29 +70,10 @@
     monospace;
 
   /* Radii */
-  --wnx-radius-sm: 0.5rem;
-  --wnx-radius-md: 0.75rem;
-  --wnx-radius-lg: 1rem;
+  --wnx-radius-sm: 0.625rem;
+  --wnx-radius-md: 0.875rem;
+  --wnx-radius-lg: 1.25rem;
   --wnx-radius-pill: 9999px;
-}
-
-[data-theme='light'] {
-  --wnx-bg: var(--wnx-white);
-  --wnx-surface: var(--wnx-neutral-100);
-  --wnx-surface-elevated: var(--wnx-white);
-  --wnx-border: #e5e5e5;
-  --wnx-text: var(--wnx-black);
-  --wnx-text-muted: #525252;
-  --wnx-link: var(--wnx-blue);
-  --wnx-primary: var(--wnx-blue);
-  --wnx-primary-hover: var(--wnx-blue-hover);
-  --wnx-primary-text: var(--wnx-white);
-  --wnx-accent: var(--wnx-yellow);
-  --wnx-accent-hover: var(--wnx-yellow-hover);
-  --wnx-accent-text: var(--wnx-black);
-  --wnx-focus-ring: var(--wnx-blue);
-  --wnx-shadow-sm: 0 2px 8px rgba(10, 10, 10, 0.06);
-  --wnx-shadow-md: 0 6px 20px rgba(10, 10, 10, 0.1);
 }
 
 *,
@@ -101,10 +82,16 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  min-height: 100%;
   background-color: var(--wnx-bg);
   color: var(--wnx-text);
   font-family: var(--wnx-font-sans);
@@ -120,4 +107,20 @@ body {
 
 .font-mono-version {
   font-family: var(--wnx-font-mono);
+}
+
+.wnx-hero-backdrop {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(60% 55% at 85% 15%, rgba(37, 99, 235, 0.12) 0%, rgba(37, 99, 235, 0) 70%),
+    radial-gradient(45% 45% at 12% 85%, rgba(250, 204, 21, 0.18) 0%, rgba(250, 204, 21, 0) 70%),
+    radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    24px 24px;
+}
+
+.wnx-section-tint {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
 }
