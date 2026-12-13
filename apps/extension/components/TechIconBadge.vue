@@ -1,17 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
   <span
-    class="w-6 h-6 rounded-lg bg-wnx-surface border border-wnx-border flex items-center justify-center text-xs text-wnx-link shrink-0 select-none"
+    class="w-8 h-8 rounded-xl bg-white border border-wnx-border shadow-wnx-sm flex items-center justify-center text-wnx-primary shrink-0 select-none"
     aria-hidden="true"
   >
-    <i class="bi" :class="iconClass" />
+    <ReactIcon :name="iconSpec.icon" :color="iconSpec.color" class="w-4 h-4" />
   </span>
 </template>
 
 <script setup lang="ts">
 import type { CategoryId } from '@webnaxx/fingerprints'
 import { computed } from 'vue'
-import { getTechnologyIconClass } from '~/src/utils/icons'
+import { getTechnologyReactIcon } from '~/src/utils/icons'
 
 const props = withDefaults(
   defineProps<{
@@ -23,5 +23,5 @@ const props = withDefaults(
   },
 )
 
-const iconClass = computed(() => getTechnologyIconClass(props.name, props.categories))
+const iconSpec = computed(() => getTechnologyReactIcon(props.name, props.categories))
 </script>
