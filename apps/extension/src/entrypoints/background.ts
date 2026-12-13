@@ -191,15 +191,13 @@ let cachedSettings: ExtensionSettings | null = null
 
 async function loadSettings(): Promise<ExtensionSettings> {
   if (cachedSettings) return cachedSettings
-  const raw = await browser.storage.local.get([SETTINGS_KEY, 'webnaxx_theme'])
+  const raw = await browser.storage.local.get([SETTINGS_KEY])
   const stored = (raw[SETTINGS_KEY] ?? {}) as Partial<ExtensionSettings>
-  const legacyTheme =
-    raw.webnaxx_theme === 'light' || raw.webnaxx_theme === 'dark' ? raw.webnaxx_theme : undefined
 
   cachedSettings = {
     ...DEFAULT_SETTINGS,
     ...stored,
-    theme: stored.theme ?? legacyTheme ?? DEFAULT_SETTINGS.theme,
+    theme: 'light',
   }
   return cachedSettings
 }
@@ -209,10 +207,11 @@ async function saveSettings(patch: Partial<ExtensionSettings>): Promise<Extensio
   cachedSettings = {
     ...current,
     ...patch,
+    theme: 'light',
   }
   await browser.storage.local.set({
     [SETTINGS_KEY]: cachedSettings,
-    webnaxx_theme: cachedSettings.theme,
+    webnaxx_theme: 'light',
   })
   return cachedSettings
 }
