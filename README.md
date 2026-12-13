@@ -7,6 +7,8 @@
 **Free & open-source cross-browser website technology detector.**  
 Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — **100% local analysis with zero network calls by default** (opt-in same-origin deep probes disabled by default).
 
+🌐 **[https://webnaxx.netlify.app](https://webnaxx.netlify.app)**
+
 [![CI](https://github.com/Ibrahist/Webnaxx/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibrahist/Webnaxx/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Ibrahist/Webnaxx?label=Release&color=2563EB)](https://github.com/Ibrahist/Webnaxx/releases)
 [![Categories](<https://img.shields.io/badge/Categories-28%20(434%20Signatures)-2563EB.svg>)](#detection-categories)
