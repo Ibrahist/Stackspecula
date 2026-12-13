@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import type { CategoryId, ScanResult, ScanSignals, TechnologyFingerprint } from '@webnaxx/detector'
 
-export type ThemeMode = 'dark' | 'light'
+export type ThemeMode = 'light'
 
 export interface ExtensionSettings {
   theme: ThemeMode
