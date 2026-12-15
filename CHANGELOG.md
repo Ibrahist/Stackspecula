@@ -5,6 +5,21 @@ All notable changes to **Webnaxx** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-15
+
+### Added
+
+- **9 new detection categories (37 categories, 618 built-in signatures):** Added **Payment Processors**, **RUM**, **Customer Data Platform**, **Operating Systems**, **Feature Management**, **Static Site Generators**, **Issue Trackers**, **Authentication** (`Okta`, `Amazon Cognito`, `Microsoft Entra ID`, `Keycloak`, `Supabase Auth`, `FusionAuth`, `Stytch`, `WorkOS`, `Descope`, `Magic.link`, `SuperTokens`, `Frontegg`, `Kinde`, `OneLogin`, `Ping Identity`, `Google Sign-In`, `Sign in with Apple`, `NextAuth.js`, plus cross-tagged `Auth0` and `Clerk`), and **Video Players** (`Video.js`, `Plyr`, `HLS.js`, `Dash.js`, `JW Player`, `Vimeo Player`, `YouTube Embed`, `Wistia`, `Mux Player`, `Brightcove`, `Kaltura`, `Bitmovin Player`, `Shaka Player`, `Clappr`, `Flowplayer`, `Cloudflare Stream`, `Vidyard`, `Loom Embed`).
+- **Extension popup controls & clean cards:** Added **Dark / Light theme toggle**, per-site **On/Off for this site** switch, bottom **"You want to contribute/donate?"** GitHub link, removed percentage readouts and local-analysis notice from detected categories, and ordered detected categories with **Tech Stack** first followed alphabetically (A–Z).
+- **Automatic background scanning & pinned badge counts:** Enabled HTTP/HTTPS `host_permissions` (`http://*/*`, `https://*/*`) and automatic background scanning on `tabs.onUpdated`, `tabs.onActivated`, `runtime.onInstalled`, and `runtime.onStartup` across Chrome, Brave, Edge, and Firefox so the detected technology count appears on the pinned toolbar icon without clicking.
+- **362 self-hosted React Icons across the extension popup:** Applied unique colored React Icon badges to all 37 detected category headers, detected technologies, detected fonts, and color palette controls inside the extension popup and options page.
+- **Higher real-world detection accuracy:** Added prefix-header matching in `@webnaxx/detector` (fixing 19 trailing-`-` header signatures), hostname URL matching (fixing 26 subdomain URL rules across paths), local Performance Resource Timing + `iframe[src]` + `link[href]` signal collection in `content.ts`, head+tail HTML sampling, expanded `:root` CSS variable sampling, and tightened PaaS, Cookie Compliance, Security, UI Frameworks, and Analytics fingerprints.
+- **Java, C#, C++, and Ruby framework signatures:** Added built-in detection rules for Spring Boot, Spring Framework, Jakarta EE, Quarkus, Micronaut, Apache Struts, Vaadin, Play Framework, Grails, Apache Tomcat, Eclipse Jetty, WildFly, ASP.NET Core, Blazor, Umbraco, Orchard Core, ServiceStack, Drogon, Crow, Wt, CppCMS, Pistache, Emscripten, Ruby on Rails, Sinatra, Hanami, Padrino, Roda, Grape, Hotwire Turbo, Stimulus, Bridgetown, Middleman, Spree Commerce, and Discourse.
+
+### Fixed
+
+- **Extension-only popup routing & layout:** Fixed Nuxt `hashMode` startup routing in `app.vue` so the browser extension always opens directly into the dedicated `760px` detected-categories scanner popup (never rendering the marketing webpage, website navbar, or website footer inside the extension) and de-bloated `content.js` to `16.0 KB`.
+
 ## [0.1.1] - 2026-12-07
 
 ### Fixed
@@ -29,5 +44,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Permission-gated `webRequest` observer (`permissions.contains` + `onAdded` / `onRemoved` for optional `<all_urls>` access), on-demand `activeTab` script injection, SPA route-change detection, toolbar badge counter, and opt-in rate-limited same-origin probes (`/robots.txt`, `/wp-json`).
 - Non-underscore asset/chunk prefixes (`assets/`, `c-`, `e-`, `a-`) for full Chromium MV3 compatibility and automated CI checks enforcing ESLint, Prettier, `vue-tsc`, Vitest, fingerprint validation, `web-ext lint`, bundle budgets, and zero-network privacy guarantees.
 
+[0.2.0]: https://github.com/Ibrahist/Webnaxx/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Ibrahist/Webnaxx/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Ibrahist/Webnaxx/releases/tag/v0.1.0

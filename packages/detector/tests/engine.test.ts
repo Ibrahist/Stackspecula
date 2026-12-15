@@ -250,4 +250,144 @@ describe('Detection engine', () => {
     })
     expect(fontisto.technologies.map((t) => t.name)).toContain('Fontisto')
   })
+
+  it('detects Java, C#, and C++ web frameworks and resolves their implied languages', () => {
+    const javaRes = detectTechnologies({
+      url: 'https://spring.example.com',
+      headers: { 'x-application-context': 'application:prod' },
+    })
+    const javaNames = javaRes.technologies.map((t) => t.name)
+    expect(javaNames).toContain('Spring Boot')
+    expect(javaNames).toContain('Java')
+
+    const csharpRes = detectTechnologies({
+      url: 'https://blazor.example.com',
+      headers: { server: 'Kestrel' },
+      scripts: ['https://blazor.example.com/_framework/blazor.webassembly.js'],
+      js: { Blazor: true },
+    })
+    const csharpNames = csharpRes.technologies.map((t) => t.name)
+    expect(csharpNames).toContain('Blazor')
+    expect(csharpNames).toContain('ASP.NET Core')
+    expect(csharpNames).toContain('C#')
+    expect(csharpNames).toContain('.NET')
+
+    const cppRes = detectTechnologies({
+      url: 'https://drogon.example.com',
+      headers: { server: 'Drogon/1.9.8' },
+    })
+    const cppNames = cppRes.technologies.map((t) => t.name)
+    expect(cppNames).toContain('Drogon')
+    expect(cppNames).toContain('C++')
+    expect(cppRes.technologies.find((t) => t.name === 'Drogon')?.version).toBe('1.9.8')
+
+    const rubyRes = detectTechnologies({
+      url: 'https://sinatra.example.com',
+      headers: { server: 'Sinatra/4.1.1' },
+      html: '<turbo-frame id="feed"></turbo-frame>',
+    })
+    const rubyNames = rubyRes.technologies.map((t) => t.name)
+    expect(rubyNames).toContain('Sinatra')
+    expect(rubyNames).toContain('Ruby')
+    expect(rubyNames).toContain('Hotwire Turbo')
+    expect(rubyRes.technologies.find((t) => t.name === 'Sinatra')?.version).toBe('4.1.1')
+  })
+
+  it('detects Payment Processors, RUM, Customer Data Platform, and Operating Systems categories', () => {
+    const res = detectTechnologies({
+      url: 'https://store.example.com/checkout',
+      headers: {
+        server: 'Apache/2.4.58 (Ubuntu)',
+      },
+      scripts: [
+        'https://checkoutshopper-live.adyen.com/checkoutshopper/sdk/5.50.0/adyen.js',
+        'https://js-cdn.dynatrace.com/jstag/1234/ruxitagentjs.js',
+        'https://jssdkcdns.mparticle.com/js/v2/abc/mparticle.js',
+      ],
+      js: {
+        AdyenCheckout: true,
+        dtrum: true,
+        mParticle: true,
+      },
+    })
+
+    expect(res.grouped['payment-processors'].map((t) => t.name)).toContain('Adyen')
+    expect(res.grouped.rum.map((t) => t.name)).toContain('Dynatrace RUM')
+    expect(res.grouped['customer-data-platform'].map((t) => t.name)).toContain('mParticle')
+    expect(res.grouped['operating-systems'].map((t) => t.name)).toContain('Ubuntu')
+
+    const docsRes = detectTechnologies({
+      url: 'https://docs.example.com/',
+      meta: { generator: ['Docusaurus v3.5.2'] },
+      scripts: ['https://sdk.launchdarkly.com/sdk/ldclient.min.js'],
+      js: { LDClient: true },
+    })
+    expect(docsRes.grouped['feature-management'].map((t) => t.name)).toContain('LaunchDarkly')
+    expect(docsRes.grouped['static-site-generators'].map((t) => t.name)).toContain('Docusaurus')
+    expect(docsRes.technologies.find((t) => t.name === 'Docusaurus')?.version).toBe('3.5.2')
+
+    // Issue Trackers category
+    const trackerRes = detectTechnologies({
+      url: 'https://issues.example.com/',
+      headers: { 'x-arequestid': '123x456' },
+      scripts: ['https://notify.bugsnag.com/'],
+      js: { JIRA: true, Bugsnag: true },
+    })
+    const trackers = trackerRes.grouped['issue-trackers'].map((t) => t.name)
+    expect(trackers).toContain('Jira')
+    expect(trackers).toContain('Bugsnag')
+
+    // Authentication & Video Players categories
+    const authVideoRes = detectTechnologies({
+      url: 'https://media.example.com/',
+      scripts: [
+        'https://global.oktacdn.com/okta-signin-widget/7.0.0/js/okta-sign-in.min.js',
+        'https://player.vimeo.com/api/player.js',
+      ],
+      js: { OktaSignIn: true, 'Vimeo.Player': true },
+    })
+    expect(authVideoRes.grouped.authentication.map((t) => t.name)).toContain('Okta')
+    expect(authVideoRes.grouped['video-players'].map((t) => t.name)).toContain('Vimeo Player')
+  })
+
+  it('matches prefixed headers, hostname URL patterns with paths, and resource requests accurately', () => {
+    // Prefix headers (x-railway-, x-sg-, x-goog-) + trailing-$ URL patterns on paths
+    const hostingRes = detectTechnologies({
+      url: 'https://webnaxx.netlify.app/docs/getting-started',
+      headers: {
+        'x-railway-edge': 'railway/us-west1',
+        'x-sg-cdn': '1',
+      },
+      requests: [
+        'https://www.google-analytics.com/g/collect?v=2',
+        'https://o123.ingest.us.sentry.io/api/1/envelope/',
+        'https://api.segment.io/v1/p',
+      ],
+    })
+    expect(hostingRes.grouped.paas.map((t) => t.name)).toContain('Netlify')
+    expect(hostingRes.grouped.paas.map((t) => t.name)).toContain('Railway')
+    expect(hostingRes.grouped.hosting.map((t) => t.name)).toContain('SiteGround')
+    expect(hostingRes.grouped.analytics.map((t) => t.name)).toContain('Google Analytics')
+    expect(hostingRes.grouped['issue-trackers'].map((t) => t.name)).toContain('Sentry')
+    expect(hostingRes.grouped['customer-data-platform'].map((t) => t.name)).toContain('Segment')
+
+    // Generic __tcfapi must not falsely trigger Quantcast Choice
+    const tcfOnly = detectTechnologies({
+      url: 'https://news.example.com/',
+      js: { __tcfapi: true },
+    })
+    expect(tcfOnly.grouped['cookie-compliance'].map((t) => t.name)).not.toContain(
+      'Quantcast Choice',
+    )
+
+    // Bootstrap 5 utility classes must not falsely trigger Tailwind CSS
+    const bootstrapOnly = detectTechnologies({
+      url: 'https://bs5.example.com/',
+      css: [':root{--bs-primary:#0d6efd;--bs-body-bg:#fff}'],
+      html: '<div class="d-flex px-3 py-2 bg-light text-dark" data-bs-toggle="modal"></div>',
+    })
+    const uiNames = bootstrapOnly.grouped['ui-frameworks'].map((t) => t.name)
+    expect(uiNames).toContain('Bootstrap')
+    expect(uiNames).not.toContain('Tailwind CSS')
+  })
 })

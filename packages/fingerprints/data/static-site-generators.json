@@ -1,0 +1,166 @@
+{
+  "version": "1.0.0",
+  "category": "static-site-generators",
+  "technologies": [
+    {
+      "name": "Docusaurus",
+      "categories": ["static-site-generators"],
+      "website": "https://docusaurus.io",
+      "icon": "docusaurus.svg",
+      "meta": {
+        "generator": ["^Docusaurus(?:\\s+v?([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["data-docusaurus", "class=\"[^\"]*docusaurus-highlight-code-line"],
+      "implies": ["React"]
+    },
+    {
+      "name": "VitePress",
+      "categories": ["static-site-generators"],
+      "website": "https://vitepress.dev",
+      "icon": "vitepress.svg",
+      "meta": {
+        "generator": ["^VitePress(?:\\s+v?([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["class=\"[^\"]*\\bVPNav\\b", "class=\"[^\"]*\\bVPContent\\b"],
+      "implies": ["Vue.js"]
+    },
+    {
+      "name": "VuePress",
+      "categories": ["static-site-generators"],
+      "website": "https://vuepress.vuejs.org",
+      "icon": "vuepress.svg",
+      "meta": {
+        "generator": ["^VuePress(?:\\s+v?([\\d.]+))?\\;version:\\1"]
+      },
+      "js": { "__VUEPRESS__": "" },
+      "implies": ["Vue.js"]
+    },
+    {
+      "name": "MkDocs",
+      "categories": ["static-site-generators"],
+      "website": "https://www.mkdocs.org",
+      "icon": "mkdocs.svg",
+      "meta": {
+        "generator": ["^mkdocs-([\\d.]+)\\;version:\\1", "^MkDocs"]
+      },
+      "html": ["mkdocs-material", "data-md-component=\"header\""],
+      "implies": ["Python"]
+    },
+    {
+      "name": "Sphinx",
+      "categories": ["static-site-generators"],
+      "website": "https://www.sphinx-doc.org",
+      "icon": "sphinx.svg",
+      "meta": {
+        "generator": ["^Sphinx(?:\\s+([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["sphinx_rtd_theme", "class=\"[^\"]*sphinxsidebar"],
+      "js": { "DOCUMENTATION_OPTIONS": "" },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Zola",
+      "categories": ["static-site-generators"],
+      "website": "https://www.getzola.org",
+      "icon": "zola.svg",
+      "meta": {
+        "generator": ["^Zola(?:\\s+([\\d.]+))?\\;version:\\1"]
+      }
+    },
+    {
+      "name": "Nextra",
+      "categories": ["static-site-generators"],
+      "website": "https://nextra.site",
+      "icon": "nextra.svg",
+      "html": ["nextra-nav-container", "nextra-sidebar-container"],
+      "implies": ["Next.js"]
+    },
+    {
+      "name": "Starlight",
+      "categories": ["static-site-generators"],
+      "website": "https://starlight.astro.build",
+      "icon": "starlight.svg",
+      "meta": {
+        "generator": ["^Starlight(?:\\s+v?([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["class=\"[^\"]*sl-markdown-content", "data-starlight"],
+      "implies": ["Astro"]
+    },
+    {
+      "name": "Gridsome",
+      "categories": ["static-site-generators"],
+      "website": "https://gridsome.org",
+      "icon": "gridsome.svg",
+      "meta": {
+        "generator": ["^Gridsome(?:\\s+v?([\\d.]+))?\\;version:\\1"]
+      },
+      "implies": ["Vue.js"]
+    },
+    {
+      "name": "Publii",
+      "categories": ["static-site-generators", "cms"],
+      "website": "https://getpublii.com",
+      "icon": "publii.svg",
+      "meta": {
+        "generator": ["^Publii"]
+      }
+    },
+    {
+      "name": "Lume",
+      "categories": ["static-site-generators"],
+      "website": "https://lume.land",
+      "icon": "lume.svg",
+      "meta": {
+        "generator": ["^Lume(?:\\s+v?([\\d.]+))?\\;version:\\1"]
+      }
+    },
+    {
+      "name": "Nikola",
+      "categories": ["static-site-generators", "blogs"],
+      "website": "https://getnikola.com",
+      "icon": "nikola.svg",
+      "meta": {
+        "generator": ["^Nikola"]
+      },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Antora",
+      "categories": ["static-site-generators"],
+      "website": "https://antora.org",
+      "icon": "antora.svg",
+      "meta": {
+        "generator": ["^Antora"]
+      }
+    },
+    {
+      "name": "GitBook",
+      "categories": ["static-site-generators"],
+      "website": "https://www.gitbook.com",
+      "icon": "gitbook.svg",
+      "meta": {
+        "generator": ["^GitBook"]
+      },
+      "scripts": ["gitbook\\.io/"],
+      "html": ["gitbook-app"]
+    },
+    {
+      "name": "Mintlify",
+      "categories": ["static-site-generators"],
+      "website": "https://mintlify.com",
+      "icon": "mintlify.svg",
+      "meta": {
+        "generator": ["^Mintlify"]
+      },
+      "scripts": ["mintlify\\.com/"],
+      "html": ["id=\"mintlify-"]
+    },
+    {
+      "name": "mdBook",
+      "categories": ["static-site-generators"],
+      "website": "https://rust-lang.github.io/mdBook/",
+      "icon": "mdbook.svg",
+      "html": ["id=\"mdbook-help-container\"", "class=\"[^\"]*mdbook-sidebar"]
+    }
+  ]
+}

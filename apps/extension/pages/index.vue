@@ -9,14 +9,8 @@
         class="w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
       >
         <!-- Left Copy Column -->
-        <div class="lg:col-span-7 min-w-0 flex flex-col items-start">
+        <div data-reveal class="lg:col-span-7 min-w-0 flex flex-col items-start">
           <div class="flex flex-wrap items-center gap-2 mb-5">
-            <span
-              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-blue-50 text-wnx-primary border border-blue-200/80"
-            >
-              <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5" />
-              Zero Network Calls · 100% Local Analysis
-            </span>
             <span
               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-wnx-accent/90 text-wnx-black"
             >
@@ -47,23 +41,16 @@
           <div
             class="mt-7 w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3"
           >
-            <NuxtLink
-              to="/popup"
+            <a
+              href="https://github.com/Ibrahist"
+              target="_blank"
+              rel="noopener noreferrer"
               class="px-6 py-3 rounded-full text-sm font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white shadow-wnx-md transition-all hover:-translate-y-0.5 inline-flex items-center justify-center gap-2"
             >
-              <ReactIcon name="LuRadar" class="w-4 h-4" />
-              <span>Launch Live Scanner</span>
-              <ReactIcon name="LuArrowRight" class="w-4 h-4" />
-            </NuxtLink>
-
-            <button
-              type="button"
-              class="px-6 py-3 rounded-full text-sm font-bold bg-white hover:bg-wnx-surface text-wnx-text border border-wnx-border shadow-wnx-sm transition-all hover:-translate-y-0.5 inline-flex items-center justify-center gap-2"
-              @click="scrollToSection('install')"
-            >
-              <ReactIcon name="LuDownload" class="w-4 h-4" />
-              <span>Install Extension</span>
-            </button>
+              <ReactIcon name="LuHeart" class="w-4 h-4 text-wnx-accent" />
+              <span>Donate</span>
+              <ReactIcon name="SiGithub" class="w-4 h-4" />
+            </a>
 
             <NuxtLink
               to="/options"
@@ -102,7 +89,7 @@
         </div>
 
         <!-- Right Column: Interactive Live X-Ray Preview -->
-        <div class="lg:col-span-5 min-w-0">
+        <div data-reveal data-reveal-delay="1" class="lg:col-span-5 min-w-0">
           <div
             class="rounded-3xl bg-white border border-wnx-border shadow-wnx-md overflow-hidden ring-1 ring-blue-600/5"
           >
@@ -255,25 +242,13 @@
       </div>
     </section>
 
-    <!-- Quick-Jump Navigation & Browser Support Ribbon -->
+    <!-- Browser Support Ribbon -->
     <div class="w-full bg-wnx-surface border-b border-wnx-border">
       <div
-        class="w-full px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3"
+        class="w-full px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-wnx-muted"
       >
-        <nav aria-label="Overview sections" class="flex flex-wrap items-center gap-2">
-          <button
-            v-for="sec in sections"
-            :key="sec.id"
-            type="button"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-wnx-border text-wnx-text hover:border-wnx-primary hover:text-wnx-primary transition-colors inline-flex items-center gap-1.5"
-            @click="scrollToSection(sec.id)"
-          >
-            <ReactIcon :name="sec.icon" class="w-3.5 h-3.5 text-wnx-primary" />
-            <span>{{ sec.label }}</span>
-          </button>
-        </nav>
-
-        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-wnx-muted">
+        <span class="font-bold text-wnx-text">Cross-Browser Manifest V3 Support</span>
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5">
           <span class="inline-flex items-center gap-1.5">
             <ReactIcon name="SiGooglechrome" color="#4285F4" class="w-3.5 h-3.5" />
             Chrome
@@ -299,9 +274,9 @@
       <!-- Programming Languages & Tech Stacks Showcase (React Icons) -->
       <section
         id="languages-stacks"
-        class="w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14 border-b border-wnx-border bg-white"
+        class="scroll-mt-28 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14 border-b border-wnx-border bg-white"
       >
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <span
               class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
@@ -322,6 +297,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <!-- All Programming Languages -->
           <div
+            data-reveal
             class="min-w-0 rounded-3xl bg-wnx-surface border border-wnx-border p-4 sm:p-6 shadow-wnx-sm"
           >
             <div class="flex items-center justify-between gap-2 mb-4">
@@ -369,6 +345,8 @@
 
           <!-- All Tech Stacks -->
           <div
+            data-reveal
+            data-reveal-delay="1"
             class="min-w-0 rounded-3xl bg-wnx-surface border border-wnx-border p-4 sm:p-6 shadow-wnx-sm"
           >
             <div class="flex items-center justify-between gap-2 mb-4">
@@ -417,8 +395,8 @@
       </section>
 
       <!-- Bento Capabilities Showcase -->
-      <section id="capabilities" class="w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <section id="capabilities" class="scroll-mt-28 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span
               class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
@@ -439,6 +417,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- Bento Card 1: Multi-Signal Engine -->
           <article
+            data-reveal
             class="lg:col-span-7 min-w-0 rounded-3xl bg-wnx-surface border border-wnx-border p-5 sm:p-7 shadow-wnx-sm flex flex-col justify-between gap-6"
           >
             <div>
@@ -473,6 +452,8 @@
 
           <!-- Bento Card 2: Typography Provenance -->
           <article
+            data-reveal
+            data-reveal-delay="1"
             class="lg:col-span-5 min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm flex flex-col justify-between gap-6"
           >
             <div>
@@ -495,7 +476,9 @@
             >
               <div>
                 <p class="text-3xl font-bold tracking-tight text-wnx-text">Aa Bb</p>
-                <p class="text-xs font-mono-version text-wnx-muted mt-1">Quicksand · 400–700</p>
+                <p class="text-xs font-mono-version text-wnx-muted mt-1">
+                  Circular Regular · 400–700
+                </p>
               </div>
               <div class="flex flex-col items-end gap-1.5">
                 <span
@@ -510,6 +493,7 @@
 
           <!-- Bento Card 3: CIELAB Colors -->
           <article
+            data-reveal
             class="lg:col-span-5 min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm flex flex-col justify-between gap-6"
           >
             <div>
@@ -546,6 +530,8 @@
 
           <!-- Bento Card 4: Privacy & Export -->
           <article
+            data-reveal
+            data-reveal-delay="1"
             class="lg:col-span-7 min-w-0 rounded-3xl bg-gradient-to-br from-blue-600 to-blue-700 text-white p-5 sm:p-7 shadow-wnx-md flex flex-col justify-between gap-6"
           >
             <div>
@@ -586,9 +572,9 @@
       <!-- Boxed Interactive Fingerprint Explorer -->
       <section
         id="categories"
-        class="wnx-section-tint w-full border-y border-wnx-border px-4 sm:px-6 lg:px-8 py-12 sm:py-14"
+        class="scroll-mt-28 wnx-section-tint w-full border-y border-wnx-border px-4 sm:px-6 lg:px-8 py-12 sm:py-14"
       >
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div data-reveal class="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
             <span
               class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
@@ -698,8 +684,8 @@
       </section>
 
       <!-- Architecture / How It Works -->
-      <section id="architecture" class="w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-        <div class="mb-10">
+      <section id="architecture" class="scroll-mt-28 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div data-reveal class="mb-10">
           <span
             class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
           >
@@ -713,8 +699,10 @@
 
         <div class="grid md:grid-cols-3 gap-6">
           <article
-            v-for="step in architectureSteps"
+            v-for="(step, idx) in architectureSteps"
             :key="step.num"
+            data-reveal
+            :data-reveal-delay="idx"
             class="rounded-3xl bg-wnx-surface border border-wnx-border p-7 shadow-wnx-sm flex flex-col gap-4"
           >
             <div class="flex items-center justify-between">
@@ -736,10 +724,10 @@
       <!-- Privacy & Permissions -->
       <section
         id="privacy"
-        class="w-full bg-wnx-surface border-y border-wnx-border px-4 sm:px-6 lg:px-8 py-12 sm:py-14"
+        class="scroll-mt-28 w-full bg-wnx-surface border-y border-wnx-border px-4 sm:px-6 lg:px-8 py-12 sm:py-14"
       >
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <div class="lg:col-span-5 min-w-0">
+          <div data-reveal class="lg:col-span-5 min-w-0">
             <span
               class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
             >
@@ -775,6 +763,8 @@
           </div>
 
           <div
+            data-reveal
+            data-reveal-delay="1"
             class="lg:col-span-7 min-w-0 rounded-3xl bg-white border border-wnx-border shadow-wnx-sm overflow-hidden"
           >
             <div class="overflow-x-auto">
@@ -808,8 +798,8 @@
       </section>
 
       <!-- Cross-Browser Installation -->
-      <section id="install" class="w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <section id="install" class="scroll-mt-28 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div data-reveal class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span
               class="text-xs font-bold uppercase tracking-widest text-wnx-primary inline-flex items-center gap-1.5"
@@ -818,24 +808,41 @@
               Cross-Browser Setup
             </span>
             <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2">
-              Build &amp; load in Chrome, Brave, Edge, or Firefox
+              Download &amp; install in Chrome, Brave, Edge, or Firefox
             </h2>
+            <p class="text-sm text-wnx-muted mt-1.5 max-w-2xl">
+              Visit the GitHub
+              <a
+                href="https://github.com/Ibrahist/Webnaxx/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-bold text-wnx-primary hover:underline"
+              >
+                Latest Release
+              </a>
+              page of the Webnaxx repository, download the archive for your browser, extract it, and
+              load it using the steps below.
+            </p>
           </div>
-          <span
-            v-if="copiedCommand"
-            aria-live="polite"
-            class="px-3 py-1 rounded-full text-xs font-bold bg-wnx-accent text-wnx-black self-start md:self-auto"
+          <a
+            href="https://github.com/Ibrahist/Webnaxx/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white shadow-wnx-sm transition-colors inline-flex items-center gap-2 self-start md:self-auto shrink-0"
           >
-            Copied: {{ copiedCommand }}
-          </span>
+            <ReactIcon name="SiGithub" class="w-4 h-4" />
+            <span>Download Latest Release</span>
+            <ReactIcon name="LuDownload" class="w-3.5 h-3.5" />
+          </a>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Chromium Card -->
+          <!-- 1. Google Chrome Card -->
           <div
+            data-reveal
             class="min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
           >
-            <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div class="flex items-center gap-2.5">
                 <span
                   class="w-10 h-10 rounded-2xl bg-blue-50 flex items-center justify-center shrink-0"
@@ -843,73 +850,234 @@
                   <ReactIcon name="SiGooglechrome" color="#4285F4" class="w-5 h-5" />
                 </span>
                 <div>
-                  <h3 class="text-lg font-bold">Chrome, Brave &amp; Edge</h3>
-                  <p class="text-xs text-wnx-muted">Chromium Manifest V3 unpacked build</p>
+                  <h3 class="text-lg font-bold">Google Chrome</h3>
+                  <p class="text-xs text-wnx-muted">Chrome Manifest V3 release package</p>
                 </div>
               </div>
-              <button
-                type="button"
+              <a
+                href="https://github.com/Ibrahist/Webnaxx/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
-                @click="copyCommand('pnpm build:chrome')"
               >
-                <ReactIcon name="LuCopy" class="w-3.5 h-3.5" />
-                Copy CLI
-              </button>
+                <ReactIcon name="LuDownload" class="w-3.5 h-3.5 text-wnx-primary" />
+                Latest Release
+              </a>
             </div>
 
             <div
-              class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4"
+              class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
             >
-              pnpm build:chrome <span class="text-wnx-muted"># or pnpm build:edge</span>
+              webnaxx-chrome-*.zip
             </div>
 
             <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
               <li>
-                Open <code class="font-mono-version text-wnx-primary">chrome://extensions</code> or
-                <code class="font-mono-version text-wnx-primary">edge://extensions</code>.
+                Go to the
+                <a
+                  href="https://github.com/Ibrahist/Webnaxx/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-wnx-primary hover:underline"
+                >
+                  GitHub Latest Release
+                </a>
+                page, download
+                <code class="font-mono-version text-wnx-text">webnaxx-chrome-*.zip</code>, and
+                extract it.
               </li>
-              <li>Toggle <strong class="text-wnx-text">Developer mode</strong> ON.</li>
               <li>
-                Click <strong class="text-wnx-text">Load unpacked</strong> and select
-                <code class="font-mono-version text-wnx-text">dist/chrome</code> (or
-                <code class="font-mono-version text-wnx-text">dist/edge</code>).
+                Open <code class="font-mono-version text-wnx-primary">chrome://extensions</code> in
+                the address bar.
+              </li>
+              <li>
+                Toggle <strong class="text-wnx-text">Developer mode</strong> ON (top-right corner).
+              </li>
+              <li>
+                Click <strong class="text-wnx-text">Load unpacked</strong>, select the extracted
+                folder, and pin <strong class="text-wnx-text">Webnaxx</strong> from the toolbar.
               </li>
             </ol>
           </div>
 
-          <!-- Firefox Card -->
+          <!-- 2. Brave Browser Card -->
           <div
+            data-reveal
+            data-reveal-delay="1"
             class="min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
           >
-            <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div class="flex items-center gap-2.5">
                 <span
                   class="w-10 h-10 rounded-2xl bg-orange-50 flex items-center justify-center shrink-0"
+                >
+                  <ReactIcon name="SiBrave" color="#FB542B" class="w-5 h-5" />
+                </span>
+                <div>
+                  <h3 class="text-lg font-bold">Brave Browser</h3>
+                  <p class="text-xs text-wnx-muted">Runs the Chrome MV3 package natively</p>
+                </div>
+              </div>
+              <a
+                href="https://github.com/Ibrahist/Webnaxx/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
+              >
+                <ReactIcon name="LuDownload" class="w-3.5 h-3.5 text-wnx-primary" />
+                Latest Release
+              </a>
+            </div>
+
+            <div
+              class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
+            >
+              webnaxx-chrome-*.zip
+            </div>
+
+            <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
+              <li>
+                Go to the
+                <a
+                  href="https://github.com/Ibrahist/Webnaxx/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-wnx-primary hover:underline"
+                >
+                  GitHub Latest Release
+                </a>
+                page, download
+                <code class="font-mono-version text-wnx-text">webnaxx-chrome-*.zip</code>, and
+                extract it.
+              </li>
+              <li>
+                Open <code class="font-mono-version text-wnx-primary">brave://extensions</code> in
+                the address bar.
+              </li>
+              <li>
+                Toggle <strong class="text-wnx-text">Developer mode</strong> ON (top-right corner).
+              </li>
+              <li>
+                Click <strong class="text-wnx-text">Load unpacked</strong>, select the extracted
+                folder, and pin <strong class="text-wnx-text">Webnaxx</strong> in Brave’s toolbar.
+              </li>
+            </ol>
+          </div>
+
+          <!-- 3. Microsoft Edge Card -->
+          <div
+            data-reveal
+            class="min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span
+                  class="w-10 h-10 rounded-2xl bg-sky-50 flex items-center justify-center shrink-0"
+                >
+                  <ReactIcon name="FaEdge" color="#0078D7" class="w-5 h-5" />
+                </span>
+                <div>
+                  <h3 class="text-lg font-bold">Microsoft Edge</h3>
+                  <p class="text-xs text-wnx-muted">Edge Manifest V3 release package</p>
+                </div>
+              </div>
+              <a
+                href="https://github.com/Ibrahist/Webnaxx/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
+              >
+                <ReactIcon name="LuDownload" class="w-3.5 h-3.5 text-wnx-primary" />
+                Latest Release
+              </a>
+            </div>
+
+            <div
+              class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
+            >
+              webnaxx-edge-*.zip
+            </div>
+
+            <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
+              <li>
+                Go to the
+                <a
+                  href="https://github.com/Ibrahist/Webnaxx/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-wnx-primary hover:underline"
+                >
+                  GitHub Latest Release
+                </a>
+                page, download
+                <code class="font-mono-version text-wnx-text">webnaxx-edge-*.zip</code>, and extract
+                it.
+              </li>
+              <li>
+                Open <code class="font-mono-version text-wnx-primary">edge://extensions</code> in
+                the address bar.
+              </li>
+              <li>
+                Toggle <strong class="text-wnx-text">Developer mode</strong> ON (left sidebar or top
+                toggle).
+              </li>
+              <li>
+                Click <strong class="text-wnx-text">Load unpacked</strong>, select the extracted
+                folder, and pin <strong class="text-wnx-text">Webnaxx</strong> to the toolbar.
+              </li>
+            </ol>
+          </div>
+
+          <!-- 4. Mozilla Firefox Card -->
+          <div
+            data-reveal
+            data-reveal-delay="1"
+            class="min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span
+                  class="w-10 h-10 rounded-2xl bg-amber-50 flex items-center justify-center shrink-0"
                 >
                   <ReactIcon name="SiFirefoxbrowser" color="#FF7139" class="w-5 h-5" />
                 </span>
                 <div>
                   <h3 class="text-lg font-bold">Mozilla Firefox (MV3)</h3>
-                  <p class="text-xs text-wnx-muted">Gecko Manifest V3 temporary add-on</p>
+                  <p class="text-xs text-wnx-muted">Gecko Manifest V3 release package</p>
                 </div>
               </div>
-              <button
-                type="button"
+              <a
+                href="https://github.com/Ibrahist/Webnaxx/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
-                @click="copyCommand('pnpm build:firefox')"
               >
-                <ReactIcon name="LuCopy" class="w-3.5 h-3.5" />
-                Copy CLI
-              </button>
+                <ReactIcon name="LuDownload" class="w-3.5 h-3.5 text-wnx-primary" />
+                Latest Release
+              </a>
             </div>
 
             <div
-              class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4"
+              class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
             >
-              pnpm build:firefox
+              webnaxx-firefox-*.zip
             </div>
 
             <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
+              <li>
+                Go to the
+                <a
+                  href="https://github.com/Ibrahist/Webnaxx/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-bold text-wnx-primary hover:underline"
+                >
+                  GitHub Latest Release
+                </a>
+                page, download
+                <code class="font-mono-version text-wnx-text">webnaxx-firefox-*.zip</code>, and
+                extract the archive.
+              </li>
               <li>
                 Open
                 <code class="font-mono-version text-wnx-primary break-all">
@@ -919,8 +1087,8 @@
               </li>
               <li>Click <strong class="text-wnx-text">Load Temporary Add-on...</strong></li>
               <li>
-                Select
-                <code class="font-mono-version text-wnx-text">dist/firefox/manifest.json</code>.
+                Select <code class="font-mono-version text-wnx-text">manifest.json</code> inside the
+                extracted folder.
               </li>
             </ol>
           </div>
@@ -928,23 +1096,7 @@
       </section>
     </main>
 
-    <!-- Boxed Footer -->
-    <footer class="w-full border-t border-wnx-border bg-wnx-surface">
-      <div
-        class="w-full px-4 sm:px-6 lg:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-wnx-muted text-center sm:text-left"
-      >
-        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-          <img src="/icons/logo.svg" alt="" width="24" height="24" class="rounded-lg" />
-          <span class="font-bold text-wnx-text">Webnaxx</span>
-          <span>· MIT License · Bundled Quicksand Font (SIL OFL 1.1) · 100% Local Analysis</span>
-        </div>
-
-        <div class="flex items-center gap-4 font-bold">
-          <NuxtLink to="/popup" class="text-wnx-primary hover:underline">Popup Scanner</NuxtLink>
-          <NuxtLink to="/options" class="text-wnx-primary hover:underline">Options</NuxtLink>
-        </div>
-      </div>
-    </footer>
+    <AppFooter />
   </div>
 </template>
 
@@ -955,8 +1107,13 @@ import {
   type TechnologyFingerprint,
 } from '@webnaxx/fingerprints'
 import { computed, ref } from 'vue'
+import { useI18n } from '~/composables/useI18n'
+import { useScrollReveal } from '~/composables/useScrollReveal'
 import { getCategoryReactIcon, getTechnologyReactIcon } from '~/src/utils/icons'
 import type { ReactIconName } from '~/src/utils/reactIconsData'
+
+const { t } = useI18n()
+useScrollReveal()
 
 interface HeroPreset {
   domain: string
@@ -978,7 +1135,7 @@ const heroPresets: HeroPreset[] = [
   {
     domain: 'nuxt.com',
     scanMs: 14,
-    fontFamily: 'Quicksand',
+    fontFamily: 'Circular Regular',
     fontWeights: '400 · 600 · 700',
     fontSource: 'Self-hosted',
     colors: ['#2563EB', '#FACC15', '#0F172A', '#F8FAFC'],
@@ -1094,7 +1251,6 @@ const heroPresets: HeroPreset[] = [
 const activePresetIndex = ref(0)
 const activePreset = computed(() => heroPresets[activePresetIndex.value] ?? heroPresets[0]!)
 const copiedHeroHex = ref('')
-const copiedCommand = ref('')
 
 const categoryList = CATEGORY_FINGERPRINT_FILES
 const selectedCategory = ref<CategoryId>('javascript-frameworks')
@@ -1107,15 +1263,6 @@ const programmingLanguages = computed(
 const techStacks = computed(
   () => categoryList.find((file) => file.category === 'tech-stack')?.technologies ?? [],
 )
-
-const sections: Array<{ id: string; label: string; icon: ReactIconName }> = [
-  { id: 'languages-stacks', label: 'Languages & Stacks', icon: 'LuTerminal' },
-  { id: 'capabilities', label: 'Capabilities', icon: 'LuLayoutGrid' },
-  { id: 'categories', label: 'Fingerprints', icon: 'LuDatabase' },
-  { id: 'architecture', label: 'How It Works', icon: 'LuNetwork' },
-  { id: 'privacy', label: 'Privacy', icon: 'LuShieldCheck' },
-  { id: 'install', label: 'Install', icon: 'LuDownload' },
-]
 
 const signalLayers: Array<{ label: string; icon: ReactIconName }> = [
   { label: 'HTTP Headers', icon: 'LuServer' },
@@ -1220,18 +1367,6 @@ async function copyHeroColor(hex: string): Promise<void> {
   }, 1500)
 }
 
-async function copyCommand(cmd: string): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(cmd)
-  } catch {
-    // Ignore clipboard failure
-  }
-  copiedCommand.value = cmd
-  window.setTimeout(() => {
-    if (copiedCommand.value === cmd) copiedCommand.value = ''
-  }, 1800)
-}
-
 const totalTechnologies = computed(() =>
   categoryList.reduce((sum, file) => sum + file.technologies.length, 0),
 )
@@ -1250,11 +1385,8 @@ const filteredTechnologies = computed(() => {
   )
 })
 
-function formatCategoryLabel(category: string): string {
-  return category
-    .split('-')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(' ')
+function formatCategoryLabel(category: CategoryId): string {
+  return t(`categories.${category}`)
 }
 
 function describeSignals(tech: TechnologyFingerprint): string[] {

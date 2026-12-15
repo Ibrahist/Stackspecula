@@ -1,30 +1,39 @@
 // SPDX-License-Identifier: MIT
 import advertising from '../data/advertising.json'
 import analytics from '../data/analytics.json'
+import authentication from '../data/authentication.json'
 import blogs from '../data/blogs.json'
 import cdn from '../data/cdn.json'
 import cms from '../data/cms.json'
 import cookieCompliance from '../data/cookie-compliance.json'
+import customerDataPlatform from '../data/customer-data-platform.json'
 import databases from '../data/databases.json'
 import ecommerce from '../data/ecommerce.json'
+import featureManagement from '../data/feature-management.json'
 import fontScripts from '../data/font-scripts.json'
 import hosting from '../data/hosting.json'
+import issueTrackers from '../data/issue-trackers.json'
 import javascriptFrameworks from '../data/javascript-frameworks.json'
 import javascriptLibraries from '../data/javascript-libraries.json'
 import liveChat from '../data/live-chat.json'
 import marketingAutomation from '../data/marketing-automation.json'
 import miscellaneous from '../data/miscellaneous.json'
+import operatingSystems from '../data/operating-systems.json'
 import paas from '../data/paas.json'
 import pageBuilders from '../data/page-builders.json'
+import paymentProcessors from '../data/payment-processors.json'
 import performance from '../data/performance.json'
 import primaryColors from '../data/primary-colors.json'
 import primaryFonts from '../data/primary-fonts.json'
 import programmingLanguages from '../data/programming-languages.json'
 import reverseProxies from '../data/reverse-proxies.json'
+import rum from '../data/rum.json'
 import security from '../data/security.json'
+import staticSiteGenerators from '../data/static-site-generators.json'
 import tagManagers from '../data/tag-managers.json'
 import techStack from '../data/tech-stack.json'
 import uiFrameworks from '../data/ui-frameworks.json'
+import videoPlayers from '../data/video-players.json'
 import webServers from '../data/web-servers.json'
 import wordpressPlugins from '../data/wordpress-plugins.json'
 import type { CategoryFingerprintFile, TechnologyFingerprint } from './types.js'
@@ -59,6 +68,15 @@ export const CATEGORY_FINGERPRINT_FILES: CategoryFingerprintFile[] = [
   javascriptFrameworks as unknown as CategoryFingerprintFile,
   javascriptLibraries as unknown as CategoryFingerprintFile,
   programmingLanguages as unknown as CategoryFingerprintFile,
+  paymentProcessors as unknown as CategoryFingerprintFile,
+  rum as unknown as CategoryFingerprintFile,
+  customerDataPlatform as unknown as CategoryFingerprintFile,
+  operatingSystems as unknown as CategoryFingerprintFile,
+  featureManagement as unknown as CategoryFingerprintFile,
+  staticSiteGenerators as unknown as CategoryFingerprintFile,
+  issueTrackers as unknown as CategoryFingerprintFile,
+  authentication as unknown as CategoryFingerprintFile,
+  videoPlayers as unknown as CategoryFingerprintFile,
   miscellaneous as unknown as CategoryFingerprintFile,
 ]
 

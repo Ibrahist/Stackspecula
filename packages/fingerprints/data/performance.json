@@ -92,7 +92,7 @@
     },
     {
       "name": "New Relic Browser",
-      "categories": ["performance"],
+      "categories": ["performance", "rum"],
       "website": "https://newrelic.com/platform/browser-monitoring",
       "icon": "newrelic.svg",
       "scripts": ["js-agent\\.newrelic\\.com/", "bam\\.nr-data\\.net/"],
@@ -100,7 +100,7 @@
     },
     {
       "name": "SpeedCurve",
-      "categories": ["performance"],
+      "categories": ["performance", "rum"],
       "website": "https://www.speedcurve.com",
       "icon": "speedcurve.svg",
       "scripts": ["cdn\\.speedcurve\\.com/js/lux\\.js"],
@@ -108,7 +108,7 @@
     },
     {
       "name": "Raygun",
-      "categories": ["performance"],
+      "categories": ["performance", "rum", "issue-trackers"],
       "website": "https://raygun.com",
       "icon": "raygun.svg",
       "scripts": ["cdn\\.raygun\\.io/raygun4js/"],

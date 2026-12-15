@@ -88,4 +88,23 @@ describe('extension store structured-clone messaging compatibility', () => {
       ),
     ).toEqual(['CustomOne', 'CustomTwo'])
   })
+
+  it('toggles dark/light theme and per-site on/off ignore state cleanly', async () => {
+    const store = useExtensionStore()
+    expect(store.theme).toBe('light')
+
+    await store.toggleTheme()
+    expect(store.theme).toBe('dark')
+    expect(store.settings.theme).toBe('dark')
+
+    await store.toggleTheme()
+    expect(store.theme).toBe('light')
+
+    store.activeTab.url = 'https://www.example.com/pricing'
+    await store.toggleSiteEnabled()
+    expect(store.settings.ignoredHosts).toContain('example.com')
+
+    await store.toggleSiteEnabled('https://www.example.com/pricing')
+    expect(store.settings.ignoredHosts).not.toContain('example.com')
+  })
 })

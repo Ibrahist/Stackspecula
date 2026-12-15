@@ -170,6 +170,43 @@
       "headers": {
         "server": ["Erlang", "Yaws"]
       }
+    },
+    {
+      "name": "C#",
+      "categories": ["programming-languages"],
+      "website": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+      "icon": "csharp.svg",
+      "headers": {
+        "x-powered-by": ["^ASP\\.NET"],
+        "x-aspnet-version": ["^([\\d.]+)\\;version:\\1"],
+        "x-aspnetmvc-version": ["^([\\d.]+)\\;version:\\1"]
+      },
+      "cookies": {
+        "ASP.NET_SessionId": "",
+        ".AspNetCore.Antiforgery": "",
+        ".AspNetCore.Session": ""
+      },
+      "url": ["\\.aspx?(?:\\?|$)", "\\.ashx(?:\\?|$)"],
+      "implies": [".NET"]
+    },
+    {
+      "name": "C++",
+      "categories": ["programming-languages"],
+      "website": "https://isocpp.org",
+      "icon": "cplusplus.svg",
+      "headers": {
+        "server": [
+          "^Drogon(?:/([\\d.]+))?\\;version:\\1",
+          "^Crow(?:/([\\d.]+))?\\;version:\\1",
+          "^Wt(?:/([\\d.]+))?\\;version:\\1",
+          "^Pistache(?:/([\\d.]+))?\\;version:\\1"
+        ],
+        "x-powered-by": ["^C\\+\\+", "^CppCMS"]
+      },
+      "scripts": ["emscripten"],
+      "js": {
+        "Module._malloc": "\\;confidence:70"
+      }
     }
   ]
 }

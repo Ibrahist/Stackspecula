@@ -1,0 +1,157 @@
+{
+  "version": "1.0.0",
+  "category": "issue-trackers",
+  "technologies": [
+    {
+      "name": "Jira",
+      "categories": ["issue-trackers"],
+      "website": "https://www.atlassian.com/software/jira",
+      "icon": "jira.svg",
+      "headers": { "x-arequestid": "", "x-ausername": "", "x-asen": "" },
+      "meta": { "application-name": ["^JIRA"] },
+      "html": ["id=\"jira\"", "atlassian-jira", "jira\\.webresources"],
+      "js": { "AJS.Meta": "", "JIRA": "" }
+    },
+    {
+      "name": "Linear",
+      "categories": ["issue-trackers"],
+      "website": "https://linear.app",
+      "icon": "linear.svg",
+      "url": ["\\.linear\\.app$", "^https?://linear\\.app(?:/|$)"],
+      "html": ["linear-app"],
+      "scripts": ["static\\.linear\\.app/"]
+    },
+    {
+      "name": "GitHub Issues",
+      "categories": ["issue-trackers"],
+      "website": "https://github.com/features/issues",
+      "icon": "github.svg",
+      "url": ["^https?://github\\.com/[^/]+/[^/]+/issues(?:/|$)"],
+      "html": ["data-hovercard-type=\"issue\"", "js-issue-row"]
+    },
+    {
+      "name": "GitLab Issues",
+      "categories": ["issue-trackers"],
+      "website": "https://about.gitlab.com/stages-devops-lifecycle/issueboard/",
+      "icon": "gitlab.svg",
+      "cookies": { "_gitlab_session": "" },
+      "html": ["gl-issue-", "data-page=\"projects:issues:"],
+      "js": { "gon.gitlab_url": "" }
+    },
+    {
+      "name": "Bugzilla",
+      "categories": ["issue-trackers"],
+      "website": "https://www.bugzilla.org",
+      "icon": "bugzilla.svg",
+      "cookies": { "Bugzilla_login": "", "Bugzilla_logincookie": "" },
+      "html": ["show_bug\\.cgi", "enter_bug\\.cgi", "bugzilla_body"],
+      "implies": ["Perl"]
+    },
+    {
+      "name": "Redmine",
+      "categories": ["issue-trackers"],
+      "website": "https://www.redmine.org",
+      "icon": "redmine.svg",
+      "meta": { "description": ["Redmine"] },
+      "cookies": { "_redmine_session": "" },
+      "html": ["Powered by <a[^>]+Redmine", "class=\"[^\"]*controller-issues"],
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "YouTrack",
+      "categories": ["issue-trackers"],
+      "website": "https://www.jetbrains.com/youtrack/",
+      "icon": "youtrack.svg",
+      "headers": { "x-youtrack-version": "^([\\d.]+)\\;version:\\1" },
+      "html": ["data-test=\"youtrack", "ring-ui-"],
+      "scripts": ["/youtrack/"]
+    },
+    {
+      "name": "Azure DevOps",
+      "categories": ["issue-trackers"],
+      "website": "https://azure.microsoft.com/products/devops",
+      "icon": "azure-devops.svg",
+      "url": ["^https?://dev\\.azure\\.com(?:/|$)", "\\.visualstudio\\.com$"],
+      "html": ["vss-web-platform", "ms\\.vss-work-web"]
+    },
+    {
+      "name": "Shortcut",
+      "categories": ["issue-trackers"],
+      "website": "https://www.shortcut.com",
+      "icon": "shortcut.svg",
+      "url": ["^https?://app\\.shortcut\\.com(?:/|$)"],
+      "scripts": ["cdn\\.shortcut\\.com/"]
+    },
+    {
+      "name": "ClickUp",
+      "categories": ["issue-trackers"],
+      "website": "https://clickup.com",
+      "icon": "clickup.svg",
+      "url": ["^https?://app\\.clickup\\.com(?:/|$)"],
+      "scripts": ["app-cdn\\.clickup\\.com/"]
+    },
+    {
+      "name": "Asana",
+      "categories": ["issue-trackers"],
+      "website": "https://asana.com",
+      "icon": "asana.svg",
+      "url": ["^https?://app\\.asana\\.com(?:/|$)"],
+      "scripts": ["d3ki9tyy5l5ruj\\.cloudfront\\.net/"]
+    },
+    {
+      "name": "Trello",
+      "categories": ["issue-trackers"],
+      "website": "https://trello.com",
+      "icon": "trello.svg",
+      "url": ["^https?://trello\\.com(?:/|$)"],
+      "scripts": ["d2k1ftgv7pobq7\\.cloudfront\\.net/", "trellocdn\\.com/"]
+    },
+    {
+      "name": "MantisBT",
+      "categories": ["issue-trackers"],
+      "website": "https://www.mantisbt.org",
+      "icon": "mantisbt.svg",
+      "cookies": { "MANTIS_STRING_COOKIE": "" },
+      "html": ["Powered by <a[^>]+MantisBT", "mantisbt"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Trac",
+      "categories": ["issue-trackers"],
+      "website": "https://trac.edgewall.org",
+      "icon": "trac.svg",
+      "cookies": { "trac_form_token": "" },
+      "html": ["Powered by <a[^>]+Trac", "id=\"trac-"],
+      "implies": ["Python"]
+    },
+    {
+      "name": "Phabricator",
+      "categories": ["issue-trackers"],
+      "website": "https://www.phacility.com/phabricator/",
+      "icon": "phabricator.svg",
+      "cookies": { "phusr": "", "phsid": "" },
+      "html": ["phabricator-main-menu", "phui-header-shell"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Bugsnag",
+      "categories": ["issue-trackers", "rum"],
+      "website": "https://www.bugsnag.com",
+      "icon": "bugsnag.svg",
+      "scripts": [
+        "d2wy8f7a9ursnm\\.cloudfront\\.net/v([\\d.]+)/bugsnag\\;version:\\1",
+        "notify\\.bugsnag\\.com/",
+        "sessions\\.bugsnag\\.com/"
+      ],
+      "js": { "Bugsnag": "" }
+    },
+    {
+      "name": "Rollbar",
+      "categories": ["issue-trackers", "rum"],
+      "website": "https://rollbar.com",
+      "icon": "rollbar.svg",
+      "scripts": ["cdn\\.rollbar\\.com/", "api\\.rollbar\\.com/"],
+      "js": { "Rollbar": "" }
+    }
+  ]
+}

@@ -7,16 +7,31 @@ import type {
   ExtensionMessage,
   MainWorldMessage,
 } from '../types/messages.js'
-import { extractFingerprintQueryLists, parseDocumentCookies } from '../utils/signals.js'
+
+function parseDocumentCookies(cookieString: string): Record<string, string> {
+  const out: Record<string, string> = {}
+  if (!cookieString) return out
+  for (const part of cookieString.split(';')) {
+    const eqIdx = part.indexOf('=')
+    if (eqIdx <= 0) continue
+    const name = part.slice(0, eqIdx).trim()
+    if (name) {
+      out[name] = ''
+    }
+  }
+  return out
+}
 
 interface ContentWindow extends Window {
   __webnaxxContentLoaded?: boolean
 }
 
-const MAX_HTML_CHARS = 300_000
-const MAX_CSS_CHARS = 100_000
+const MAX_HTML_HEAD_CHARS = 240_000
+const MAX_HTML_TAIL_CHARS = 80_000
+const MAX_CSS_CHARS = 120_000
+const MAX_RESOURCE_URLS = 400
 const MAX_SAMPLED_ELEMENTS = 250
-const MAIN_WORLD_TIMEOUT_MS = 250
+const MAIN_WORLD_TIMEOUT_MS = 400
 const SPA_DEBOUNCE_MS = 800
 const SKIP_VISUAL_TAGS = new Set([
   'SCRIPT',
@@ -95,7 +110,7 @@ function collectCssSignals(): string[] {
       if (prop && prop.startsWith('--')) {
         customVars.push(`${prop}:${rootStyles.getPropertyValue(prop).trim()}`)
       }
-      if (customVars.length >= 120) break
+      if (customVars.length >= 350) break
     }
     if (customVars.length > 0) {
       pushChunk(`:root{${customVars.join(';')}}`)
@@ -367,34 +382,82 @@ export async function collectPageSignals(queryLists?: {
   domSelectors?: string[]
   domRules?: Record<string, DomRuleQuery>
 }): Promise<ContentCollectResponse> {
-  const fallback =
-    queryLists?.jsPaths && queryLists?.domSelectors && queryLists?.domRules
-      ? null
-      : extractFingerprintQueryLists()
-  const jsPaths = queryLists?.jsPaths ?? fallback?.jsPaths ?? []
-  const domSelectors = queryLists?.domSelectors ?? fallback?.domSelectors ?? []
-  const domRules = queryLists?.domRules ?? fallback?.domRules ?? {}
+  const jsPaths = queryLists?.jsPaths ?? []
+  const domSelectors = queryLists?.domSelectors ?? []
+  const domRules = queryLists?.domRules ?? {}
   const jsGlobals = await queryMainWorldGlobals(jsPaths)
 
   return new Promise((resolve) => {
     runWhenIdle(() => {
-      const scripts = Array.from(document.querySelectorAll('script[src]'))
-        .map((el) => (el as HTMLScriptElement).src)
-        .filter(Boolean)
+      const scripts = new Set<string>(
+        Array.from(document.querySelectorAll('script[src]'))
+          .map((el) => (el as HTMLScriptElement).src)
+          .filter(Boolean),
+      )
 
-      const stylesheets = Array.from(document.querySelectorAll('link[rel="stylesheet"][href]'))
-        .map((el) => (el as HTMLLinkElement).href)
-        .filter(Boolean)
+      const stylesheets = new Set<string>(
+        Array.from(document.querySelectorAll('link[rel="stylesheet"][href]'))
+          .map((el) => (el as HTMLLinkElement).href)
+          .filter(Boolean),
+      )
+
+      const requests = new Set<string>()
+      const addRequest = (url: string | null | undefined) => {
+        if (!url || requests.size >= MAX_RESOURCE_URLS) return
+        if (url.startsWith('http://') || url.startsWith('https://')) {
+          requests.add(url)
+        }
+      }
+
+      for (const iframe of Array.from(document.querySelectorAll('iframe[src]'))) {
+        addRequest((iframe as HTMLIFrameElement).src)
+      }
+
+      for (const link of Array.from(
+        document.querySelectorAll(
+          'link[rel="preconnect"][href], link[rel="dns-prefetch"][href], link[rel="preload"][href], link[rel="modulepreload"][href]',
+        ),
+      )) {
+        addRequest((link as HTMLLinkElement).href)
+      }
+
+      try {
+        const perfEntries = performance.getEntriesByType('resource')
+        for (const entry of perfEntries) {
+          const res = entry as PerformanceResourceTiming
+          const name = res.name
+          if (!name) continue
+          addRequest(name)
+          if (res.initiatorType === 'script' && scripts.size < MAX_RESOURCE_URLS) {
+            scripts.add(name)
+          } else if (
+            (res.initiatorType === 'link' || res.initiatorType === 'css') &&
+            name.includes('.css') &&
+            stylesheets.size < MAX_RESOURCE_URLS
+          ) {
+            stylesheets.add(name)
+          }
+        }
+      } catch {
+        // Ignore Performance API unavailability in restricted contexts
+      }
+
+      const rawHtml = document.documentElement?.outerHTML ?? ''
+      const html =
+        rawHtml.length <= MAX_HTML_HEAD_CHARS + MAX_HTML_TAIL_CHARS
+          ? rawHtml
+          : `${rawHtml.slice(0, MAX_HTML_HEAD_CHARS)}\n${rawHtml.slice(-MAX_HTML_TAIL_CHARS)}`
 
       const { fontSamples, colorSamples } = collectVisualSamples()
 
       resolve({
         url: window.location.href,
         title: document.title ?? '',
-        html: (document.documentElement?.outerHTML ?? '').slice(0, MAX_HTML_CHARS),
+        html,
         cookies: parseDocumentCookies(document.cookie ?? ''),
-        scripts,
-        stylesheets,
+        scripts: [...scripts],
+        stylesheets: [...stylesheets],
+        requests: [...requests],
         meta: collectMetaTags(),
         dom: collectDomObservations(domSelectors, domRules),
         js: jsGlobals,

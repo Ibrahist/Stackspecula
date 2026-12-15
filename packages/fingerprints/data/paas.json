@@ -7,7 +7,7 @@
       "categories": ["paas", "hosting"],
       "website": "https://vercel.com",
       "icon": "vercel.svg",
-      "headers": { "x-vercel-id": "", "server": ["^Vercel$"] },
+      "headers": { "x-vercel-id": "", "x-vercel-cache": "", "server": ["^Vercel$"] },
       "url": ["\\.vercel\\.app$"]
     },
     {
@@ -15,7 +15,11 @@
       "categories": ["paas", "hosting"],
       "website": "https://www.netlify.com",
       "icon": "netlify.svg",
-      "headers": { "x-nf-request-id": "", "server": ["^Netlify$"] },
+      "headers": {
+        "x-nf-request-id": "",
+        "cache-status": ["Netlify"],
+        "server": ["^Netlify$"]
+      },
       "url": ["\\.netlify\\.app$"]
     },
     {
@@ -23,7 +27,11 @@
       "categories": ["paas", "hosting"],
       "website": "https://www.heroku.com",
       "icon": "heroku.svg",
-      "headers": { "via": ["vegur"] },
+      "headers": {
+        "via": ["\\bvegur\\b"],
+        "x-heroku-": "",
+        "nel": ["heroku-nel"]
+      },
       "url": ["\\.herokuapp\\.com$"]
     },
     {
@@ -31,7 +39,7 @@
       "categories": ["paas", "hosting"],
       "website": "https://render.com",
       "icon": "render.svg",
-      "headers": { "x-render-origin-server": "" },
+      "headers": { "x-render-origin-server": "", "x-render-routing": "" },
       "url": ["\\.onrender\\.com$"]
     },
     {
@@ -47,7 +55,7 @@
       "categories": ["paas", "hosting"],
       "website": "https://railway.app",
       "icon": "railway.svg",
-      "headers": { "x-railway-": "" },
+      "headers": { "x-railway-": "", "server": ["^railway-edge$"] },
       "url": ["\\.up\\.railway\\.app$"]
     },
     {
@@ -55,6 +63,7 @@
       "categories": ["paas", "hosting"],
       "website": "https://www.digitalocean.com/products/app-platform",
       "icon": "digitalocean.svg",
+      "headers": { "x-do-app-origin": "", "x-do-orig-status": "" },
       "url": ["\\.ondigitalocean\\.app$"]
     },
     {
@@ -62,14 +71,19 @@
       "categories": ["paas", "hosting"],
       "website": "https://www.cloudways.com",
       "icon": "cloudways.svg",
-      "headers": { "x-cloudways-": "" }
+      "headers": { "x-cloudways-": "", "server": ["Cloudways"] },
+      "cookies": { "cw_cache": "" }
     },
     {
       "name": "Pantheon",
       "categories": ["paas", "hosting"],
       "website": "https://pantheon.io",
       "icon": "pantheon.svg",
-      "headers": { "x-pantheon-styx-hostname": "", "x-styx-req-id": "" },
+      "headers": {
+        "x-pantheon-styx-hostname": "",
+        "x-styx-req-id": "",
+        "surrogate-key": ["pantheon"]
+      },
       "url": ["\\.pantheonsite\\.io$"]
     },
     {
@@ -77,7 +91,12 @@
       "categories": ["paas", "hosting"],
       "website": "https://wpengine.com",
       "icon": "wpengine.svg",
-      "headers": { "x-powered-by": ["WP Engine"], "wpe-backend": "" },
+      "headers": {
+        "x-powered-by": ["WP Engine"],
+        "wpe-backend": "",
+        "x-wpe-request-id": "",
+        "x-cache": ["WP Engine"]
+      },
       "implies": ["WordPress"]
     },
     {
@@ -85,13 +104,14 @@
       "categories": ["paas", "hosting"],
       "website": "https://kinsta.com",
       "icon": "kinsta.svg",
-      "headers": { "x-kinsta-cache": "" }
+      "headers": { "x-kinsta-cache": "", "ki-cache-type": "", "ki-edge": "" }
     },
     {
       "name": "Platform.sh",
       "categories": ["paas", "hosting"],
       "website": "https://platform.sh",
       "icon": "platformsh.svg",
+      "headers": { "x-platform-cluster": "", "x-platform-processor": "" },
       "url": ["\\.platformsh\\.site$"]
     },
     {
@@ -99,6 +119,7 @@
       "categories": ["paas", "hosting"],
       "website": "https://www.koyeb.com",
       "icon": "koyeb.svg",
+      "headers": { "x-koyeb-request-id": "", "server": ["^koyeb"] },
       "url": ["\\.koyeb\\.app$"]
     },
     {
@@ -106,6 +127,7 @@
       "categories": ["paas", "hosting"],
       "website": "https://glitch.com",
       "icon": "glitch.svg",
+      "headers": { "x-glitch-request-id": "" },
       "url": ["\\.glitch\\.me$"]
     },
     {
@@ -113,7 +135,7 @@
       "categories": ["paas", "hosting"],
       "website": "https://deno.com/deploy",
       "icon": "deno.svg",
-      "headers": { "server": ["^deno/"] },
+      "headers": { "server": ["^deno/"], "x-deno-ray": "" },
       "url": ["\\.deno\\.dev$"]
     }
   ]

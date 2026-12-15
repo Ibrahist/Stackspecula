@@ -1,0 +1,141 @@
+{
+  "version": "1.0.0",
+  "category": "feature-management",
+  "technologies": [
+    {
+      "name": "LaunchDarkly",
+      "categories": ["feature-management"],
+      "website": "https://launchdarkly.com",
+      "icon": "launchdarkly.svg",
+      "scripts": [
+        "app\\.launchdarkly\\.com/",
+        "events\\.launchdarkly\\.com/",
+        "sdk\\.launchdarkly\\.com/",
+        "launchdarkly-js-client-sdk"
+      ],
+      "js": { "LDClient": "" }
+    },
+    {
+      "name": "Split.io",
+      "categories": ["feature-management"],
+      "website": "https://www.split.io",
+      "icon": "split.svg",
+      "scripts": ["sdk\\.split\\.io/", "events\\.split\\.io/", "cdn\\.split\\.io/"],
+      "js": { "splitio": "" }
+    },
+    {
+      "name": "Statsig",
+      "categories": ["feature-management", "analytics"],
+      "website": "https://www.statsig.com",
+      "icon": "statsig.svg",
+      "scripts": ["statsig-js", "api\\.statsig\\.com/", "featureassets\\.org/"],
+      "js": { "statsig": "" }
+    },
+    {
+      "name": "Flagsmith",
+      "categories": ["feature-management"],
+      "website": "https://www.flagsmith.com",
+      "icon": "flagsmith.svg",
+      "scripts": ["edge\\.api\\.flagsmith\\.com/", "api\\.flagsmith\\.com/"],
+      "js": { "flagsmith": "" }
+    },
+    {
+      "name": "Optimizely",
+      "categories": ["feature-management", "analytics"],
+      "website": "https://www.optimizely.com",
+      "icon": "optimizely.svg",
+      "scripts": ["cdn\\.optimizely\\.com/", "logx\\.optimizely\\.com/"],
+      "cookies": { "optimizelyEndUserId": "" },
+      "js": { "optimizely": "" }
+    },
+    {
+      "name": "ConfigCat",
+      "categories": ["feature-management"],
+      "website": "https://configcat.com",
+      "icon": "configcat.svg",
+      "scripts": ["cdn-global\\.configcat\\.com/", "cdn-eu\\.configcat\\.com/"],
+      "js": { "configcat": "" }
+    },
+    {
+      "name": "Unleash",
+      "categories": ["feature-management"],
+      "website": "https://www.getunleash.io",
+      "icon": "unleash.svg",
+      "scripts": ["unleash-proxy-client"],
+      "js": { "unleash": "" }
+    },
+    {
+      "name": "GrowthBook",
+      "categories": ["feature-management", "analytics"],
+      "website": "https://www.growthbook.io",
+      "icon": "growthbook.svg",
+      "scripts": ["cdn\\.growthbook\\.io/", "@growthbook/growthbook"],
+      "js": { "growthbook": "" }
+    },
+    {
+      "name": "VWO",
+      "categories": ["feature-management", "analytics"],
+      "website": "https://vwo.com",
+      "icon": "vwo.svg",
+      "scripts": ["dev\\.visualwebsiteoptimizer\\.com/"],
+      "cookies": { "_vwo_uuid_v2": "", "_vis_opt_s": "" },
+      "js": { "_vwo_code": "" }
+    },
+    {
+      "name": "AB Tasty",
+      "categories": ["feature-management", "analytics"],
+      "website": "https://www.abtasty.com",
+      "icon": "abtasty.svg",
+      "scripts": ["try\\.abtasty\\.com/"],
+      "cookies": { "ABTasty": "" },
+      "js": { "ABTasty": "" }
+    },
+    {
+      "name": "Kameleoon",
+      "categories": ["feature-management", "analytics"],
+      "website": "https://www.kameleoon.com",
+      "icon": "kameleoon.svg",
+      "scripts": ["kameleoon\\.eu/", "kameleoon\\.io/"],
+      "cookies": { "kameleoonVisitorCode": "" },
+      "js": { "Kameleoon": "" }
+    },
+    {
+      "name": "DevCycle",
+      "categories": ["feature-management"],
+      "website": "https://devcycle.com",
+      "icon": "devcycle.svg",
+      "scripts": ["sdk-api\\.devcycle\\.com/", "bucketing-api\\.devcycle\\.com/"],
+      "js": { "DevCycle": "" }
+    },
+    {
+      "name": "Harness Feature Flags",
+      "categories": ["feature-management"],
+      "website": "https://www.harness.io/products/feature-flags",
+      "icon": "harness.svg",
+      "scripts": ["config\\.ff\\.harness\\.io/", "events\\.ff\\.harness\\.io/"]
+    },
+    {
+      "name": "CloudBees Feature Management",
+      "categories": ["feature-management"],
+      "website": "https://www.cloudbees.com/capabilities/feature-management",
+      "icon": "cloudbees.svg",
+      "scripts": ["x-api\\.rollout\\.io/", "/rox(?:\\.min)?\\.js"],
+      "js": { "Rox": "" }
+    },
+    {
+      "name": "Eppo",
+      "categories": ["feature-management", "analytics"],
+      "website": "https://www.geteppo.com",
+      "icon": "eppo.svg",
+      "scripts": ["fscdn\\.eppo\\.cloud/", "eppo\\.cloud/"]
+    },
+    {
+      "name": "Firebase Remote Config",
+      "categories": ["feature-management"],
+      "website": "https://firebase.google.com/products/remote-config",
+      "icon": "firebase.svg",
+      "scripts": ["firebaseremoteconfig\\.googleapis\\.com/", "firebase-remote-config"],
+      "implies": ["Firebase"]
+    }
+  ]
+}

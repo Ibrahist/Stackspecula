@@ -7,7 +7,11 @@
       "categories": ["analytics"],
       "website": "https://marketingplatform.google.com/about/analytics/",
       "icon": "google-analytics.svg",
-      "scripts": ["googletagmanager\\.com/gtag/js", "google-analytics\\.com/(?:analytics|ga)\\.js"],
+      "scripts": [
+        "googletagmanager\\.com/gtag/js",
+        "google-analytics\\.com/(?:analytics|ga)\\.js",
+        "google-analytics\\.com/g/collect"
+      ],
       "cookies": {
         "_ga": "",
         "_gid": ""
@@ -65,7 +69,7 @@
       "categories": ["analytics"],
       "website": "https://mixpanel.com",
       "icon": "mixpanel.svg",
-      "scripts": ["cdn\\.mxpnl\\.com/"],
+      "scripts": ["cdn\\.mxpnl\\.com/", "api-js\\.mixpanel\\.com/"],
       "js": {
         "mixpanel.track": ""
       }
@@ -75,27 +79,33 @@
       "categories": ["analytics"],
       "website": "https://amplitude.com",
       "icon": "amplitude.svg",
-      "scripts": ["cdn\\.amplitude\\.com/"],
+      "scripts": ["cdn\\.amplitude\\.com/", "api2\\.amplitude\\.com/"],
       "js": {
         "amplitude.getInstance": ""
       }
     },
     {
       "name": "Segment",
-      "categories": ["analytics"],
+      "categories": ["analytics", "customer-data-platform"],
       "website": "https://segment.com",
       "icon": "segment.svg",
-      "scripts": ["cdn\\.segment\\.com/analytics\\.js"],
+      "scripts": ["cdn\\.segment\\.com/analytics\\.js", "api\\.segment\\.io/"],
       "js": {
         "analytics.identify": ""
       }
     },
     {
       "name": "PostHog",
-      "categories": ["analytics"],
+      "categories": ["analytics", "feature-management"],
       "website": "https://posthog.com",
       "icon": "posthog.svg",
-      "scripts": ["app\\.posthog\\.com/static/", "us\\.i\\.posthog\\.com/"],
+      "scripts": [
+        "app\\.posthog\\.com/static/",
+        "us\\.i\\.posthog\\.com/",
+        "eu\\.i\\.posthog\\.com/",
+        "us-assets\\.i\\.posthog\\.com/",
+        "eu-assets\\.i\\.posthog\\.com/"
+      ],
       "js": {
         "posthog.capture": ""
       }
@@ -132,20 +142,26 @@
     },
     {
       "name": "Sentry",
-      "categories": ["analytics"],
+      "categories": ["analytics", "rum", "issue-trackers"],
       "website": "https://sentry.io",
       "icon": "sentry.svg",
-      "scripts": ["browser\\.sentry-cdn\\.com/", "js\\.sentry-cdn\\.com/"],
+      "scripts": [
+        "browser\\.sentry-cdn\\.com/([\\d.]+)/\\;version:\\1",
+        "browser\\.sentry-cdn\\.com/",
+        "js\\.sentry-cdn\\.com/",
+        "ingest(?:\\.[a-z]+)?\\.sentry\\.io/"
+      ],
       "js": {
-        "__SENTRY__.hub": ""
+        "__SENTRY__.hub": "",
+        "__SENTRY__": ""
       }
     },
     {
       "name": "Datadog RUM",
-      "categories": ["analytics"],
+      "categories": ["analytics", "rum"],
       "website": "https://www.datadoghq.com",
       "icon": "datadog.svg",
-      "scripts": ["datadoghq-browser-agent\\.com/"],
+      "scripts": ["datadoghq-browser-agent\\.com/", "browser-intake-datadoghq\\.com/"],
       "js": {
         "DD_RUM": ""
       }

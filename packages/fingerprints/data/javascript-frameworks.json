@@ -103,7 +103,7 @@
     },
     {
       "name": "Astro",
-      "categories": ["javascript-frameworks"],
+      "categories": ["javascript-frameworks", "static-site-generators"],
       "website": "https://astro.build",
       "icon": "astro.svg",
       "meta": {
@@ -144,7 +144,7 @@
     },
     {
       "name": "Gatsby",
-      "categories": ["javascript-frameworks"],
+      "categories": ["javascript-frameworks", "static-site-generators"],
       "website": "https://www.gatsbyjs.com",
       "icon": "gatsby.svg",
       "meta": {

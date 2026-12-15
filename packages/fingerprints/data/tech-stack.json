@@ -131,6 +131,62 @@
       "website": "https://webassembly.org",
       "icon": "wasm.svg",
       "scripts": ["\\.wasm(?:\\?|$)"]
+    },
+    {
+      "name": "Spring Boot Stack",
+      "categories": ["tech-stack"],
+      "website": "https://spring.io/projects/spring-boot",
+      "icon": "springboot.svg",
+      "headers": {
+        "x-application-context": ""
+      },
+      "html": ["Whitelabel Error Page", "org\\.springframework\\."],
+      "implies": ["Spring Boot", "Java"]
+    },
+    {
+      "name": "ASP.NET Core Stack",
+      "categories": ["tech-stack"],
+      "website": "https://dotnet.microsoft.com/apps/aspnet",
+      "icon": "dotnet.svg",
+      "headers": {
+        "server": ["^Kestrel$"]
+      },
+      "cookies": {
+        ".AspNetCore.Antiforgery": "",
+        ".AspNetCore.Session": ""
+      },
+      "implies": ["ASP.NET Core", "C#", ".NET"]
+    },
+    {
+      "name": "Blazor WASM Stack",
+      "categories": ["tech-stack"],
+      "website": "https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor",
+      "icon": "blazor.svg",
+      "scripts": ["_framework/blazor\\.webassembly\\.js"],
+      "implies": ["Blazor", "C#", ".NET", "WebAssembly"]
+    },
+    {
+      "name": "C++ WebAssembly Stack",
+      "categories": ["tech-stack"],
+      "website": "https://emscripten.org",
+      "icon": "cplusplus.svg",
+      "scripts": ["emscripten"],
+      "js": {
+        "Module._malloc": "",
+        "Module.cwrap": ""
+      },
+      "implies": ["C++", "Emscripten", "WebAssembly"]
+    },
+    {
+      "name": "Ruby on Rails Stack",
+      "categories": ["tech-stack"],
+      "website": "https://rubyonrails.org",
+      "icon": "rails.svg",
+      "meta": {
+        "csrf-param": "^authenticity_token$"
+      },
+      "html": ["data-turbo-track=\"reload\""],
+      "implies": ["Ruby on Rails", "Ruby"]
     }
   ]
 }

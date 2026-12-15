@@ -18,10 +18,12 @@ import {
   parseSetCookieHeader,
 } from '../utils/signals.js'
 
-const MAX_BUFFERED_URLS = 200
+const MAX_BUFFERED_URLS = 400
 const SETTINGS_KEY = 'webnaxx_settings'
 const TAB_BUFFER_PREFIX = 'webnaxx_tab_buffer_'
 const TAB_RESULT_PREFIX = 'webnaxx_tab_result_'
+const AUTO_SCAN_CACHE_TTL_MS = 30_000
+const WEB_ORIGINS = ['http://*/*', 'https://*/*']
 
 interface SessionStorageArea {
   get(keys?: string | string[] | null): Promise<Record<string, unknown>>
@@ -41,6 +43,7 @@ interface SerializedTabNetworkBuffer {
 
 const tabBuffers = new Map<number, TabNetworkBuffer>()
 const tabResults = new Map<number, ScanResult>()
+const inFlightScans = new Map<number, Promise<TabScanPayload>>()
 
 function getSessionStorage(): SessionStorageArea | null {
   const storage = browser.storage as unknown as
@@ -193,25 +196,27 @@ async function loadSettings(): Promise<ExtensionSettings> {
   if (cachedSettings) return cachedSettings
   const raw = await browser.storage.local.get([SETTINGS_KEY])
   const stored = (raw[SETTINGS_KEY] ?? {}) as Partial<ExtensionSettings>
+  const theme = stored.theme === 'dark' ? 'dark' : 'light'
 
   cachedSettings = {
     ...DEFAULT_SETTINGS,
     ...stored,
-    theme: 'light',
+    theme,
   }
   return cachedSettings
 }
 
 async function saveSettings(patch: Partial<ExtensionSettings>): Promise<ExtensionSettings> {
   const current = await loadSettings()
+  const nextTheme = patch.theme === 'dark' || patch.theme === 'light' ? patch.theme : current.theme
   cachedSettings = {
     ...current,
     ...patch,
-    theme: 'light',
+    theme: nextTheme,
   }
   await browser.storage.local.set({
     [SETTINGS_KEY]: cachedSettings,
-    webnaxx_theme: 'light',
+    webnaxx_theme: nextTheme,
   })
   return cachedSettings
 }
@@ -306,15 +311,13 @@ function registerWebRequestObservers(): void {
         filter: { urls: string[] },
         extra: string[],
       ) => void
-    )(onHeadersReceived, { urls: ['<all_urls>'] }, ['responseHeaders', 'extraHeaders'])
+    )(onHeadersReceived, { urls: WEB_ORIGINS }, ['responseHeaders', 'extraHeaders'])
     registered = true
   } catch {
     try {
-      browser.webRequest.onHeadersReceived.addListener(
-        onHeadersReceived,
-        { urls: ['<all_urls>'] },
-        ['responseHeaders'],
-      )
+      browser.webRequest.onHeadersReceived.addListener(onHeadersReceived, { urls: WEB_ORIGINS }, [
+        'responseHeaders',
+      ])
       registered = true
     } catch {
       // Ignore if host permission is required before attaching webRequest listeners
@@ -323,7 +326,7 @@ function registerWebRequestObservers(): void {
 
   if (browser.webRequest.onCompleted) {
     try {
-      browser.webRequest.onCompleted.addListener(onRequestCompleted, { urls: ['<all_urls>'] })
+      browser.webRequest.onCompleted.addListener(onRequestCompleted, { urls: WEB_ORIGINS })
       registered = true
     } catch {
       // Ignore if host permission is required before attaching webRequest listeners
@@ -347,15 +350,19 @@ function unregisterWebRequestObservers(): void {
   webRequestRegistered = false
 }
 
+async function hasWebHostPermission(): Promise<boolean> {
+  if (!browser.permissions?.contains) return false
+  try {
+    return await browser.permissions.contains({ origins: WEB_ORIGINS })
+  } catch {
+    return false
+  }
+}
+
 export async function syncWebRequestObservers(): Promise<boolean> {
   if (!browser.permissions?.contains) return false
   const seq = ++permissionSyncSeq
-  let granted = false
-  try {
-    granted = await browser.permissions.contains({ origins: ['<all_urls>'] })
-  } catch {
-    granted = false
-  }
+  const granted = await hasWebHostPermission()
 
   if (seq !== permissionSyncSeq) return granted
 
@@ -378,11 +385,19 @@ async function updateBadge(tabId: number, count: number | null): Promise<void> {
     if (count !== null && browser.action.setBadgeBackgroundColor) {
       await browser.action.setBadgeBackgroundColor({ tabId, color: '#FACC15' })
     }
-    const actionWithTextColor = browser.action as unknown as {
+    const actionWithExtras = browser.action as unknown as {
       setBadgeTextColor?: (details: { tabId: number; color: string }) => Promise<void>
+      setTitle?: (details: { tabId: number; title: string }) => Promise<void>
     }
-    if (count !== null && actionWithTextColor.setBadgeTextColor) {
-      await actionWithTextColor.setBadgeTextColor({ tabId, color: '#0A0A0A' })
+    if (count !== null && actionWithExtras.setBadgeTextColor) {
+      await actionWithExtras.setBadgeTextColor({ tabId, color: '#0A0A0A' })
+    }
+    if (actionWithExtras.setTitle) {
+      const title =
+        count === null
+          ? 'Webnaxx'
+          : `Webnaxx — ${count} ${count === 1 ? 'technology' : 'technologies'} detected`
+      await actionWithExtras.setTitle({ tabId, title })
     }
   } catch {
     // Ignore badge styling errors on browsers with partial badge APIs
@@ -415,7 +430,7 @@ async function injectScriptsIntoTab(tabId: number): Promise<void> {
   })
 }
 
-async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
+async function runTabScan(tabId: number, force = false): Promise<TabScanPayload> {
   const settings = await loadSettings()
   const tab = await browser.tabs.get(tabId)
   const url = tab.url
@@ -431,7 +446,13 @@ async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
   }
 
   const cached = await loadTabResult(tabId)
-  if (!force && cached && cached.url === url && Date.now() - cached.scannedAt < 5000) {
+  if (
+    !force &&
+    cached &&
+    cached.url === url &&
+    Date.now() - cached.scannedAt < AUTO_SCAN_CACHE_TTL_MS
+  ) {
+    await updateBadge(tabId, cached.technologies.length)
     return { status: 'ok', result: cached }
   }
 
@@ -466,30 +487,150 @@ async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
     await updateBadge(tabId, result.technologies.length)
     return { status: 'ok', result }
   } catch (err) {
+    // Fallback to passive network header/cookie/script buffer when content injection is blocked
+    const networkBuffer = await loadTabBuffer(tabId)
+    if (
+      networkBuffer &&
+      (Object.keys(networkBuffer.headers).length > 0 ||
+        Object.keys(networkBuffer.cookies).length > 0 ||
+        networkBuffer.scripts.size > 0)
+    ) {
+      const merged = mergeTabSignals({ url, title: tab.title ?? '' }, networkBuffer)
+      const result = detectTechnologies(merged, {
+        customFingerprints: settings.customFingerprints,
+        enabledCategories: settings.enabledCategories,
+      })
+      await persistTabResult(tabId, result)
+      await updateBadge(tabId, result.technologies.length)
+      return { status: 'ok', result }
+    }
     const msg = err instanceof Error ? err.message : String(err)
     return { status: 'error', error: msg }
   }
 }
 
+async function scanTab(tabId: number, force = false): Promise<TabScanPayload> {
+  if (!force) {
+    const existing = inFlightScans.get(tabId)
+    if (existing) return existing
+  }
+  const promise = runTabScan(tabId, force).finally(() => {
+    if (inFlightScans.get(tabId) === promise) {
+      inFlightScans.delete(tabId)
+    }
+  })
+  inFlightScans.set(tabId, promise)
+  return promise
+}
+
+export async function autoScanTab(tabId: number, force = false): Promise<TabScanPayload | null> {
+  if (tabId < 0) return null
+  const granted = await hasWebHostPermission()
+  if (!granted) {
+    const cached = await loadTabResult(tabId)
+    if (cached) {
+      await updateBadge(tabId, cached.technologies.length)
+      return { status: 'ok', result: cached }
+    }
+    return null
+  }
+  try {
+    return await scanTab(tabId, force)
+  } catch {
+    return null
+  }
+}
+
+async function autoScanOpenActiveTabs(force = false): Promise<void> {
+  if (!browser.tabs?.query) return
+  if (!(await hasWebHostPermission())) return
+  try {
+    const tabs = await browser.tabs.query({ active: true })
+    for (const tab of tabs) {
+      if (tab.id !== undefined && isScannableUrl(tab.url)) {
+        void autoScanTab(tab.id, force)
+      }
+    }
+  } catch {
+    // Ignore tab query errors during startup or restricted windows
+  }
+}
+
 registerWebRequestObservers()
-void syncWebRequestObservers()
+void syncWebRequestObservers().then((granted) => {
+  if (granted) void autoScanOpenActiveTabs(false)
+})
 
 browser.permissions?.onAdded?.addListener(() => {
-  void syncWebRequestObservers()
+  void syncWebRequestObservers().then((granted) => {
+    if (granted) void autoScanOpenActiveTabs(true)
+  })
 })
 
 browser.permissions?.onRemoved?.addListener(() => {
   void syncWebRequestObservers()
 })
 
+browser.tabs?.onUpdated?.addListener((tabId, changeInfo, tab) => {
+  if (changeInfo.status === 'loading' && changeInfo.url) {
+    tabResults.delete(tabId)
+    void updateBadge(tabId, null)
+    return
+  }
+
+  const targetUrl = changeInfo.url ?? tab?.url
+  if (changeInfo.status === 'complete') {
+    if (isScannableUrl(targetUrl)) {
+      void autoScanTab(tabId, false)
+    } else if (targetUrl) {
+      void updateBadge(tabId, null)
+    }
+    return
+  }
+
+  if (changeInfo.url && tab?.status === 'complete' && isScannableUrl(changeInfo.url)) {
+    void autoScanTab(tabId, true)
+  }
+})
+
+browser.tabs?.onActivated?.addListener(({ tabId }) => {
+  void (async () => {
+    try {
+      const tab = await browser.tabs.get(tabId)
+      if (!isScannableUrl(tab.url)) {
+        await updateBadge(tabId, null)
+        return
+      }
+      const cached = await loadTabResult(tabId)
+      if (cached && cached.url === tab.url) {
+        await updateBadge(tabId, cached.technologies.length)
+        return
+      }
+      await autoScanTab(tabId, false)
+    } catch {
+      // Ignore closed or restricted tabs
+    }
+  })()
+})
+
 browser.tabs?.onRemoved?.addListener((tabId) => {
+  inFlightScans.delete(tabId)
   void deleteTabState(tabId)
+})
+
+browser.runtime.onStartup?.addListener(() => {
+  void syncWebRequestObservers().then((granted) => {
+    if (granted) void autoScanOpenActiveTabs(false)
+  })
 })
 
 browser.runtime.onInstalled.addListener((details) => {
   if (details.reason === 'install') {
     void saveSettings(DEFAULT_SETTINGS)
   }
+  void syncWebRequestObservers().then((granted) => {
+    if (granted) void autoScanOpenActiveTabs(true)
+  })
 })
 
 browser.runtime.onMessage.addListener((message: unknown, sender): Promise<unknown> | undefined => {

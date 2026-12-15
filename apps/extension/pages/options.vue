@@ -1,7 +1,44 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
   <div class="min-h-screen w-full flex flex-col bg-wnx-bg text-wnx-text">
-    <AppNavbar />
+    <header
+      v-if="inExtension"
+      class="wnx-ext-header sticky top-0 z-30 w-full border-b border-wnx-border bg-white/95 backdrop-blur-md px-4 sm:px-6 py-3 flex items-center justify-between gap-3"
+    >
+      <div class="flex items-center gap-2.5">
+        <img src="/icons/logo.svg" alt="Webnaxx logo" width="30" height="30" class="w-7 h-7" />
+        <span class="text-base font-bold tracking-tight text-wnx-text">Webnaxx</span>
+        <span
+          class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-accent text-wnx-black font-mono-version"
+        >
+          v{{ store.extensionVersion }}
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          :aria-label="t('popup.toggleTheme')"
+          :title="t('popup.toggleTheme')"
+          class="wnx-ext-control px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
+          @click="store.toggleTheme()"
+        >
+          <ReactIcon
+            :name="store.theme === 'dark' ? 'LuSun' : 'LuMoon'"
+            :color="store.theme === 'dark' ? '#FACC15' : '#2563EB'"
+            class="w-3.5 h-3.5"
+          />
+          <span>{{ store.theme === 'dark' ? 'Light' : 'Dark' }}</span>
+        </button>
+        <NuxtLink
+          to="/popup"
+          class="wnx-ext-control px-3.5 py-1.5 rounded-full text-xs font-bold bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
+        >
+          <ReactIcon name="LuRadar" class="w-3.5 h-3.5 text-wnx-primary" />
+          <span>{{ t('nav.popup') }}</span>
+        </NuxtLink>
+      </div>
+    </header>
+    <AppNavbar v-else />
 
     <!-- Page Header Band -->
     <section class="wnx-hero-backdrop w-full border-b border-wnx-border">
@@ -35,7 +72,10 @@
     <!-- Boxed Settings Grid -->
     <main class="w-full flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-6">
       <!-- Enabled Categories (Full Width) -->
-      <section class="rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm">
+      <section
+        data-reveal
+        class="wnx-ext-card rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
+      >
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <h2 class="text-lg font-bold">{{ t('options.categoriesTitle') }}</h2>
@@ -52,7 +92,7 @@
 
         <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
           <label
-            v-for="catId in FINGERPRINT_CATEGORIES"
+            v-for="catId in orderedCategories"
             :key="catId"
             class="flex items-center gap-2.5 rounded-2xl bg-wnx-surface border border-wnx-border px-3.5 py-2.5 text-xs font-semibold cursor-pointer hover:border-wnx-primary transition-colors"
           >
@@ -63,8 +103,9 @@
               @change="toggleCategoryEnabled(catId)"
             />
             <ReactIcon
-              :name="getCategoryReactIcon(catId)"
-              class="w-3.5 h-3.5 text-wnx-primary shrink-0"
+              :name="getCategoryReactIconSpec(catId).icon"
+              :color="getCategoryReactIconSpec(catId).color"
+              class="w-4 h-4 shrink-0"
             />
             <span>{{ t(`categories.${catId}`) }}</span>
           </label>
@@ -75,7 +116,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         <div class="min-w-0 flex flex-col gap-6">
           <!-- Per-Site Ignore List -->
-          <section class="rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm">
+          <section
+            data-reveal
+            class="wnx-ext-card rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
+          >
             <h2 class="text-lg font-bold">{{ t('options.ignoreListTitle') }}</h2>
             <p class="text-xs text-wnx-muted mt-1 mb-4">{{ t('options.ignoreListDesc') }}</p>
 
@@ -121,7 +165,8 @@
 
           <!-- Privacy, Deep Probes & Optional Host Permissions -->
           <section
-            class="rounded-3xl bg-white border border-wnx-border p-6 sm:p-7 shadow-wnx-sm space-y-4"
+            data-reveal
+            class="wnx-ext-card rounded-3xl bg-white border border-wnx-border p-6 sm:p-7 shadow-wnx-sm space-y-4"
           >
             <h2 class="text-lg font-bold">{{ t('options.probesTitle') }}</h2>
 
@@ -201,7 +246,9 @@
 
         <!-- Custom Fingerprints -->
         <section
-          class="min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
+          data-reveal
+          data-reveal-delay="1"
+          class="wnx-ext-card min-w-0 rounded-3xl bg-white border border-wnx-border p-5 sm:p-7 shadow-wnx-sm"
         >
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
@@ -249,20 +296,37 @@
         </section>
       </div>
     </main>
+
+    <AppFooter v-if="!inExtension" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { FINGERPRINT_CATEGORIES, type CategoryId } from '@webnaxx/fingerprints'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from '~/composables/useI18n'
+import { useScrollReveal } from '~/composables/useScrollReveal'
+import { sortCategoriesForDisplay } from '~/src/utils/categories'
 import { parseCustomFingerprintsJson } from '~/src/utils/customFingerprints'
-import { getCategoryReactIcon } from '~/src/utils/icons'
+import { isBrowserExtensionContext } from '~/src/utils/env'
+import { getCategoryReactIconSpec } from '~/src/utils/icons'
 import { normalizeIgnoredHost } from '~/src/utils/signals'
 import { useExtensionStore } from '~/stores/extension'
 
 const store = useExtensionStore()
 const { t } = useI18n()
+const inExtension = isBrowserExtensionContext()
+if (!inExtension) {
+  useScrollReveal()
+}
+
+const orderedCategories = computed(() =>
+  sortCategoriesForDisplay(
+    FINGERPRINT_CATEGORIES,
+    (id) => id,
+    (id) => t(`categories.${id}`),
+  ),
+)
 
 const newHost = ref('')
 const customJsonText = ref('')

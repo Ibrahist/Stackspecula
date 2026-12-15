@@ -110,7 +110,7 @@
     },
     {
       "name": "Stripe",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "payment-processors"],
       "website": "https://stripe.com",
       "icon": "stripe.svg",
       "scripts": ["js\\.stripe\\.com/v(\\d+)/\\;version:\\1"],
@@ -120,7 +120,7 @@
     },
     {
       "name": "PayPal",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "payment-processors"],
       "website": "https://www.paypal.com",
       "icon": "paypal.svg",
       "scripts": ["paypal\\.com/sdk/js", "paypalobjects\\.com/"],
@@ -204,6 +204,372 @@
         "webpackChunk": "",
         "__webpack_require__": ""
       }
+    },
+    {
+      "name": "Spring Boot",
+      "categories": ["miscellaneous"],
+      "website": "https://spring.io/projects/spring-boot",
+      "icon": "springboot.svg",
+      "headers": {
+        "x-application-context": ""
+      },
+      "html": ["Whitelabel Error Page", "org\\.springframework\\."],
+      "url": ["/actuator(?:/|$)"],
+      "implies": ["Java"]
+    },
+    {
+      "name": "Quarkus",
+      "categories": ["miscellaneous"],
+      "website": "https://quarkus.io",
+      "icon": "quarkus.svg",
+      "headers": {
+        "x-powered-by": ["^Quarkus"],
+        "server": ["^Quarkus"]
+      },
+      "url": ["/q/health", "/q/dev-ui"],
+      "implies": ["Java"]
+    },
+    {
+      "name": "Micronaut",
+      "categories": ["miscellaneous"],
+      "website": "https://micronaut.io",
+      "icon": "micronaut.svg",
+      "headers": {
+        "x-powered-by": ["^Micronaut"],
+        "server": ["^Micronaut"]
+      },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Jakarta EE",
+      "categories": ["miscellaneous"],
+      "website": "https://jakarta.ee",
+      "icon": "jakartaee.svg",
+      "headers": {
+        "x-powered-by": [
+          "Jakarta",
+          "Servlet/([\\d.]+)\\;version:\\1",
+          "JSF/([\\d.]+)\\;version:\\1"
+        ]
+      },
+      "html": ["javax\\.faces\\.ViewState", "jakarta\\.faces\\.ViewState"],
+      "implies": ["Java"]
+    },
+    {
+      "name": "Vaadin",
+      "categories": ["miscellaneous"],
+      "website": "https://vaadin.com",
+      "icon": "vaadin.svg",
+      "scripts": ["vaadinPush\\.js", "VAADIN/static/client/"],
+      "html": ["vaadin-app-layout", "VAADIN/"],
+      "js": {
+        "vaadin": ""
+      },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Apache Struts",
+      "categories": ["miscellaneous"],
+      "website": "https://struts.apache.org",
+      "icon": "struts.svg",
+      "url": ["\\.action(?:\\?|$)"],
+      "html": ["org\\.apache\\.struts", "struts2"],
+      "implies": ["Java"]
+    },
+    {
+      "name": "Play Framework",
+      "categories": ["miscellaneous"],
+      "website": "https://www.playframework.com",
+      "icon": "play.svg",
+      "headers": {
+        "x-powered-by": ["^Play"]
+      },
+      "cookies": {
+        "PLAY_SESSION": "",
+        "PLAY_FLASH": ""
+      },
+      "implies": ["Java", "Scala"]
+    },
+    {
+      "name": "Grails",
+      "categories": ["miscellaneous"],
+      "website": "https://grails.org",
+      "icon": "grails.svg",
+      "headers": {
+        "x-grails": "",
+        "x-grails-cached": ""
+      },
+      "url": ["\\.gsp(?:\\?|$)"],
+      "implies": ["Java"]
+    },
+    {
+      "name": "ASP.NET Core",
+      "categories": ["miscellaneous"],
+      "website": "https://dotnet.microsoft.com/apps/aspnet",
+      "icon": "dotnet.svg",
+      "headers": {
+        "server": ["^Kestrel$"],
+        "x-powered-by": ["^ASP\\.NET"]
+      },
+      "cookies": {
+        ".AspNetCore.Antiforgery": "",
+        ".AspNetCore.Session": "",
+        ".AspNetCore.Cookies": ""
+      },
+      "html": ["name=\"__RequestVerificationToken\"\\;confidence:50"],
+      "implies": ["C#", ".NET"]
+    },
+    {
+      "name": "Blazor",
+      "categories": ["miscellaneous"],
+      "website": "https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor",
+      "icon": "blazor.svg",
+      "scripts": [
+        "_framework/blazor\\.webassembly\\.js",
+        "_framework/blazor\\.server\\.js",
+        "_framework/blazor\\.web\\.js"
+      ],
+      "html": ["<!--Blazor:", "blazor-error-ui"],
+      "js": {
+        "Blazor": ""
+      },
+      "implies": ["C#", ".NET", "ASP.NET Core"]
+    },
+    {
+      "name": "ASP.NET MVC",
+      "categories": ["miscellaneous"],
+      "website": "https://dotnet.microsoft.com/apps/aspnet/mvc",
+      "icon": "dotnet.svg",
+      "headers": {
+        "x-aspnetmvc-version": ["^([\\d.]+)\\;version:\\1"]
+      },
+      "implies": ["C#", ".NET"]
+    },
+    {
+      "name": "Umbraco",
+      "categories": ["miscellaneous", "cms"],
+      "website": "https://umbraco.com",
+      "icon": "umbraco.svg",
+      "headers": {
+        "x-umbraco-version": ["^([\\d.]+)\\;version:\\1"]
+      },
+      "meta": {
+        "generator": "Umbraco"
+      },
+      "cookies": {
+        "UMB_UCONTEXT": "",
+        "UMB-XSRF-TOKEN": ""
+      },
+      "implies": ["C#", ".NET"]
+    },
+    {
+      "name": "Orchard Core",
+      "categories": ["miscellaneous", "cms"],
+      "website": "https://orchardcore.net",
+      "icon": "orchardcore.svg",
+      "meta": {
+        "generator": "Orchard"
+      },
+      "cookies": {
+        "orchauth_": ""
+      },
+      "implies": ["C#", ".NET", "ASP.NET Core"]
+    },
+    {
+      "name": "ServiceStack",
+      "categories": ["miscellaneous"],
+      "website": "https://servicestack.net",
+      "icon": "servicestack.svg",
+      "headers": {
+        "x-powered-by": ["^ServiceStack(?:/([\\d.]+))?\\;version:\\1"]
+      },
+      "cookies": {
+        "ss-id": "",
+        "ss-pid": ""
+      },
+      "implies": ["C#", ".NET"]
+    },
+    {
+      "name": "Drogon",
+      "categories": ["miscellaneous"],
+      "website": "https://drogon.org",
+      "icon": "drogon.svg",
+      "headers": {
+        "server": ["^Drogon(?:/([\\d.]+))?\\;version:\\1"]
+      },
+      "implies": ["C++"]
+    },
+    {
+      "name": "Crow",
+      "categories": ["miscellaneous"],
+      "website": "https://crowcpp.org",
+      "icon": "crow.svg",
+      "headers": {
+        "server": ["^Crow(?:/([\\d.]+))?\\;version:\\1"]
+      },
+      "implies": ["C++"]
+    },
+    {
+      "name": "Wt",
+      "categories": ["miscellaneous"],
+      "website": "https://www.webtoolkit.eu/wt",
+      "icon": "wt.svg",
+      "headers": {
+        "server": ["^Wt(?:/([\\d.]+))?\\;version:\\1"]
+      },
+      "html": ["Wt\\.emit\\(", "class=\"Wt-domRoot\""],
+      "js": {
+        "Wt": ""
+      },
+      "implies": ["C++"]
+    },
+    {
+      "name": "CppCMS",
+      "categories": ["miscellaneous"],
+      "website": "http://cppcms.com",
+      "icon": "cppcms.svg",
+      "headers": {
+        "x-powered-by": ["^CppCMS(?:/([\\d.]+))?\\;version:\\1"]
+      },
+      "implies": ["C++"]
+    },
+    {
+      "name": "Pistache",
+      "categories": ["miscellaneous"],
+      "website": "https://pistacheio.github.io/pistache/",
+      "icon": "pistache.svg",
+      "headers": {
+        "server": ["^Pistache(?:/([\\d.]+))?\\;version:\\1"]
+      },
+      "implies": ["C++"]
+    },
+    {
+      "name": "Emscripten",
+      "categories": ["miscellaneous"],
+      "website": "https://emscripten.org",
+      "icon": "emscripten.svg",
+      "scripts": ["emscripten"],
+      "html": ["emscripten-canvas"],
+      "js": {
+        "Module._malloc": "",
+        "Module.cwrap": ""
+      },
+      "implies": ["C++", "WebAssembly"]
+    },
+    {
+      "name": "Sinatra",
+      "categories": ["miscellaneous"],
+      "website": "https://sinatrarb.com",
+      "icon": "sinatra.svg",
+      "headers": {
+        "server": ["^Sinatra(?:/([\\d.]+))?\\;version:\\1"],
+        "x-powered-by": ["^Sinatra"]
+      },
+      "cookies": {
+        "rack.session": "\\;confidence:40"
+      },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Hanami",
+      "categories": ["miscellaneous"],
+      "website": "https://hanamirb.org",
+      "icon": "hanami.svg",
+      "headers": {
+        "x-powered-by": ["^Hanami"]
+      },
+      "cookies": {
+        "hanami.session": ""
+      },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Roda",
+      "categories": ["miscellaneous"],
+      "website": "https://roda.jeremyevans.net",
+      "icon": "roda.svg",
+      "headers": {
+        "x-powered-by": ["^Roda"]
+      },
+      "cookies": {
+        "_roda_session": ""
+      },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Padrino",
+      "categories": ["miscellaneous"],
+      "website": "https://padrinorb.com",
+      "icon": "padrino.svg",
+      "headers": {
+        "x-powered-by": ["^Padrino"]
+      },
+      "meta": {
+        "generator": "Padrino"
+      },
+      "implies": ["Ruby", "Sinatra"]
+    },
+    {
+      "name": "Grape",
+      "categories": ["miscellaneous"],
+      "website": "https://ruby-grape.org",
+      "icon": "grape.svg",
+      "headers": {
+        "x-powered-by": ["^Grape"],
+        "x-cascade": ["^pass$\\;confidence:40"]
+      },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Hotwire Turbo",
+      "categories": ["miscellaneous", "javascript-libraries"],
+      "website": "https://turbo.hotwired.dev",
+      "icon": "hotwire.svg",
+      "html": ["<turbo-frame", "<turbo-stream", "data-turbo-track="],
+      "js": {
+        "Turbo": ""
+      }
+    },
+    {
+      "name": "Stimulus",
+      "categories": ["miscellaneous", "javascript-libraries"],
+      "website": "https://stimulus.hotwired.dev",
+      "icon": "stimulus.svg",
+      "html": ["data-controller=", "data-action="],
+      "js": {
+        "Stimulus": ""
+      }
+    },
+    {
+      "name": "Bridgetown",
+      "categories": ["miscellaneous", "blogs"],
+      "website": "https://www.bridgetownrb.com",
+      "icon": "bridgetown.svg",
+      "meta": {
+        "generator": "Bridgetown(?:\\s+v?([\\d.]+))?\\;version:\\1"
+      },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Middleman",
+      "categories": ["miscellaneous", "blogs"],
+      "website": "https://middlemanapp.com",
+      "icon": "middleman.svg",
+      "meta": {
+        "generator": "Middleman(?:\\s+v?([\\d.]+))?\\;version:\\1"
+      },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Spree Commerce",
+      "categories": ["miscellaneous", "ecommerce"],
+      "website": "https://spreecommerce.org",
+      "icon": "spree.svg",
+      "html": ["spree_user", "/spree/products/"],
+      "js": {
+        "Spree": ""
+      },
+      "implies": ["Ruby on Rails", "Ruby"]
     }
   ]
 }

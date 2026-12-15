@@ -52,7 +52,7 @@
     },
     {
       "name": "RudderStack",
-      "categories": ["tag-managers", "analytics"],
+      "categories": ["tag-managers", "analytics", "customer-data-platform"],
       "website": "https://www.rudderstack.com",
       "icon": "rudderstack.svg",
       "scripts": ["cdn\\.rudderlabs\\.com/"],
@@ -60,7 +60,7 @@
     },
     {
       "name": "Snowplow",
-      "categories": ["tag-managers", "analytics"],
+      "categories": ["tag-managers", "analytics", "customer-data-platform"],
       "website": "https://snowplow.io",
       "icon": "snowplow.svg",
       "scripts": ["/sp\\.js"],

@@ -1,0 +1,154 @@
+{
+  "version": "1.0.0",
+  "category": "operating-systems",
+  "technologies": [
+    {
+      "name": "Ubuntu",
+      "categories": ["operating-systems"],
+      "website": "https://ubuntu.com",
+      "icon": "ubuntu.svg",
+      "headers": {
+        "server": ["\\bUbuntu\\b"],
+        "x-powered-by": ["\\bUbuntu\\b"]
+      }
+    },
+    {
+      "name": "Debian",
+      "categories": ["operating-systems"],
+      "website": "https://www.debian.org",
+      "icon": "debian.svg",
+      "headers": {
+        "server": ["\\bDebian\\b"],
+        "x-powered-by": ["\\bDebian\\b"]
+      }
+    },
+    {
+      "name": "CentOS",
+      "categories": ["operating-systems"],
+      "website": "https://www.centos.org",
+      "icon": "centos.svg",
+      "headers": {
+        "server": ["\\bCentOS\\b"],
+        "x-powered-by": ["\\bCentOS\\b"]
+      }
+    },
+    {
+      "name": "Red Hat Enterprise Linux",
+      "categories": ["operating-systems"],
+      "website": "https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux",
+      "icon": "redhat.svg",
+      "headers": {
+        "server": ["Red Hat", "\\bRHEL\\b"],
+        "x-powered-by": ["Red Hat", "\\bRHEL\\b"]
+      }
+    },
+    {
+      "name": "AlmaLinux",
+      "categories": ["operating-systems"],
+      "website": "https://almalinux.org",
+      "icon": "almalinux.svg",
+      "headers": {
+        "server": ["\\bAlmaLinux\\b"]
+      }
+    },
+    {
+      "name": "Rocky Linux",
+      "categories": ["operating-systems"],
+      "website": "https://rockylinux.org",
+      "icon": "rockylinux.svg",
+      "headers": {
+        "server": ["Rocky Linux"]
+      }
+    },
+    {
+      "name": "Alpine Linux",
+      "categories": ["operating-systems"],
+      "website": "https://alpinelinux.org",
+      "icon": "alpinelinux.svg",
+      "headers": {
+        "server": ["\\bAlpine\\b"]
+      }
+    },
+    {
+      "name": "Fedora",
+      "categories": ["operating-systems"],
+      "website": "https://fedoraproject.org",
+      "icon": "fedora.svg",
+      "headers": {
+        "server": ["\\bFedora\\b"]
+      }
+    },
+    {
+      "name": "SUSE Linux",
+      "categories": ["operating-systems"],
+      "website": "https://www.suse.com",
+      "icon": "suse.svg",
+      "headers": {
+        "server": ["\\bSUSE\\b", "\\bSLES\\b"]
+      }
+    },
+    {
+      "name": "FreeBSD",
+      "categories": ["operating-systems"],
+      "website": "https://www.freebsd.org",
+      "icon": "freebsd.svg",
+      "headers": {
+        "server": ["\\bFreeBSD\\b"]
+      }
+    },
+    {
+      "name": "OpenBSD",
+      "categories": ["operating-systems"],
+      "website": "https://www.openbsd.org",
+      "icon": "openbsd.svg",
+      "headers": {
+        "server": ["\\bOpenBSD\\b"]
+      }
+    },
+    {
+      "name": "Windows Server",
+      "categories": ["operating-systems"],
+      "website": "https://www.microsoft.com/en-us/windows-server",
+      "icon": "windows.svg",
+      "headers": {
+        "server": ["\\bWin(?:32|64)\\b", "Microsoft-IIS", "Microsoft-HTTPAPI"]
+      }
+    },
+    {
+      "name": "Amazon Linux",
+      "categories": ["operating-systems"],
+      "website": "https://aws.amazon.com/linux/",
+      "icon": "amazonlinux.svg",
+      "headers": {
+        "server": ["Amazon Linux", "\\bamzn\\d+\\b"]
+      }
+    },
+    {
+      "name": "Arch Linux",
+      "categories": ["operating-systems"],
+      "website": "https://archlinux.org",
+      "icon": "archlinux.svg",
+      "headers": {
+        "server": ["Arch Linux"]
+      }
+    },
+    {
+      "name": "Gentoo",
+      "categories": ["operating-systems"],
+      "website": "https://www.gentoo.org",
+      "icon": "gentoo.svg",
+      "headers": {
+        "server": ["\\bGentoo\\b"]
+      }
+    },
+    {
+      "name": "UNIX",
+      "categories": ["operating-systems"],
+      "website": "https://www.opengroup.org/unix",
+      "icon": "unix.svg",
+      "headers": {
+        "server": ["\\(Unix\\)", "\\bUnix\\b"]
+      }
+    }
+  ]
+}

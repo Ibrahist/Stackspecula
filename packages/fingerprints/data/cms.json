@@ -192,7 +192,7 @@
     },
     {
       "name": "Hugo",
-      "categories": ["cms", "blogs"],
+      "categories": ["cms", "blogs", "static-site-generators"],
       "website": "https://gohugo.io",
       "icon": "hugo.svg",
       "meta": {

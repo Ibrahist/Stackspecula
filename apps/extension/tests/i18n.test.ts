@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { translateKey } from '../src/i18n/translate.js'
 
 describe('English UI messages', () => {
-  it('resolves all 28 category labels', () => {
+  it('resolves all 37 category labels', () => {
+    expect(FINGERPRINT_CATEGORIES.length).toBe(37)
     for (const cat of FINGERPRINT_CATEGORIES) {
       const val = translateKey(`categories.${cat}`)
       expect(val).not.toBe(`categories.${cat}`)
@@ -34,6 +35,10 @@ describe('English UI messages', () => {
       'popup.statusIgnored',
       'popup.statusError',
       'popup.statusScanFailed',
+      'popup.siteEnabled',
+      'popup.siteDisabled',
+      'popup.donatePrompt',
+      'popup.toggleTheme',
     ]
 
     for (const key of keys) {

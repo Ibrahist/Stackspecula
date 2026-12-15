@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 
 const repoRoot = resolve(import.meta.dirname, '..')
 const ALLOWED_PERMISSIONS = new Set(['activeTab', 'scripting', 'storage', 'webRequest'])
+const ALLOWED_HOST_PERMISSIONS = new Set(['http://*/*', 'https://*/*'])
 const ALLOWED_UNDERSCORE_DIRS = new Set(['_locales', '_metadata'])
 
 function checkNoReservedUnderscoreNames(dir, target) {
@@ -36,8 +37,10 @@ function checkChromiumManifest(target) {
       throw new Error(`${target}: unexpected permission "${perm}"`)
     }
   }
-  if (manifest.host_permissions && manifest.host_permissions.length > 0) {
-    throw new Error(`${target}: broad host_permissions must not be required at install`)
+  for (const hostPerm of manifest.host_permissions ?? []) {
+    if (!ALLOWED_HOST_PERMISSIONS.has(hostPerm)) {
+      throw new Error(`${target}: unexpected host_permission "${hostPerm}"`)
+    }
   }
   if (!manifest.content_security_policy?.extension_pages?.includes("script-src 'self'")) {
     throw new Error(`${target}: strict MV3 extension_pages CSP is required`)

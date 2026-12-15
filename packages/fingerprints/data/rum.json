@@ -1,0 +1,132 @@
+{
+  "version": "1.0.0",
+  "category": "rum",
+  "technologies": [
+    {
+      "name": "Dynatrace RUM",
+      "categories": ["rum", "performance"],
+      "website": "https://www.dynatrace.com",
+      "icon": "dynatrace.svg",
+      "scripts": ["js-cdn\\.dynatrace\\.com/", "ruxitagentjs"],
+      "cookies": { "dtCookie": "", "rxVisitor": "" },
+      "js": { "dtrum": "" }
+    },
+    {
+      "name": "AWS CloudWatch RUM",
+      "categories": ["rum", "performance"],
+      "website": "https://aws.amazon.com/cloudwatch/",
+      "icon": "aws-rum.svg",
+      "scripts": ["client\\.rum\\.[a-z0-9-]+\\.amazonaws\\.com/"],
+      "cookies": { "cwr_u": "", "cwr_s": "" },
+      "js": { "cwr": "" }
+    },
+    {
+      "name": "Pingdom RUM",
+      "categories": ["rum", "performance"],
+      "website": "https://www.pingdom.com",
+      "icon": "pingdom.svg",
+      "scripts": ["rum-static\\.pingdom\\.net/prum\\.min\\.js"],
+      "js": { "_prum": "" }
+    },
+    {
+      "name": "Akamai mPulse",
+      "categories": ["rum", "performance"],
+      "website": "https://www.akamai.com/products/mpulse-real-user-monitoring",
+      "icon": "mpulse.svg",
+      "scripts": ["s\\.go-mpulse\\.net/boomerang/"],
+      "js": { "BOOMR": "" }
+    },
+    {
+      "name": "Cloudflare Web Analytics",
+      "categories": ["rum", "analytics"],
+      "website": "https://www.cloudflare.com/web-analytics/",
+      "icon": "cloudflare.svg",
+      "scripts": ["static\\.cloudflareinsights\\.com/beacon\\.min\\.js"],
+      "implies": ["Cloudflare"]
+    },
+    {
+      "name": "Vercel Speed Insights",
+      "categories": ["rum", "performance"],
+      "website": "https://vercel.com/docs/speed-insights",
+      "icon": "vercel.svg",
+      "scripts": [
+        "/_vercel/speed-insights/script\\.js",
+        "va\\.vercel-scripts\\.com/v1/speed-insights/"
+      ],
+      "js": { "si": "\\;confidence:40" },
+      "implies": ["Vercel"]
+    },
+    {
+      "name": "DebugBear RUM",
+      "categories": ["rum", "performance"],
+      "website": "https://www.debugbear.com",
+      "icon": "debugbear.svg",
+      "scripts": ["cdn\\.debugbear\\.com/"],
+      "js": { "dbRum": "" }
+    },
+    {
+      "name": "Elastic APM RUM",
+      "categories": ["rum", "performance"],
+      "website": "https://www.elastic.co/observability/application-performance-monitoring",
+      "icon": "elastic.svg",
+      "scripts": ["elastic-apm-rum"],
+      "js": { "elasticApm": "" }
+    },
+    {
+      "name": "AppDynamics EUM",
+      "categories": ["rum", "performance"],
+      "website": "https://www.appdynamics.com",
+      "icon": "appdynamics.svg",
+      "scripts": ["cdn\\.appdynamics\\.com/adrum/"],
+      "js": { "ADRUM": "" }
+    },
+    {
+      "name": "Splunk RUM",
+      "categories": ["rum", "performance"],
+      "website": "https://www.splunk.com/en_us/products/real-user-monitoring.html",
+      "icon": "splunk.svg",
+      "scripts": ["cdn\\.signalfx\\.com/o11y-gdi-rum/"],
+      "js": { "SplunkRum": "" }
+    },
+    {
+      "name": "Grafana Faro",
+      "categories": ["rum", "performance"],
+      "website": "https://grafana.com/oss/faro/",
+      "icon": "grafana.svg",
+      "scripts": ["faro-web-sdk"],
+      "js": { "GrafanaFaroWebSdk": "" }
+    },
+    {
+      "name": "Instana EUM",
+      "categories": ["rum", "performance"],
+      "website": "https://www.ibm.com/products/instana",
+      "icon": "instana.svg",
+      "scripts": ["eum\\.instana\\.io/eum\\.min\\.js"],
+      "js": { "ineum": "" }
+    },
+    {
+      "name": "Catchpoint RUM",
+      "categories": ["rum", "performance"],
+      "website": "https://www.catchpoint.com",
+      "icon": "catchpoint.svg",
+      "scripts": ["g\\.3gl\\.net/jp/"],
+      "js": { "RProfiler": "" }
+    },
+    {
+      "name": "Atatus",
+      "categories": ["rum", "performance"],
+      "website": "https://www.atatus.com",
+      "icon": "atatus.svg",
+      "scripts": ["dmc1acwvwny3\\.cloudfront\\.net/atatus\\.js"],
+      "js": { "atatus": "" }
+    },
+    {
+      "name": "Boomerang.js",
+      "categories": ["rum", "performance"],
+      "website": "https://akamai.github.io/boomerang/",
+      "icon": "boomerang.svg",
+      "scripts": ["boomerang(?:-[\\d.]+)?(?:\\.min)?\\.js"],
+      "js": { "BOOMR.version": "^([\\d.]+)\\;version:\\1" }
+    }
+  ]
+}

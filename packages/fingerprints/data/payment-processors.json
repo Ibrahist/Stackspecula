@@ -1,0 +1,134 @@
+{
+  "version": "1.0.0",
+  "category": "payment-processors",
+  "technologies": [
+    {
+      "name": "Adyen",
+      "categories": ["payment-processors"],
+      "website": "https://www.adyen.com",
+      "icon": "adyen.svg",
+      "scripts": ["checkoutshopper-[a-z]+\\.adyen\\.com/", "adyen\\.js"],
+      "js": { "AdyenCheckout": "" }
+    },
+    {
+      "name": "Braintree",
+      "categories": ["payment-processors"],
+      "website": "https://www.braintreepayments.com",
+      "icon": "braintree.svg",
+      "scripts": ["js\\.braintreegateway\\.com/"],
+      "js": { "braintree.client": "" }
+    },
+    {
+      "name": "Square",
+      "categories": ["payment-processors"],
+      "website": "https://squareup.com",
+      "icon": "square.svg",
+      "scripts": ["web\\.squarecdn\\.com/v1/square\\.js", "js\\.squareup\\.com/v2/paymentform"],
+      "js": { "Square.payments": "" }
+    },
+    {
+      "name": "Klarna",
+      "categories": ["payment-processors"],
+      "website": "https://www.klarna.com",
+      "icon": "klarna.svg",
+      "scripts": ["x\\.klarnacdn\\.net/", "js\\.klarna\\.com/"],
+      "js": { "Klarna": "" }
+    },
+    {
+      "name": "Affirm",
+      "categories": ["payment-processors"],
+      "website": "https://www.affirm.com",
+      "icon": "affirm.svg",
+      "scripts": ["cdn1\\.affirm\\.com/js/"],
+      "js": { "affirm.checkout": "" }
+    },
+    {
+      "name": "Mollie",
+      "categories": ["payment-processors"],
+      "website": "https://www.mollie.com",
+      "icon": "mollie.svg",
+      "scripts": ["js\\.mollie\\.com/v(\\d+)/mollie\\.js\\;version:\\1"],
+      "js": { "Mollie": "" }
+    },
+    {
+      "name": "Razorpay",
+      "categories": ["payment-processors"],
+      "website": "https://razorpay.com",
+      "icon": "razorpay.svg",
+      "scripts": ["checkout\\.razorpay\\.com/v(\\d+)/checkout\\.js\\;version:\\1"],
+      "js": { "Razorpay": "" }
+    },
+    {
+      "name": "Checkout.com",
+      "categories": ["payment-processors"],
+      "website": "https://www.checkout.com",
+      "icon": "checkoutcom.svg",
+      "scripts": ["cdn\\.checkout\\.com/js/framesv2\\.min\\.js"],
+      "js": { "Frames": "\\;confidence:60" }
+    },
+    {
+      "name": "Authorize.Net",
+      "categories": ["payment-processors"],
+      "website": "https://www.authorize.net",
+      "icon": "authorizenet.svg",
+      "scripts": ["js\\.authorize\\.net/v(\\d+)/Accept\\.js\\;version:\\1"],
+      "js": { "Accept.dispatchData": "" }
+    },
+    {
+      "name": "Apple Pay",
+      "categories": ["payment-processors"],
+      "website": "https://www.apple.com/apple-pay/",
+      "icon": "applepay.svg",
+      "scripts": ["applepay\\.cdn-apple\\.com/jsapi/"],
+      "html": ["apple-pay-button"]
+    },
+    {
+      "name": "Google Pay",
+      "categories": ["payment-processors"],
+      "website": "https://pay.google.com",
+      "icon": "googlepay.svg",
+      "scripts": ["pay\\.google\\.com/gp/p/js/pay\\.js"],
+      "js": { "google.payments.api.PaymentsClient": "" }
+    },
+    {
+      "name": "Recurly",
+      "categories": ["payment-processors"],
+      "website": "https://recurly.com",
+      "icon": "recurly.svg",
+      "scripts": ["js\\.recurly\\.com/v(\\d+)/recurly\\.js\\;version:\\1"],
+      "js": { "recurly": "" }
+    },
+    {
+      "name": "Chargebee",
+      "categories": ["payment-processors"],
+      "website": "https://www.chargebee.com",
+      "icon": "chargebee.svg",
+      "scripts": ["js\\.chargebee\\.com/v(\\d+)/chargebee\\.js\\;version:\\1"],
+      "js": { "Chargebee": "" }
+    },
+    {
+      "name": "Paystack",
+      "categories": ["payment-processors"],
+      "website": "https://paystack.com",
+      "icon": "paystack.svg",
+      "scripts": ["js\\.paystack\\.co/v(\\d+)/inline\\.js\\;version:\\1"],
+      "js": { "PaystackPop": "" }
+    },
+    {
+      "name": "Flutterwave",
+      "categories": ["payment-processors"],
+      "website": "https://flutterwave.com",
+      "icon": "flutterwave.svg",
+      "scripts": ["checkout\\.flutterwave\\.com/v(\\d+)\\.js\\;version:\\1"],
+      "js": { "FlutterwaveCheckout": "" }
+    },
+    {
+      "name": "Worldpay",
+      "categories": ["payment-processors"],
+      "website": "https://www.worldpay.com",
+      "icon": "worldpay.svg",
+      "scripts": ["cdn\\.worldpay\\.com/v(\\d+)/worldpay\\.js\\;version:\\1"],
+      "js": { "Worldpay": "" }
+    }
+  ]
+}

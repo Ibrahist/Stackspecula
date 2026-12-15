@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import type { CategoryId, ScanResult, ScanSignals, TechnologyFingerprint } from '@webnaxx/detector'
 
-export type ThemeMode = 'light'
+export type ThemeMode = 'light' | 'dark'
 
 export interface ExtensionSettings {
   theme: ThemeMode
@@ -62,4 +62,4 @@ export interface TabScanPayload {
   error?: string
 }
 
-export type ContentCollectResponse = Omit<ScanSignals, 'headers' | 'requests'>
+export type ContentCollectResponse = Omit<ScanSignals, 'headers'>

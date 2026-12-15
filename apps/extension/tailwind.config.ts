@@ -11,7 +11,15 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Quicksand', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        sans: [
+          'Circular Regular',
+          'Circular Std',
+          'DM Sans',
+          'system-ui',
+          '-apple-system',
+          'Segoe UI',
+          'sans-serif',
+        ],
         mono: [
           'ui-monospace',
           'SFMono-Regular',

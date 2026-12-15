@@ -9,8 +9,8 @@ import {
 import { REACT_ICONS } from '../src/utils/reactIconsData.js'
 
 describe('React Icons mapping', () => {
-  it('provides a valid react-icons definition for all 28 detection categories', () => {
-    expect(FINGERPRINT_CATEGORIES.length).toBe(28)
+  it('provides a valid react-icons definition for all 37 detection categories', () => {
+    expect(FINGERPRINT_CATEGORIES.length).toBe(37)
     for (const cat of FINGERPRINT_CATEGORIES) {
       const iconName = getCategoryReactIcon(cat)
       const def = REACT_ICONS[iconName]
@@ -24,7 +24,17 @@ describe('React Icons mapping', () => {
     expect(getTechnologyReactIcon('PHP', ['programming-languages']).icon).toBe('SiPhp')
     expect(getTechnologyReactIcon('Python', ['programming-languages']).icon).toBe('SiPython')
     expect(getTechnologyReactIcon('Ruby', ['programming-languages']).icon).toBe('SiRuby')
+    expect(getTechnologyReactIcon('Ruby on Rails', ['miscellaneous']).icon).toBe('SiRubyonrails')
+    expect(getTechnologyReactIcon('Sinatra', ['miscellaneous']).icon).toBe('SiRubysinatra')
+    expect(getTechnologyReactIcon('Hotwire Turbo', ['miscellaneous']).icon).toBe('SiHotwire')
+    expect(getTechnologyReactIcon('Stimulus', ['miscellaneous']).icon).toBe('SiStimulus')
     expect(getTechnologyReactIcon('Java', ['programming-languages']).icon).toBe('FaJava')
+    expect(getTechnologyReactIcon('C#', ['programming-languages']).icon).toBe('SiSharp')
+    expect(getTechnologyReactIcon('C++', ['programming-languages']).icon).toBe('SiCplusplus')
+    expect(getTechnologyReactIcon('Spring Boot', ['miscellaneous']).icon).toBe('SiSpringboot')
+    expect(getTechnologyReactIcon('Quarkus', ['miscellaneous']).icon).toBe('SiQuarkus')
+    expect(getTechnologyReactIcon('Blazor', ['miscellaneous']).icon).toBe('SiBlazor')
+    expect(getTechnologyReactIcon('Drogon', ['miscellaneous']).icon).toBe('SiCplusplus')
     expect(getTechnologyReactIcon('.NET', ['programming-languages']).icon).toBe('SiDotnet')
     expect(getTechnologyReactIcon('Node.js', ['programming-languages']).icon).toBe('SiNodedotjs')
     expect(getTechnologyReactIcon('Go', ['programming-languages']).icon).toBe('SiGo')
@@ -41,14 +51,55 @@ describe('React Icons mapping', () => {
     expect(getTechnologyReactIcon('Tailwind CSS', ['ui-frameworks']).icon).toBe('SiTailwindcss')
     expect(getTechnologyReactIcon('WordPress', ['cms']).icon).toBe('SiWordpress')
     expect(getTechnologyReactIcon('Shopify', ['ecommerce']).icon).toBe('SiShopify')
-    expect(getTechnologyReactIcon('Stripe', ['miscellaneous']).icon).toBe('SiStripe')
+    expect(getTechnologyReactIcon('Stripe', ['miscellaneous', 'payment-processors']).icon).toBe(
+      'SiStripe',
+    )
+    expect(getTechnologyReactIcon('Adyen', ['payment-processors']).icon).toBe('SiAdyen')
+    expect(getTechnologyReactIcon('Grafana Faro', ['rum']).icon).toBe('SiGrafana')
+    expect(getTechnologyReactIcon('Dynatrace RUM', ['rum']).icon).toBe('SiDynatrace')
+    expect(getTechnologyReactIcon('Salesforce Data Cloud', ['customer-data-platform']).icon).toBe(
+      'FaSalesforce',
+    )
+    expect(getTechnologyReactIcon('mParticle', ['customer-data-platform']).icon).toBe('LuUsers')
+    expect(getTechnologyReactIcon('Ubuntu', ['operating-systems']).icon).toBe('SiUbuntu')
+    expect(getTechnologyReactIcon('Windows Server', ['operating-systems']).icon).toBe('FaWindows')
+    expect(getTechnologyReactIcon('Cloudways', ['paas']).icon).toBe('SiCloudways')
+    expect(getTechnologyReactIcon('OneTrust', ['security', 'cookie-compliance']).icon).toBe(
+      'LuCookie',
+    )
+    expect(getTechnologyReactIcon('Google Fonts', ['font-scripts']).icon).toBe('SiGooglefonts')
+    expect(getTechnologyReactIcon('Meta Pixel', ['analytics']).icon).toBe('SiMeta')
+    expect(getTechnologyReactIcon('Contentful', ['cms']).icon).toBe('SiContentful')
+    expect(getTechnologyReactIcon('Yoast SEO', ['wordpress-plugins']).icon).toBe('SiYoast')
+    expect(getTechnologyReactIcon('jsDelivr', ['cdn']).icon).toBe('SiJsdelivr')
+    expect(getTechnologyReactIcon('Algolia', ['databases']).icon).toBe('SiAlgolia')
+    expect(getTechnologyReactIcon('Font Awesome', ['primary-fonts']).icon).toBe('SiFontawesome')
+    expect(getTechnologyReactIcon('LaunchDarkly', ['feature-management']).icon).toBe('LuFlag')
+    expect(
+      getTechnologyReactIcon('CloudBees Feature Management', ['feature-management']).icon,
+    ).toBe('SiCloudbees')
+    expect(getTechnologyReactIcon('Docusaurus', ['static-site-generators']).icon).toBe(
+      'SiDocusaurus',
+    )
+    expect(getTechnologyReactIcon('VitePress', ['static-site-generators']).icon).toBe('SiVitepress')
+    expect(getTechnologyReactIcon('GitBook', ['static-site-generators']).icon).toBe('SiGitbook')
+    expect(getTechnologyReactIcon('Mintlify', ['static-site-generators']).icon).toBe('SiMintlify')
+    expect(getTechnologyReactIcon('Jira', ['issue-trackers']).icon).toBe('SiJira')
+    expect(getTechnologyReactIcon('Linear', ['issue-trackers']).icon).toBe('SiLinear')
+    expect(getTechnologyReactIcon('Rollbar', ['issue-trackers']).icon).toBe('SiRollbar')
+    expect(getTechnologyReactIcon('Bugsnag', ['issue-trackers']).icon).toBe('LuBug')
+    expect(getTechnologyReactIcon('Okta', ['authentication']).icon).toBe('SiOkta')
+    expect(getTechnologyReactIcon('Keycloak', ['authentication']).icon).toBe('SiKeycloak')
+    expect(getTechnologyReactIcon('YouTube Embed', ['video-players']).icon).toBe('SiYoutube')
+    expect(getTechnologyReactIcon('Vimeo Player', ['video-players']).icon).toBe('SiVimeo')
+    expect(getTechnologyReactIcon('Video.js', ['video-players']).icon).toBe('LuCirclePlay')
     expect(getTechnologyReactIcon('Supabase', ['databases']).icon).toBe('SiSupabase')
     expect(getTechnologyReactIcon('Vercel', ['paas']).icon).toBe('SiVercel')
     expect(getTechnologyReactIcon('UnknownCustomHost', ['hosting']).icon).toBe('LuHardDrive')
     expect(getTechnologyReactIcon('UnknownCustomTool', ['cdn']).icon).toBe('LuGlobe')
   })
 
-  it('resolves every technology across all 28 fingerprint files to a valid non-empty SVG', () => {
+  it('resolves every technology across all 37 fingerprint files to a valid non-empty SVG', () => {
     for (const file of CATEGORY_FINGERPRINT_FILES) {
       for (const tech of file.technologies) {
         const spec = getTechnologyReactIcon(tech.name, tech.categories)

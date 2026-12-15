@@ -8,6 +8,12 @@ import type {
   TabScanPayload,
   ThemeMode,
 } from '~/src/types/messages'
+import { isHostIgnored, normalizeIgnoredHost } from '../src/utils/signals.js'
+
+function applyDocumentTheme(mode: ThemeMode): void {
+  if (typeof document === 'undefined') return
+  document.documentElement.classList.toggle('dark', mode === 'dark')
+}
 
 export interface ActiveTabSummary {
   tabId: number | null
@@ -53,7 +59,7 @@ export const useExtensionStore = defineStore('extension', {
       messageKey: 'popup.statusReady',
     } as ActiveTabSummary,
     pingOk: false,
-    extensionVersion: '0.1.1',
+    extensionVersion: '0.2.0',
   }),
 
   actions: {
@@ -69,8 +75,9 @@ export const useExtensionStore = defineStore('extension', {
             type: 'WEBNAXX_GET_SETTINGS',
           } satisfies ExtensionMessage)) as ExtensionSettings | undefined
           if (loaded && typeof loaded === 'object') {
-            this.settings = { ...loaded, theme: 'light' }
-            this.theme = 'light'
+            const mode: ThemeMode = loaded.theme === 'dark' ? 'dark' : 'light'
+            this.settings = { ...this.settings, ...loaded, theme: mode }
+            this.theme = mode
           }
         } catch {
           // Fallback to direct storage read
@@ -81,10 +88,13 @@ export const useExtensionStore = defineStore('extension', {
         const stored = await api.storage.local.get([SETTINGS_KEY])
         const s = stored[SETTINGS_KEY] as Partial<ExtensionSettings> | undefined
         if (s) {
-          this.settings = { ...this.settings, ...s, theme: 'light' }
+          const mode: ThemeMode = s.theme === 'dark' ? 'dark' : 'light'
+          this.settings = { ...this.settings, ...s, theme: mode }
+          this.theme = mode
         }
-        this.theme = 'light'
       }
+
+      applyDocumentTheme(this.theme)
 
       await this.checkHostPermission()
       await this.refreshActiveTab()
@@ -94,10 +104,53 @@ export const useExtensionStore = defineStore('extension', {
       this.hydrated = true
     },
 
+    async setTheme(mode: ThemeMode) {
+      this.theme = mode
+      applyDocumentTheme(mode)
+      await this.updateSettings({ theme: mode })
+    },
+
+    async toggleTheme() {
+      await this.setTheme(this.theme === 'dark' ? 'light' : 'dark')
+    },
+
+    async toggleSiteEnabled(url?: string) {
+      const targetUrl = url || this.scanResult?.url || this.activeTab.url
+      const host = normalizeIgnoredHost(targetUrl)
+      if (!host) return
+
+      const currentIgnored = Array.isArray(this.settings.ignoredHosts)
+        ? this.settings.ignoredHosts
+        : []
+      const currentlyDisabled = isHostIgnored(targetUrl, currentIgnored)
+      const nextIgnored = currentlyDisabled
+        ? currentIgnored.filter((entry) => {
+            const norm = normalizeIgnoredHost(entry)
+            return norm !== host && !host.endsWith(`.${norm}`)
+          })
+        : [...new Set([...currentIgnored, host])]
+
+      await this.updateSettings({ ignoredHosts: nextIgnored })
+      if (this.activeTab.tabId !== null) {
+        await this.scanActiveTab(true)
+      } else if (!currentlyDisabled) {
+        this.scanResult = null
+        this.activeTab.status = 'ignored'
+        this.activeTab.messageKey = 'popup.statusIgnored'
+      } else {
+        this.loadDemoScan()
+      }
+    },
+
     async updateSettings(patch: Partial<ExtensionSettings>) {
       const plainPatch = JSON.parse(JSON.stringify(patch)) as Partial<ExtensionSettings>
-      this.settings = { ...this.settings, ...plainPatch, theme: 'light' }
-      this.theme = 'light'
+      const nextTheme: ThemeMode =
+        plainPatch.theme === 'dark' || plainPatch.theme === 'light'
+          ? plainPatch.theme
+          : this.settings.theme
+      this.settings = { ...this.settings, ...plainPatch, theme: nextTheme }
+      this.theme = nextTheme
+      applyDocumentTheme(nextTheme)
 
       const api = await getBrowserApi()
       if (api?.runtime?.sendMessage) {
@@ -106,7 +159,12 @@ export const useExtensionStore = defineStore('extension', {
             type: 'WEBNAXX_SET_SETTINGS',
             patch: plainPatch,
           } satisfies ExtensionMessage)) as ExtensionSettings | undefined
-          if (saved) this.settings = { ...saved, theme: 'light' }
+          if (saved && typeof saved === 'object') {
+            const savedTheme: ThemeMode = saved.theme === 'dark' ? 'dark' : 'light'
+            this.settings = { ...this.settings, ...saved, theme: savedTheme }
+            this.theme = savedTheme
+            applyDocumentTheme(savedTheme)
+          }
         } catch {
           // Fallback below
         }
@@ -115,7 +173,7 @@ export const useExtensionStore = defineStore('extension', {
       if (api?.storage?.local) {
         await api.storage.local.set({
           [SETTINGS_KEY]: JSON.parse(JSON.stringify(this.settings)),
-          webnaxx_theme: 'light',
+          webnaxx_theme: this.theme,
         })
       }
     },
@@ -127,7 +185,9 @@ export const useExtensionStore = defineStore('extension', {
         return
       }
       try {
-        this.hasHostPermission = await api.permissions.contains({ origins: ['<all_urls>'] })
+        this.hasHostPermission = await api.permissions.contains({
+          origins: ['http://*/*', 'https://*/*'],
+        })
       } catch {
         this.hasHostPermission = false
       }
@@ -137,7 +197,12 @@ export const useExtensionStore = defineStore('extension', {
       const api = await getBrowserApi()
       if (!api?.permissions?.request) return
       try {
-        this.hasHostPermission = await api.permissions.request({ origins: ['<all_urls>'] })
+        this.hasHostPermission = await api.permissions.request({
+          origins: ['http://*/*', 'https://*/*'],
+        })
+        if (this.hasHostPermission && this.activeTab.tabId !== null) {
+          await this.scanActiveTab(true)
+        }
       } catch {
         this.hasHostPermission = false
       }
@@ -147,7 +212,9 @@ export const useExtensionStore = defineStore('extension', {
       const api = await getBrowserApi()
       if (!api?.permissions?.remove) return
       try {
-        const removed = await api.permissions.remove({ origins: ['<all_urls>'] })
+        const removed = await api.permissions.remove({
+          origins: ['http://*/*', 'https://*/*'],
+        })
         if (removed) this.hasHostPermission = false
       } catch {
         // Ignore if permission wasn't granted

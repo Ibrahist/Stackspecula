@@ -11,7 +11,7 @@ export function createManifest(target, version) {
     name: 'Webnaxx',
     version,
     description:
-      'Free & open-source website technology detector. Local analysis with zero network calls by default.',
+      'Free & open-source web technology profiler that reveals what software and tools power a website.',
     icons: {
       16: 'icons/icon-16.png',
       32: 'icons/icon-32.png',
@@ -20,7 +20,7 @@ export function createManifest(target, version) {
     },
     action: {
       default_title: 'Webnaxx',
-      default_popup: 'index.html#/popup',
+      default_popup: 'index.html',
       default_icon: {
         16: 'icons/icon-16.png',
         32: 'icons/icon-32.png',
@@ -33,11 +33,11 @@ export function createManifest(target, version) {
       open_in_tab: true,
     },
     permissions: ['activeTab', 'scripting', 'storage', 'webRequest'],
-    optional_host_permissions: ['<all_urls>'],
+    host_permissions: ['http://*/*', 'https://*/*'],
     web_accessible_resources: [
       {
         resources: ['scripts/injected.js'],
-        matches: ['<all_urls>'],
+        matches: ['http://*/*', 'https://*/*'],
       },
     ],
     content_security_policy: {

@@ -38,7 +38,7 @@
     },
     {
       "name": "Jekyll",
-      "categories": ["blogs"],
+      "categories": ["blogs", "static-site-generators"],
       "website": "https://jekyllrb.com",
       "icon": "jekyll.svg",
       "meta": { "generator": ["^Jekyll\\s+v?([\\d.]+)\\;version:\\1"] },
@@ -46,7 +46,7 @@
     },
     {
       "name": "Hexo",
-      "categories": ["blogs"],
+      "categories": ["blogs", "static-site-generators"],
       "website": "https://hexo.io",
       "icon": "hexo.svg",
       "meta": { "generator": ["^Hexo\\s*([\\d.]+)?\\;version:\\1"] },
@@ -54,7 +54,7 @@
     },
     {
       "name": "Eleventy",
-      "categories": ["blogs"],
+      "categories": ["blogs", "static-site-generators"],
       "website": "https://www.11ty.dev",
       "icon": "eleventy.svg",
       "meta": { "generator": ["^Eleventy\\s*v?([\\d.]+)?\\;version:\\1"] },
@@ -62,7 +62,7 @@
     },
     {
       "name": "Pelican",
-      "categories": ["blogs"],
+      "categories": ["blogs", "static-site-generators"],
       "website": "https://getpelican.com",
       "icon": "pelican.svg",
       "meta": { "generator": ["^Pelican"] },

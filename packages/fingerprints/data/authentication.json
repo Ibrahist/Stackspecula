@@ -1,0 +1,163 @@
+{
+  "version": "1.0.0",
+  "category": "authentication",
+  "technologies": [
+    {
+      "name": "Okta",
+      "categories": ["authentication", "security"],
+      "website": "https://www.okta.com",
+      "icon": "okta.svg",
+      "scripts": ["global\\.oktacdn\\.com/", "okta-sign-in", "okta-auth-js"],
+      "cookies": { "oktaStateToken": "", "okta-oauth-": "" },
+      "html": ["id=\"okta-login-container\"", "okta-sign-in"],
+      "js": { "OktaSignIn": "", "OktaAuth": "" }
+    },
+    {
+      "name": "Amazon Cognito",
+      "categories": ["authentication"],
+      "website": "https://aws.amazon.com/cognito/",
+      "icon": "cognito.svg",
+      "scripts": ["cognito-idp\\.[a-z0-9-]+\\.amazonaws\\.com/", "amazon-cognito-identity"],
+      "cookies": { "CognitoIdentityServiceProvider": "" },
+      "js": { "AmazonCognitoIdentity": "" }
+    },
+    {
+      "name": "Microsoft Entra ID",
+      "categories": ["authentication"],
+      "website": "https://www.microsoft.com/security/business/identity-access/microsoft-entra-id",
+      "icon": "entra.svg",
+      "scripts": ["login\\.microsoftonline\\.com/", "alcdn\\.msauth\\.net/", "msal-browser"],
+      "js": { "msal": "" }
+    },
+    {
+      "name": "Keycloak",
+      "categories": ["authentication", "security"],
+      "website": "https://www.keycloak.org",
+      "icon": "keycloak.svg",
+      "scripts": ["/auth/js/keycloak\\.js", "/js/keycloak\\.js"],
+      "cookies": { "KEYCLOAK_SESSION": "", "KEYCLOAK_IDENTITY": "" },
+      "html": ["id=\"kc-form-login\"", "kc-login"],
+      "js": { "Keycloak": "" }
+    },
+    {
+      "name": "Supabase Auth",
+      "categories": ["authentication"],
+      "website": "https://supabase.com/auth",
+      "icon": "supabase.svg",
+      "scripts": ["\\.supabase\\.co/auth/v1/"],
+      "cookies": { "sb-": "\\;confidence:40" },
+      "implies": ["Supabase"]
+    },
+    {
+      "name": "FusionAuth",
+      "categories": ["authentication"],
+      "website": "https://fusionauth.io",
+      "icon": "fusionauth.svg",
+      "cookies": { "fusionauth.sso": "", "app.at": "\\;confidence:25" },
+      "html": ["fusionauth-login", "Powered by FusionAuth"]
+    },
+    {
+      "name": "Stytch",
+      "categories": ["authentication"],
+      "website": "https://stytch.com",
+      "icon": "stytch.svg",
+      "scripts": ["js\\.stytch\\.com/", "api\\.stytch\\.com/", "web\\.stytch\\.com/"],
+      "cookies": { "stytch_session": "" }
+    },
+    {
+      "name": "WorkOS",
+      "categories": ["authentication"],
+      "website": "https://workos.com",
+      "icon": "workos.svg",
+      "scripts": ["api\\.workos\\.com/", "authkit\\.app/"],
+      "cookies": { "wos-session": "" }
+    },
+    {
+      "name": "Descope",
+      "categories": ["authentication"],
+      "website": "https://www.descope.com",
+      "icon": "descope.svg",
+      "scripts": ["static\\.descope\\.com/", "api\\.descope\\.com/"],
+      "html": ["<descope-wc"]
+    },
+    {
+      "name": "Magic.link",
+      "categories": ["authentication"],
+      "website": "https://magic.link",
+      "icon": "magic.svg",
+      "scripts": ["auth\\.magic\\.link/", "cdn\\.jsdelivr\\.net/npm/magic-sdk"],
+      "js": { "Magic": "\\;confidence:40" }
+    },
+    {
+      "name": "SuperTokens",
+      "categories": ["authentication"],
+      "website": "https://supertokens.com",
+      "icon": "supertokens.svg",
+      "cookies": { "sAccessToken": "", "sFrontToken": "" },
+      "html": ["supertokens-root"]
+    },
+    {
+      "name": "Frontegg",
+      "categories": ["authentication"],
+      "website": "https://frontegg.com",
+      "icon": "frontegg.svg",
+      "scripts": ["frontegg\\.com/", "assets\\.frontegg\\.com/"],
+      "cookies": { "fe_refresh_": "" }
+    },
+    {
+      "name": "Kinde",
+      "categories": ["authentication"],
+      "website": "https://kinde.com",
+      "icon": "kinde.svg",
+      "scripts": ["\\.kinde\\.com/"],
+      "cookies": { "kinde_token": "" }
+    },
+    {
+      "name": "OneLogin",
+      "categories": ["authentication", "security"],
+      "website": "https://www.onelogin.com",
+      "icon": "onelogin.svg",
+      "scripts": ["\\.onelogin\\.com/"],
+      "cookies": { "ol_session": "" }
+    },
+    {
+      "name": "Ping Identity",
+      "categories": ["authentication", "security"],
+      "website": "https://www.pingidentity.com",
+      "icon": "pingidentity.svg",
+      "scripts": ["auth\\.pingone\\.com/", "pingidentity\\.com/"],
+      "cookies": { "PF": "\\;confidence:35" }
+    },
+    {
+      "name": "Google Sign-In",
+      "categories": ["authentication"],
+      "website": "https://developers.google.com/identity",
+      "icon": "google.svg",
+      "scripts": ["accounts\\.google\\.com/gsi/client", "apis\\.google\\.com/js/platform\\.js"],
+      "html": ["id=\"g_id_onload\"", "class=\"[^\"]*g_id_signin"],
+      "js": { "google.accounts.id": "" }
+    },
+    {
+      "name": "Sign in with Apple",
+      "categories": ["authentication"],
+      "website": "https://developer.apple.com/sign-in-with-apple/",
+      "icon": "apple.svg",
+      "scripts": ["appleid\\.cdn-apple\\.com/appleauth/static/jsapi/appleid/"],
+      "html": ["id=\"appleid-signin\""],
+      "js": { "AppleID.auth": "" }
+    },
+    {
+      "name": "NextAuth.js",
+      "categories": ["authentication"],
+      "website": "https://next-auth.js.org",
+      "icon": "nextauth.svg",
+      "cookies": {
+        "next-auth.session-token": "",
+        "__Secure-next-auth.session-token": "",
+        "authjs.session-token": "",
+        "__Secure-authjs.session-token": ""
+      },
+      "scripts": ["/api/auth/session"]
+    }
+  ]
+}

@@ -74,7 +74,7 @@
     },
     {
       "name": "Lemon Squeezy",
-      "categories": ["ecommerce"],
+      "categories": ["ecommerce", "payment-processors"],
       "website": "https://www.lemonsqueezy.com",
       "icon": "lemonsqueezy.svg",
       "scripts": ["assets\\.lemonsqueezy\\.com/lemon\\.js"],
@@ -82,7 +82,7 @@
     },
     {
       "name": "Paddle",
-      "categories": ["ecommerce"],
+      "categories": ["ecommerce", "payment-processors"],
       "website": "https://www.paddle.com",
       "icon": "paddle.svg",
       "scripts": ["cdn\\.paddle\\.com/paddle/"],
@@ -124,7 +124,7 @@
     },
     {
       "name": "FastSpring",
-      "categories": ["ecommerce"],
+      "categories": ["ecommerce", "payment-processors"],
       "website": "https://fastspring.com",
       "icon": "fastspring.svg",
       "scripts": ["d1f8f9xcsvx3ha\\.cloudfront\\.net/sbl/", "sbl\\.onfastspring\\.com/"],

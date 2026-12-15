@@ -28,6 +28,15 @@ export const FINGERPRINT_CATEGORIES = [
   'javascript-frameworks',
   'javascript-libraries',
   'programming-languages',
+  'payment-processors',
+  'rum',
+  'customer-data-platform',
+  'operating-systems',
+  'feature-management',
+  'static-site-generators',
+  'issue-trackers',
+  'authentication',
+  'video-players',
   'miscellaneous',
 ] as const
 

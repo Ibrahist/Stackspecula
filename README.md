@@ -4,18 +4,21 @@
 
 # Webnaxx
 
-**Free & open-source cross-browser website technology detector.**  
-Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — **100% local analysis with zero network calls by default** (opt-in same-origin deep probes disabled by default).
+**Free & open-source web technology profiler that reveals what software and tools power a website.**  
+Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — runs locally in your browser across **Chrome**, **Brave**, **Edge**, and **Firefox**.
 
 🌐 **[https://webnaxx.netlify.app](https://webnaxx.netlify.app)**
 
 [![CI](https://github.com/Ibrahist/Webnaxx/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibrahist/Webnaxx/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Ibrahist/Webnaxx?label=Release&color=2563EB)](https://github.com/Ibrahist/Webnaxx/releases)
-[![Categories](<https://img.shields.io/badge/Categories-28%20(434%20Signatures)-2563EB.svg>)](#detection-categories)
+[![Categories](<https://img.shields.io/badge/Categories-37%20(618%20Signatures)-2563EB.svg>)](#detection-categories)
+[![React Icons](https://img.shields.io/badge/Icons-362%20Self--Hosted%20React%20Icons-0A0A0A.svg)](#-features)
 [![Browsers](https://img.shields.io/badge/Browsers-Chrome%20%7C%20Brave%20%7C%20Edge%20%7C%20Firefox-0A0A0A.svg)](#install-in-all-browsers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FACC15.svg)](LICENSE)
 
+[Screenshots](#-screenshots) •
 [Features](#-features) •
+[Categories](#detection-categories) •
 [Install in All Browsers](#-install-in-all-browsers) •
 [Architecture](#-architecture--build-pipeline-choice) •
 [Permissions](#-permissions-rationale) •
@@ -26,50 +29,106 @@ Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — *
 
 ---
 
+## 📸 Screenshots
+
+### Extension Popup — Light & Dark Themes
+
+Webnaxx opens directly into a compact `760px` two-column masonry scanner with **Tech Stack** first followed alphabetically (**A–Z**), colored self-hosted **React Icons** on every category and item, live search, **JSON / CSV / Markdown / Copy** exports, **Dark / Light** theme toggle, and a per-site **On/Off** control.
+
+<table>
+  <tr>
+    <th align="center">Light Theme</th>
+    <th align="center">Dark Theme</th>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/popup-light.png" alt="Webnaxx Extension Popup in Light Mode" width="100%" />
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/popup-dark.png" alt="Webnaxx Extension Popup in Dark Mode" width="100%" />
+    </td>
+  </tr>
+</table>
+
+### Per-Site On/Off Toggle & 37-Category Settings
+
+Pause scanning for any website in one click (**Off for this site**), or customize enabled categories, ignored websites, theme, and custom JSON fingerprints in **Webnaxx Settings**.
+
+<table>
+  <tr>
+    <th align="center">Per-Site Toggle (Paused State)</th>
+    <th align="center">Options &amp; 37 Categories</th>
+  </tr>
+  <tr>
+    <td align="center" width="42%">
+      <img src="docs/screenshots/popup-site-off.png" alt="Webnaxx Per-Site Off Toggle State" width="100%" />
+    </td>
+    <td align="center" width="58%">
+      <img src="docs/screenshots/options-page.png" alt="Webnaxx Settings Page with 37 Detection Categories" width="100%" />
+    </td>
+  </tr>
+</table>
+
+---
+
 ## ✨ Features
 
-| Capability                                            | Details                                                                                                                                                                                                                                 |
-| :---------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **28 Detection Categories (434 Built-in Signatures)** | Full-stack identification across frameworks, CMS, ecommerce, servers, reverse proxies, hosting, security, cookie compliance, live chat, analytics, fonts, and colors.                                                                   |
-| **Multi-Signal Engine**                               | Analyzes HTTP response headers, cookies, `<meta>` tags, loaded script/stylesheet/XHR URLs, HTML, CSS variables, DOM selectors, and main-world JavaScript globals (`window.postMessage`) with transitive `implies` and `excludes` rules. |
-| **Cross-Browser MV3**                                 | Single codebase building for **Google Chrome**, **Brave**, **Microsoft Edge**, and **Mozilla Firefox**.                                                                                                                                 |
-| **Privacy-First**                                     | Bundled Quicksand WOFF2 fonts (SIL OFL 1.1), zero telemetry, zero remote assets, and strict MV3 CSP (`script-src 'self'`).                                                                                                              |
-| **Accessible Brand Design**                           | High-contrast dark (default) and light themes using `#0A0A0A` black, `#2563EB` / `#60A5FA` blue, and `#FACC15` yellow ([`docs/DESIGN.md`](docs/DESIGN.md)).                                                                             |
+| Capability                                            | Details                                                                                                                                                                                                                                    |
+| :---------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **37 Detection Categories (618 Built-in Signatures)** | Full-stack profiling across frameworks, Authentication, Video Players, Payment Processors, RUM, Customer Data Platforms, Feature Management, Static Site Generators, Issue Trackers, Operating Systems, Java/C#/C++/Ruby stacks, and more. |
+| **Automatic Scanning & Pinned Badge Count**           | Automatically scans HTTP/HTTPS pages on navigation and tab switch (`tabs.onUpdated`, `tabs.onActivated`, startup) and displays the live technology count on the pinned toolbar icon without clicking.                                      |
+| **Dedicated Extension Popup**                         | Opens straight into a clean `760px` two-column masonry layout ordered with **Tech Stack** first, then all remaining detected categories sorted alphabetically (**A–Z**) with percentage-free cards.                                        |
+| **362 Self-Hosted React Icons**                       | Bundled inline SVG icons from `react-icons` across all 37 category headers, detected technologies, fonts, and color palette controls — zero external icon requests.                                                                        |
+| **Dark / Light Mode & Per-Site On/Off Switch**        | Instant **Light / Dark** theme toggle in the popup and options page, plus a one-click **On/Off for this site** toggle that adds/removes the active hostname from your ignore list and immediately re-scans.                                |
+| **High-Accuracy Multi-Signal Engine**                 | Inspects HTTP response headers (including prefix-header matching), cookies, `<meta>` tags, Performance Resource Timing URLs, `iframe[src]`, `link[href]` preload/preconnect hints, head+tail HTML, `:root` CSS variables, DOM, and JS.     |
+| **Font Provenance & CIELAB Color Palette**            | Identifies active font families, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system) alongside CIELAB-clustered primary colors with click-to-copy `HEX` / `RGB` / `HSL` swatches.                                     |
+| **One-Click Exports & Privacy-First MV3**             | Export scan results as **JSON**, **CSV**, **Markdown**, or a shareable clipboard summary. Single codebase for **Chrome**, **Brave**, **Edge**, and **Firefox** with zero telemetry, zero remote fonts/scripts, and strict MV3 CSP.         |
 
 <a id="detection-categories"></a>
 
-### Detection Categories (28 Categories · 434 Built-in Signatures)
+### Detection Categories (37 Categories · 618 Built-in Signatures)
 
-|  #  | Category                  | What It Detects / Examples                                                                       |
-| :-: | :------------------------ | :----------------------------------------------------------------------------------------------- |
-|  1  | **Tech stack summary**    | High-level overview of detected core web stack                                                   |
-|  2  | **Primary fonts**         | Family, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system)                 |
-|  3  | **Primary colors**        | CIELAB-clustered palette in `HEX` / `RGB` / `HSL` with suggested role and click-to-copy          |
-|  4  | **UI frameworks**         | Tailwind CSS, Bootstrap, Material UI, Bulma, Ant Design, Chakra UI, etc.                         |
-|  5  | **Analytics**             | Google Analytics, GTM, Plausible, Matomo, Hotjar, Mixpanel, PostHog, etc.                        |
-|  6  | **CMS**                   | WordPress, Shopify, Drupal, Wix, Webflow, Ghost, WooCommerce, etc.                               |
-|  7  | **Ecommerce**             | Shopify, WooCommerce, Magento, BigCommerce, Stripe Checkout, Squarespace Commerce, etc.          |
-|  8  | **Blogs**                 | WordPress, Ghost, Medium, Substack, Hugo, Jekyll, Hexo, Blogger, etc.                            |
-|  9  | **Page builders**         | Elementor, Divi, Webflow, Wix Studio, Gutenberg, WPBakery, Framer, etc.                          |
-| 10  | **Font scripts**          | Google Fonts, Adobe Fonts, Font Awesome, Bootstrap Icons, Bunny Fonts, etc.                      |
-| 11  | **CDN**                   | Cloudflare, Fastly, CloudFront, jsDelivr, unpkg, Akamai, Vercel Edge, etc.                       |
-| 12  | **Performance**           | Cloudflare Rocket Loader, LiteSpeed Cache, WP Rocket, Partytown, Quicklink, HTTP/3, etc.         |
-| 13  | **Marketing automation**  | HubSpot, Mailchimp, Klaviyo, Marketo, Intercom, etc.                                             |
-| 14  | **Live chat**             | LiveChat, Tawk.to, Crisp, Intercom, Zendesk, Freshchat, Tidio, Olark, etc.                       |
-| 15  | **Advertising**           | Google Ads, Meta Pixel, TikTok Pixel, AdSense, LinkedIn Insight, etc.                            |
-| 16  | **Tag managers**          | Google Tag Manager, Adobe Launch, Tealium iQ, Segment, Matomo Tag Manager, etc.                  |
-| 17  | **JavaScript frameworks** | React, Vue.js, Nuxt, Next.js, Angular, Svelte, Astro, etc.                                       |
-| 18  | **JavaScript libraries**  | jQuery, Lodash, GSAP, Three.js, Axios, Chart.js, D3.js, etc.                                     |
-| 19  | **WordPress plugins**     | Yoast SEO, WooCommerce, Elementor, Contact Form 7, Rank Math, WP Rocket, etc.                    |
-| 20  | **Programming languages** | PHP, Python, Ruby, Java, .NET, Node.js, Go, Rust, etc.                                           |
-| 21  | **Web servers**           | Nginx, Apache HTTP Server, LiteSpeed, Caddy, Microsoft IIS, Envoy, etc.                          |
-| 22  | **Reverse proxies**       | Nginx, HAProxy, Traefik, Varnish, Envoy, Kong, Squid, AWS ELB, etc.                              |
-| 23  | **Databases**             | PostgreSQL, MySQL, MongoDB, Redis, Supabase, Firebase, PlanetScale, etc.                         |
-| 24  | **PaaS**                  | Vercel, Netlify, Heroku, Cloudflare Pages, Render, Railway, Fly.io, etc.                         |
-| 25  | **Hosting**               | Hostinger, SiteGround, AWS S3/EC2, Azure App Service, Firebase Hosting, Cloudflare Workers, etc. |
-| 26  | **Security**              | Cloudflare Turnstile, reCAPTCHA, hCaptcha, HSTS, Content Security Policy, DataDome, etc.         |
-| 27  | **Cookie compliance**     | OneTrust, Cookiebot, CookieYes, Didomi, Complianz, Osano, Usercentrics, etc.                     |
-| 28  | **Miscellaneous**         | Laravel, Express, Stripe, PWA, etc.                                                              |
+Displayed in the popup with **Tech Stack** first, followed alphabetically (**A–Z**):
+
+|  #  | Category                   | What It Detects / Examples                                                                                   |
+| :-: | :------------------------- | :----------------------------------------------------------------------------------------------------------- |
+|  1  | **Tech Stack**             | High-level summary of the core frameworks, UI, hosting, CDN, and runtime stack                               |
+|  2  | **Advertising**            | Google Ads, Meta Pixel, TikTok Pixel, AdSense, LinkedIn Insight, Taboola, etc.                               |
+|  3  | **Analytics**              | Google Analytics (GA4), Plausible, Matomo, Hotjar, Mixpanel, PostHog, Amplitude, etc.                        |
+|  4  | **Authentication**         | Auth0, Clerk, Okta, Amazon Cognito, Microsoft Entra ID, Keycloak, Supabase Auth, NextAuth.js, Stytch, etc.   |
+|  5  | **Blogs**                  | WordPress, Ghost, Medium, Substack, Hugo, Jekyll, Hexo, Blogger, etc.                                        |
+|  6  | **CDN**                    | Cloudflare, Fastly, Amazon CloudFront, jsDelivr, unpkg, Akamai, Vercel Edge, etc.                            |
+|  7  | **CMS**                    | WordPress, Shopify, Drupal, Wix, Webflow, Ghost, Strapi, Sanity, Contentful, etc.                            |
+|  8  | **Cookie Compliance**      | OneTrust, Cookiebot, CookieYes, Didomi, Complianz, Osano, Usercentrics, Termly, etc.                         |
+|  9  | **Customer Data Platform** | Segment, RudderStack, mParticle, Tealium AudienceStream, Snowplow, Hightouch, Lytics, etc.                   |
+| 10  | **Databases**              | PostgreSQL, MySQL, MongoDB, Redis, Supabase, Firebase, PlanetScale, Neon, etc.                               |
+| 11  | **Ecommerce**              | Shopify, WooCommerce, Magento, BigCommerce, Spree Commerce, Squarespace Commerce, etc.                       |
+| 12  | **Feature Management**     | LaunchDarkly, Split, Flagsmith, Statsig, GrowthBook, PostHog Feature Flags, Optimizely, Unleash, etc.        |
+| 13  | **Font Scripts**           | Google Fonts, Adobe Fonts, Font Awesome, Bootstrap Icons, Bunny Fonts, etc.                                  |
+| 14  | **Hosting**                | AWS S3/EC2, Azure App Service, Firebase Hosting, Cloudflare Workers, Hostinger, SiteGround, etc.             |
+| 15  | **Issue Trackers**         | Sentry, Bugsnag, Rollbar, Jira, Linear, Raygun, Airbrake, TrackJS, LogRocket, GitHub Issues, etc.            |
+| 16  | **JavaScript Frameworks**  | React, Vue.js, Nuxt, Next.js, Angular, Svelte, Astro, Remix, SolidJS, Qwik, etc.                             |
+| 17  | **JavaScript Libraries**   | jQuery, Lodash, GSAP, Three.js, Axios, Chart.js, D3.js, Hotwire Turbo, Stimulus, etc.                        |
+| 18  | **Live Chat**              | LiveChat, Tawk.to, Crisp, Intercom, Zendesk, Freshchat, Tidio, Olark, Drift, etc.                            |
+| 19  | **Marketing Automation**   | HubSpot, Mailchimp, Klaviyo, Marketo, ActiveCampaign, Braze, Customer.io, etc.                               |
+| 20  | **Miscellaneous**          | Spring Boot, ASP.NET Core, Blazor, Ruby on Rails, Laravel, Express, Discourse, PWA, Emscripten, etc.         |
+| 21  | **Operating Systems**      | Ubuntu, Debian, Alpine Linux, CentOS, Red Hat, Windows Server, FreeBSD, Amazon Linux, etc.                   |
+| 22  | **PaaS**                   | Vercel, Netlify, Cloudflare Pages, Heroku, Render, Railway, Fly.io, DigitalOcean App Platform, etc.          |
+| 23  | **Page Builders**          | Elementor, Divi, Webflow, Wix Studio, Gutenberg, WPBakery, Framer, Oxygen, etc.                              |
+| 24  | **Payment Processors**     | Stripe, PayPal, Adyen, Braintree, Paddle, Lemon Squeezy, Klarna, Square, Razorpay, Paystack, etc.            |
+| 25  | **Performance**            | Cloudflare Rocket Loader, LiteSpeed Cache, WP Rocket, Partytown, Quicklink, HTTP/3, etc.                     |
+| 26  | **Primary Colors**         | CIELAB-clustered palette in `HEX` / `RGB` / `HSL` with role labels and one-click copy                        |
+| 27  | **Primary Fonts**          | Active font family, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system)                 |
+| 28  | **Programming Languages**  | PHP, Python, Ruby, Java, C#/.NET, C++, Node.js, Go, Rust, Elixir, etc.                                       |
+| 29  | **Reverse Proxies**        | Nginx, HAProxy, Traefik, Varnish, Envoy, Kong, Squid, AWS ELB, etc.                                          |
+| 30  | **RUM**                    | Datadog RUM, New Relic Browser, Dynatrace RUM, Sentry Replay, SpeedCurve, Cloudflare Web Analytics, etc.     |
+| 31  | **Security**               | Cloudflare Turnstile, reCAPTCHA, hCaptcha, HSTS, Content Security Policy, DataDome, Auth0, Clerk, etc.       |
+| 32  | **Static Site Generators** | Hugo, Eleventy, Jekyll, Gatsby, Docusaurus, Astro, VitePress, MkDocs, Hexo, Pelican, Bridgetown, etc.        |
+| 33  | **Tag Managers**           | Google Tag Manager, Adobe Launch, Tealium iQ, Segment, Matomo Tag Manager, etc.                              |
+| 34  | **UI Frameworks**          | Tailwind CSS (v3 & v4), Bootstrap, Material UI, Bulma, Ant Design, Chakra UI, Radix UI, shadcn/ui, etc.      |
+| 35  | **Video Players**          | Video.js, Plyr, HLS.js, Dash.js, JW Player, Vimeo, YouTube Embed, Wistia, Mux Player, Brightcove, Loom, etc. |
+| 36  | **Web Servers**            | Nginx, Apache HTTP Server, LiteSpeed, Caddy, Microsoft IIS, Apache Tomcat, Jetty, WildFly, Envoy, etc.       |
+| 37  | **WordPress Plugins**      | Yoast SEO, WooCommerce, Elementor, Contact Form 7, Rank Math, WP Rocket, etc.                                |
 
 ---
 
@@ -80,13 +139,13 @@ You can install Webnaxx either from a **GitHub Release `.zip` package** (fastest
 ### Option A: Install from GitHub Releases (Recommended for Testing)
 
 1. Go to the [Webnaxx Releases](https://github.com/Ibrahist/Webnaxx/releases) page.
-2. Download the archive for your browser:
+2. Download the latest archive for your browser:
 
    | Browser             | Release Archive              | Target Folder     |
    | :------------------ | :--------------------------- | :---------------- |
-   | **Chrome / Brave**  | `webnaxx-chrome-v0.1.1.zip`  | `webnaxx-chrome`  |
-   | **Microsoft Edge**  | `webnaxx-edge-v0.1.1.zip`    | `webnaxx-edge`    |
-   | **Mozilla Firefox** | `webnaxx-firefox-v0.1.1.zip` | `webnaxx-firefox` |
+   | **Chrome / Brave**  | `webnaxx-chrome-v0.2.0.zip`  | `webnaxx-chrome`  |
+   | **Microsoft Edge**  | `webnaxx-edge-v0.2.0.zip`    | `webnaxx-edge`    |
+   | **Mozilla Firefox** | `webnaxx-firefox-v0.2.0.zip` | `webnaxx-firefox` |
 
 3. Extract the downloaded `.zip` into a permanent folder on your computer (for example, `C:\Extensions\webnaxx-chrome\` or `~/extensions/webnaxx-chrome/`).
 4. Load the extracted folder using the browser-specific steps below.
@@ -120,7 +179,7 @@ This generates unpacked extension folders under `dist/`:
 2. Toggle **Developer mode** ON (top-right corner).
 3. Click **Load unpacked**.
 4. Select the extracted `webnaxx-chrome` folder (or `dist/chrome` if built from source).
-5. Pin **Webnaxx** from the Extensions toolbar puzzle icon, visit any website (`https://...`), and click the Webnaxx icon to scan.
+5. Pin **Webnaxx** from the Extensions toolbar puzzle icon, visit any website (`https://...`), and watch the badge count update automatically — click the icon anytime to inspect the full stack.
 
 #### 2. Brave Browser
 
@@ -130,7 +189,7 @@ Brave uses the Chromium extension engine and runs the Chrome build natively.
 2. Toggle **Developer mode** ON (top-right corner).
 3. Click **Load unpacked**.
 4. Select the extracted `webnaxx-chrome` folder (or `dist/chrome`).
-5. Click the puzzle icon in Brave's toolbar to pin **Webnaxx**, open any webpage, and click the icon to inspect its stack, fonts, and colors.
+5. Pin **Webnaxx** in Brave's toolbar, open any webpage, and click the icon to inspect its detected categories, fonts, and colors.
 
 #### 3. Microsoft Edge
 
@@ -138,14 +197,14 @@ Brave uses the Chromium extension engine and runs the Chrome build natively.
 2. Toggle **Developer mode** ON (left sidebar or top toggle).
 3. Click **Load unpacked**.
 4. Select the extracted `webnaxx-edge` folder (or `dist/edge`).
-5. Pin **Webnaxx** to the Edge toolbar and click it on any HTTP/HTTPS page to run a local scan.
+5. Pin **Webnaxx** to the Edge toolbar — it scans automatically as you browse and displays the full breakdown on click.
 
 #### 4. Mozilla Firefox
 
 1. Open `about:debugging#/runtime/this-firefox` in the address bar.
 2. Click **Load Temporary Add-on...**.
 3. Open the extracted `webnaxx-firefox` folder (or `dist/firefox`) and select **`manifest.json`**.
-4. Click the puzzle/extensions icon in Firefox's toolbar, open **Webnaxx**, and test on any HTTP/HTTPS website.
+4. Pin **Webnaxx** from Firefox's Extensions toolbar icon and open any HTTP/HTTPS website.
 
 > [!NOTE]
 > Temporary add-ons remain active until Firefox restarts. For persistent installation across restarts, use a signed `.xpi` from Firefox Add-ons (AMO) or Firefox Developer Edition / Nightly with `xpinstall.signatures.required` disabled.
@@ -155,12 +214,12 @@ Brave uses the Chromium extension engine and runs the Chrome build natively.
 ### Verify Installation
 
 1. Visit any public HTTP/HTTPS site (for example, `https://nuxt.com`, `https://wordpress.org`, or `https://tailwindcss.com`).
-2. Click the **Webnaxx** toolbar icon and click **Re-scan** if needed.
-3. Confirm that:
-   - The toolbar badge updates with the yellow/black count of detected technologies.
-   - Detected technologies show confidence scores (`0–100%`) and versions where available.
-   - **Primary Fonts** and **Primary Colors** swatches populate (click any swatch to copy its HEX value).
-   - Switching **Light / Dark** in the navbar updates the theme immediately.
+2. Confirm the pinned **Webnaxx** toolbar icon automatically updates with the detected technology count badge without clicking.
+3. Click the **Webnaxx** toolbar icon and confirm:
+   - The popup opens directly to the detected categories view with **Tech Stack** first, followed alphabetically (**A–Z**), with colored **React Icons** on every category and item.
+   - **Primary Fonts** and **Primary Colors** swatches populate (click any swatch to copy its `HEX` / `RGB` / `HSL` value).
+   - Clicking the **Moon / Sun** button switches cleanly between **Light** and **Dark** themes.
+   - Clicking **On for this site** toggles Webnaxx off/on for the current hostname.
 
 > [!IMPORTANT]
 > **Internal pages note:** Browsers block extensions from injecting scripts into `chrome://`, `brave://`, `edge://`, `about:`, or extension store pages (`chromewebstore.google.com`, `addons.mozilla.org`). Test on normal `http://` or `https://` pages.
@@ -181,25 +240,25 @@ To satisfy both **Nuxt 3 (`ssr: false`, `nuxt generate`)** for the extension UI 
 
 ## 🔐 Permissions Rationale
 
-Webnaxx requests the minimum permissions needed for local inspection:
+Webnaxx requests only the permissions required for automatic local inspection:
 
-| Permission                                  | Purpose                                                                                                                                                                                  |
-| :------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `activeTab`                                 | Grants temporary access to the active tab only when you click the Webnaxx toolbar icon.                                                                                                  |
-| `scripting`                                 | Allows injecting the content script and main-world probe into the active tab.                                                                                                            |
-| `storage`                                   | Stores UI theme and local user preferences (`browser.storage.local`) and ephemeral per-tab scan buffers (`browser.storage.session`, cleared on tab close or revoke).                     |
-| `webRequest`                                | Allows observing response headers and cookie names only (cookie values are discarded) locally for server/CDN/language fingerprints.                                                      |
-| `optional_host_permissions: ["<all_urls>"]` | Requested optionally at runtime so passive HTTP header capture is strictly opt-in; DOM/JS/font/color detection works everywhere via `activeTab` without granting broad host permissions. |
+| Permission                                        | Purpose                                                                                                                                                                           |
+| :------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeTab`                                       | Provides active tab context when you interact with the popup or trigger a manual re-scan.                                                                                         |
+| `scripting`                                       | Injects the lightweight content script (`16.7 KB`) and main-world probe (`1.4 KB`) to inspect DOM, CSS variables, loaded resources, fonts, colors, and JS globals locally.        |
+| `storage`                                         | Stores UI theme, ignored hosts, enabled categories, and custom fingerprints (`browser.storage.local`) plus ephemeral per-tab scan buffers (`browser.storage.session`).            |
+| `webRequest`                                      | Passively observes HTTP response headers and cookie names only (cookie values are discarded) locally to identify servers, CDNs, PaaS platforms, security headers, and runtimes.   |
+| `host_permissions: ["http://*/*", "https://*/*"]` | Enables automatic background scanning and live pinned badge updates on standard HTTP/HTTPS web pages without requiring a click first. Internal browser schemes are never touched. |
 
 ---
 
 ## 📁 Monorepo Layout
 
 ```text
-apps/extension/        # Nuxt 3 UI, MV3 background/content/injected scripts, manifest & builder
+apps/extension/        # Nuxt 3 UI, 362 bundled React Icons, MV3 background/content/injected scripts & builder
 packages/detector/     # Standalone framework-agnostic TypeScript detection engine
-packages/fingerprints/ # Versioned JSON fingerprint database & schema (434 technologies)
-docs/                  # Design tokens & reproducible build documentation
+packages/fingerprints/ # Versioned JSON fingerprint database & schema (37 categories · 618 technologies)
+docs/                  # Design tokens, build docs, and extension feature screenshots
 scripts/               # Local CI, privacy, bundle budget, and manifest verification scripts
 ```
 
@@ -229,6 +288,9 @@ pnpm lint
 pnpm format:check
 pnpm typecheck
 pnpm test
+pnpm check:manifest
+pnpm check:privacy
+pnpm check:budget
 pnpm ci:local
 ```
 
@@ -237,14 +299,17 @@ pnpm ci:local
 ## ❓ FAQ
 
 **Does Webnaxx send visited URLs anywhere?**  
-No. All detection runs locally in your browser with zero external network calls (zero network calls by default; if you opt in to deep probes in Options, Webnaxx only requests `/robots.txt` and `/wp-json` from the visited site itself with `credentials: 'omit'`). See [PRIVACY.md](PRIVACY.md).
+No. All detection runs locally in your browser with zero external telemetry or remote assets (if you opt in to deep probes in Settings, Webnaxx only requests `/robots.txt` and `/wp-json` from the visited site itself with `credentials: 'omit'`). See [PRIVACY.md](PRIVACY.md).
 
 **Does the Chrome build work in Brave?**  
-Yes. Brave is Chromium-based and loads both the `dist/chrome` unpacked directory and Chrome Web Store packages.
+Yes. Brave is Chromium-based and loads both the `dist/chrome` unpacked directory and Chrome Web Store packages natively.
+
+**Want to contribute or donate?**  
+Visit **[github.com/Ibrahist](https://github.com/Ibrahist)** or open a pull request / issue in this repository! See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
 ## 📄 License
 
 - Code: [MIT License](LICENSE)
-- Bundled Quicksand Font: SIL Open Font License 1.1 (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md))
+- Bundled Fonts & Icons: SIL Open Font License 1.1 / MIT (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md))

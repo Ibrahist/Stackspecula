@@ -7,8 +7,8 @@
       "categories": ["security"],
       "website": "https://www.cloudflare.com/products/bot-management/",
       "icon": "cloudflare-security.svg",
-      "cookies": { "__cf_bm": "" },
-      "scripts": ["/cdn-cgi/challenge-platform/"],
+      "cookies": { "__cf_bm": "", "cf_clearance": "" },
+      "scripts": ["/cdn-cgi/challenge-platform/", "/cdn-cgi/bm/cv/"],
       "implies": ["Cloudflare"]
     },
     {
@@ -16,24 +16,32 @@
       "categories": ["security"],
       "website": "https://datadome.co",
       "icon": "datadome.svg",
-      "headers": { "x-datadome": "" },
+      "headers": { "x-datadome": "", "x-datadome-cid": "" },
       "cookies": { "datadome": "" },
-      "scripts": ["js\\.datadome\\.co/"]
+      "scripts": ["js\\.datadome\\.co/", "ct\\.captcha-delivery\\.com/"],
+      "js": { "ddjskey": "" }
     },
     {
       "name": "HUMAN (PerimeterX)",
       "categories": ["security"],
       "website": "https://www.humansecurity.com",
       "icon": "perimeterx.svg",
-      "cookies": { "_px3": "", "_pxvid": "" },
-      "scripts": ["client\\.perimeterx\\.net/"]
+      "cookies": { "_px3": "", "_px2": "", "_pxvid": "", "_pxhd": "" },
+      "scripts": [
+        "client\\.perimeterx\\.net/",
+        "px-cdn\\.net/",
+        "px-cloud\\.net/",
+        "captcha\\.px-cdn\\.net/"
+      ],
+      "js": { "_pxAppId": "" }
     },
     {
       "name": "Akamai Bot Manager",
       "categories": ["security"],
       "website": "https://www.akamai.com/products/bot-manager",
       "icon": "akamai-bot.svg",
-      "cookies": { "_abck": "", "bm_sz": "" },
+      "cookies": { "_abck": "", "bm_sz": "", "ak_bmsc": "", "bm_sv": "" },
+      "js": { "bmak": "" },
       "implies": ["Akamai"]
     },
     {
@@ -42,7 +50,9 @@
       "website": "https://aws.amazon.com/waf/",
       "icon": "awswaf.svg",
       "cookies": { "aws-waf-token": "" },
-      "headers": { "x-amzn-waf-action": "" }
+      "headers": { "x-amzn-waf-action": "" },
+      "scripts": ["awswaf\\.com/", "token\\.awswaf\\.com/"],
+      "js": { "AwsWafIntegration": "" }
     },
     {
       "name": "ModSecurity",
@@ -56,7 +66,8 @@
       "categories": ["security"],
       "website": "https://www.arkoselabs.com",
       "icon": "arkose.svg",
-      "scripts": ["arkoselabs\\.com/", "funcaptcha\\.com/"],
+      "scripts": ["arkoselabs\\.com/", "client-api\\.arkoselabs\\.com/", "funcaptcha\\.com/"],
+      "html": ["data-arkose-"],
       "js": { "ArkoseEnforcement": "" }
     },
     {
@@ -64,17 +75,23 @@
       "categories": ["security", "cookie-compliance"],
       "website": "https://www.onetrust.com",
       "icon": "onetrust.svg",
-      "scripts": ["cdn\\.cookielaw\\.org/scripttemplates/otSDKStub\\.js"],
-      "cookies": { "OptanonConsent": "" },
-      "js": { "OneTrust": "" }
+      "scripts": [
+        "cdn\\.cookielaw\\.org/scripttemplates/otSDKStub\\.js",
+        "cdn-ukwest\\.onetrust\\.com/",
+        "cdn\\.onetrust\\.com/"
+      ],
+      "cookies": { "OptanonConsent": "", "OptanonAlertBoxClosed": "" },
+      "html": ["id=\"onetrust-banner-sdk\"", "id=\"onetrust-consent-sdk\""],
+      "js": { "OneTrust": "", "Optanon": "" }
     },
     {
       "name": "Cookiebot",
       "categories": ["security", "cookie-compliance"],
       "website": "https://www.cookiebot.com",
       "icon": "cookiebot.svg",
-      "scripts": ["consent\\.cookiebot\\.com/uc\\.js"],
+      "scripts": ["consent\\.cookiebot\\.com/uc\\.js", "consentcdn\\.cookiebot\\.com/"],
       "cookies": { "CookieConsent": "" },
+      "html": ["id=\"CybotCookiebotDialog\""],
       "js": { "Cookiebot": "" }
     },
     {
@@ -82,8 +99,10 @@
       "categories": ["security", "cookie-compliance"],
       "website": "https://www.cookieyes.com",
       "icon": "cookieyes.svg",
-      "scripts": ["cdn-cookieyes\\.com/client_data/"],
-      "cookies": { "cookieyes-consent": "" }
+      "scripts": ["cdn-cookieyes\\.com/client_data/", "cdn-cookieyes\\.com/"],
+      "cookies": { "cookieyes-consent": "" },
+      "html": ["class=\"[^\"]*cky-consent-container", "data-cky-tag="],
+      "js": { "getCkyConsent": "" }
     },
     {
       "name": "Osano",
@@ -91,6 +110,8 @@
       "website": "https://www.osano.com",
       "icon": "osano.svg",
       "scripts": ["cmp\\.osano\\.com/"],
+      "cookies": { "osano_consentmanager": "" },
+      "html": ["class=\"[^\"]*osano-cm-window"],
       "js": { "Osano": "" }
     },
     {
@@ -98,7 +119,9 @@
       "categories": ["security", "cookie-compliance"],
       "website": "https://trustarc.com",
       "icon": "trustarc.svg",
-      "scripts": ["consent\\.trustarc\\.com/"],
+      "scripts": ["consent\\.trustarc\\.com/", "consent\\.truste\\.com/"],
+      "cookies": { "notice_behavior": "" },
+      "html": ["id=\"truste-consent-track\""],
       "js": { "truste": "" }
     },
     {
@@ -106,24 +129,28 @@
       "categories": ["security", "cookie-compliance"],
       "website": "https://usercentrics.com",
       "icon": "usercentrics.svg",
-      "scripts": ["app\\.usercentrics\\.eu/"],
-      "js": { "UC_UI": "" }
+      "scripts": ["app\\.usercentrics\\.eu/", "web\\.cmp\\.usercentrics\\.eu/"],
+      "cookies": { "uc_user_interaction": "" },
+      "html": ["id=\"usercentrics-root\"", "data-usercentrics="],
+      "js": { "UC_UI": "", "__ucCmp": "" }
     },
     {
       "name": "Auth0",
-      "categories": ["security"],
+      "categories": ["security", "authentication"],
       "website": "https://auth0.com",
       "icon": "auth0.svg",
-      "scripts": ["cdn\\.auth0\\.com/js/auth0"],
-      "js": { "auth0": "" }
+      "scripts": ["cdn\\.auth0\\.com/js/auth0", "auth0-spa-js"],
+      "cookies": { "auth0.is.authenticated": "" },
+      "js": { "auth0": "", "createAuth0Client": "" }
     },
     {
       "name": "Clerk",
-      "categories": ["security"],
+      "categories": ["security", "authentication"],
       "website": "https://clerk.com",
       "icon": "clerk.svg",
-      "scripts": ["clerk\\.browser\\.js", "\\.clerk\\.accounts\\.dev"],
-      "cookies": { "__clerk_db_jwt": "" },
+      "scripts": ["clerk\\.browser\\.js", "\\.clerk\\.accounts\\.dev", "/npm/@clerk/clerk-js"],
+      "cookies": { "__clerk_db_jwt": "", "__client_uat": "" },
+      "html": ["class=\"[^\"]*cl-rootBox"],
       "js": { "Clerk": "" }
     }
   ]

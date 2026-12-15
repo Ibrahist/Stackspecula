@@ -152,12 +152,15 @@ function evaluateMapPatterns(
     const lowerKey = rawKey.toLowerCase()
     let values = observed.get(lowerKey)
 
-    if (!values && allowPrefixKeyMatch) {
+    if (!values && (allowPrefixKeyMatch || lowerKey.endsWith('-'))) {
+      const collected: string[] = []
       for (const [obsKey, obsValues] of observed.entries()) {
         if (obsKey.startsWith(lowerKey)) {
-          values = obsValues
-          break
+          collected.push(...obsValues)
         }
+      }
+      if (collected.length > 0) {
+        values = collected
       }
     }
 
@@ -291,7 +294,18 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
   const scriptAndRequestUrls = [...(signals.scripts ?? []), ...(signals.requests ?? [])]
   const cssInputs = [...(signals.css ?? []), ...(signals.stylesheets ?? [])]
   const htmlInputs = signals.html ? [signals.html] : []
-  const urlInputs = signals.url ? [signals.url] : []
+  const urlInputs: string[] = []
+  if (signals.url) {
+    urlInputs.push(signals.url)
+    try {
+      const host = new URL(signals.url).hostname.toLowerCase()
+      if (host && host !== signals.url) {
+        urlInputs.push(host)
+      }
+    } catch {
+      // Ignore malformed URLs
+    }
+  }
   const domObservations = signals.dom ?? []
 
   const detections = new Map<string, MutableDetection>()

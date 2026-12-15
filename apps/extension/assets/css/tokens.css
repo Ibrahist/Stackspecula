@@ -1,35 +1,48 @@
 /* SPDX-License-Identifier: MIT */
 
+/* Primary brand font: uses locally installed Circular Regular when available.
+   To bundle a licensed copy, place circular-regular.woff2 in ../fonts/ and add its url(). */
 @font-face {
-  font-family: 'Quicksand';
+  font-family: 'Circular Regular';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../fonts/quicksand-latin-400-normal.woff2') format('woff2');
+  src:
+    local('Circular Regular'), local('Circular Std Book'), local('CircularStd-Book'),
+    local('Circular');
+}
+
+/* Self-hosted Circular-style geometric fallback (DM Sans, SIL OFL 1.1) */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/dm-sans-latin-400-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Quicksand';
+  font-family: 'DM Sans';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('../fonts/quicksand-latin-500-normal.woff2') format('woff2');
+  src: url('../fonts/dm-sans-latin-500-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Quicksand';
+  font-family: 'DM Sans';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('../fonts/quicksand-latin-600-normal.woff2') format('woff2');
+  src: url('../fonts/dm-sans-latin-600-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Quicksand';
+  font-family: 'DM Sans';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../fonts/quicksand-latin-700-normal.woff2') format('woff2');
+  src: url('../fonts/dm-sans-latin-700-normal.woff2') format('woff2');
 }
 
 :root {
@@ -64,7 +77,8 @@
   --wnx-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.05), 0 20px 44px -16px rgba(37, 99, 235, 0.14);
 
   /* Typography */
-  --wnx-font-sans: 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wnx-font-sans:
+    'Circular Regular', 'Circular Std', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --wnx-font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
@@ -74,6 +88,42 @@
   --wnx-radius-md: 0.875rem;
   --wnx-radius-lg: 1.25rem;
   --wnx-radius-pill: 9999px;
+}
+
+/* Dark Theme Semantic Tokens */
+html.dark {
+  --wnx-bg: #0b1120;
+  --wnx-surface: #111827;
+  --wnx-surface-elevated: #1e293b;
+  --wnx-border: #1f2937;
+  --wnx-text: #f8fafc;
+  --wnx-text-muted: #94a3b8;
+  --wnx-link: #60a5fa;
+  --wnx-primary: #3b82f6;
+  --wnx-primary-hover: #2563eb;
+  --wnx-primary-text: #ffffff;
+  --wnx-accent: #facc15;
+  --wnx-accent-hover: #eab308;
+  --wnx-accent-text: #0f172a;
+  --wnx-focus-ring: #60a5fa;
+  --wnx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px -4px rgba(0, 0, 0, 0.5);
+  --wnx-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45), 0 20px 44px -16px rgba(0, 0, 0, 0.6);
+}
+
+html.dark .wnx-ext-card,
+html.dark .wnx-ext-header {
+  background-color: #111827;
+  border-color: #1f2937;
+}
+
+html.dark .wnx-ext-control {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark .wnx-ext-control:hover {
+  border-color: #60a5fa;
 }
 
 *,
@@ -121,6 +171,59 @@ body {
     24px 24px;
 }
 
+html.dark .wnx-hero-backdrop {
+  background-color: #0b1120;
+  background-image:
+    radial-gradient(60% 55% at 85% 15%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0) 70%),
+    radial-gradient(45% 45% at 12% 85%, rgba(250, 204, 21, 0.1) 0%, rgba(250, 204, 21, 0) 70%),
+    radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+}
+
 .wnx-section-tint {
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+/* Bidirectional scroll reveal animations (downward & upward scroll) */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal][data-reveal-dir='up'] {
+  transform: translate3d(0, -26px, 0) scale(0.985);
+}
+
+[data-reveal].wnx-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-reveal][data-reveal-delay='1'].wnx-reveal-visible {
+  transition-delay: 70ms;
+}
+
+[data-reveal][data-reveal-delay='2'].wnx-reveal-visible {
+  transition-delay: 140ms;
+}
+
+[data-reveal][data-reveal-delay='3'].wnx-reveal-visible {
+  transition-delay: 210ms;
+}
+
+.wnx-ext-mode [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

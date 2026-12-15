@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Webnaxx app icon">
   <title>Webnaxx app icon</title>
-  <rect width="128" height="128" rx="28" fill="#1F1F1F"/>
-  <g transform="translate(25.6 25.6) scale(0.6000)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(9.6 9.6) scale(0.8500)" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <polyline points="14,40 14,14 40,14" stroke="#FACC15" stroke-width="10"/>
     <polyline points="88,14 114,14 114,40" stroke="#FACC15" stroke-width="10"/>
     <polyline points="114,88 114,114 88,114" stroke="#FACC15" stroke-width="10"/>

@@ -7,10 +7,33 @@ const state = vi.hoisted(() => ({
   resolvePermissionsContains: null as ((granted: boolean) => void) | null,
   onAddedCallbacks: [] as Array<() => void>,
   onRemovedCallbacks: [] as Array<() => void>,
+  onTabUpdatedCallbacks: [] as Array<
+    (tabId: number, changeInfo: { status?: string; url?: string }, tab?: { url?: string }) => void
+  >,
+  onTabActivatedCallbacks: [] as Array<(info: { tabId: number }) => void>,
   addHeadersListener: vi.fn(),
   removeHeadersListener: vi.fn(),
   addCompletedListener: vi.fn(),
   removeCompletedListener: vi.fn(),
+  executeScript: vi.fn(async () => undefined),
+  sendMessage: vi.fn(async () => ({
+    url: 'https://auto.example.com/',
+    title: 'Auto Scan Site',
+    html: '<div id="__nuxt"></div>',
+    scripts: ['https://auto.example.com/_nuxt/entry.js'],
+    meta: { generator: ['Nuxt 3.16.0'] },
+    css: [],
+    js: { '__NUXT__.config': true },
+    dom: [],
+    cookies: {},
+    fontSamples: [],
+    fontFaces: [],
+    colorSamples: [],
+  })),
+  setBadgeText: vi.fn(async () => undefined),
+  setBadgeBackgroundColor: vi.fn(async () => undefined),
+  setBadgeTextColor: vi.fn(async () => undefined),
+  setTitle: vi.fn(async () => undefined),
 }))
 
 vi.mock('webextension-polyfill', () => ({
@@ -42,9 +65,42 @@ vi.mock('webextension-polyfill', () => ({
       },
     },
     tabs: {
+      get: vi.fn(async (tabId: number) => ({
+        id: tabId,
+        url: 'https://auto.example.com/',
+        title: 'Auto Scan Site',
+      })),
+      query: vi.fn(async () => []),
+      sendMessage: state.sendMessage,
+      onUpdated: {
+        addListener: vi.fn(
+          (
+            cb: (
+              tabId: number,
+              changeInfo: { status?: string; url?: string },
+              tab?: { url?: string },
+            ) => void,
+          ) => state.onTabUpdatedCallbacks.push(cb),
+        ),
+      },
+      onActivated: {
+        addListener: vi.fn((cb: (info: { tabId: number }) => void) =>
+          state.onTabActivatedCallbacks.push(cb),
+        ),
+      },
       onRemoved: { addListener: vi.fn() },
     },
+    scripting: {
+      executeScript: state.executeScript,
+    },
+    action: {
+      setBadgeText: state.setBadgeText,
+      setBadgeBackgroundColor: state.setBadgeBackgroundColor,
+      setBadgeTextColor: state.setBadgeTextColor,
+      setTitle: state.setTitle,
+    },
     runtime: {
+      onStartup: { addListener: vi.fn() },
       onInstalled: { addListener: vi.fn() },
       onMessage: { addListener: vi.fn() },
       getManifest: vi.fn(() => ({ version: '0.1.1' })),
@@ -58,7 +114,7 @@ vi.mock('webextension-polyfill', () => ({
   },
 }))
 
-import { syncWebRequestObservers } from '../src/entrypoints/background.js'
+import { autoScanTab, syncWebRequestObservers } from '../src/entrypoints/background.js'
 
 describe('background webRequest permission gating', () => {
   beforeEach(() => {
@@ -69,6 +125,10 @@ describe('background webRequest permission gating', () => {
     state.removeHeadersListener.mockClear()
     state.addCompletedListener.mockClear()
     state.removeCompletedListener.mockClear()
+    state.executeScript.mockClear()
+    state.sendMessage.mockClear()
+    state.setBadgeText.mockClear()
+    state.setTitle.mockClear()
   })
 
   it('registers webRequest listeners synchronously at top level before permissions.contains resolves', async () => {
@@ -114,5 +174,26 @@ describe('background webRequest permission gating', () => {
     expect(await syncWebRequestObservers()).toBe(false)
     expect(state.removeHeadersListener).toHaveBeenCalledTimes(1)
     expect(state.removeCompletedListener).toHaveBeenCalledTimes(1)
+  })
+
+  it('automatically scans pages and shows badge count on pinned icon without clicking', async () => {
+    state.hasHostPerm = false
+    const skipped = await autoScanTab(42, true)
+    expect(skipped).toBeNull()
+    expect(state.setBadgeText).not.toHaveBeenCalled()
+
+    state.hasHostPerm = true
+    const scanned = await autoScanTab(42, true)
+    expect(scanned?.status).toBe('ok')
+    expect(scanned?.result?.technologies.length).toBeGreaterThan(0)
+    expect(state.setBadgeText).toHaveBeenCalledWith(
+      expect.objectContaining({ tabId: 42, text: String(scanned!.result!.technologies.length) }),
+    )
+    expect(state.setTitle).toHaveBeenCalledWith(
+      expect.objectContaining({
+        tabId: 42,
+        title: expect.stringContaining('detected'),
+      }),
+    )
   })
 })

@@ -1,10 +1,205 @@
 <!-- SPDX-License-Identifier: MIT -->
 <template>
-  <div class="min-h-screen w-full flex flex-col bg-wnx-bg text-wnx-text">
-    <AppNavbar />
+  <div
+    class="w-full flex flex-col bg-wnx-bg text-wnx-text"
+    :class="inExtension ? 'min-h-[480px]' : 'min-h-screen'"
+  >
+    <!-- Compact Extension Popup Header (Extension Context Only) -->
+    <header
+      v-if="inExtension"
+      class="wnx-ext-header sticky top-0 z-30 w-full border-b border-wnx-border bg-white/95 backdrop-blur-md px-4 py-2.5 flex items-center justify-between gap-3"
+    >
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img
+          src="/icons/logo.svg"
+          alt="Webnaxx logo"
+          width="28"
+          height="28"
+          class="w-7 h-7 shrink-0"
+        />
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-bold tracking-tight leading-none text-wnx-text">
+              Webnaxx
+            </span>
+            <span
+              class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black font-mono-version"
+            >
+              v{{ store.extensionVersion }}
+            </span>
+          </div>
+          <p class="text-[11px] text-wnx-primary truncate font-mono-version max-w-[300px] mt-0.5">
+            {{ store.scanResult?.url || store.activeTab.url || '—' }}
+          </p>
+        </div>
+      </div>
 
-    <!-- Scanner Header Band -->
-    <section class="wnx-hero-backdrop w-full border-b border-wnx-border">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span
+          class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-wnx-accent text-wnx-black font-mono-version"
+        >
+          {{
+            store.scanResult
+              ? t('popup.detectedCount', { count: store.scanResult.technologies.length })
+              : store.pingOk
+                ? t('popup.workerOnline')
+                : t('popup.loading')
+          }}
+        </span>
+
+        <button
+          type="button"
+          :disabled="store.scanning || store.activeTab.status === 'unsupported' || isSiteDisabled"
+          class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover disabled:opacity-50 text-white shadow-wnx-sm transition-colors inline-flex items-center gap-1.5"
+          @click="store.scanActiveTab(true)"
+        >
+          <ReactIcon name="LuRefreshCw" class="w-3.5 h-3.5" />
+          <span>{{ store.scanning ? t('popup.rescanning') : t('popup.rescan') }}</span>
+        </button>
+
+        <button
+          type="button"
+          :aria-label="t('popup.toggleTheme')"
+          :title="t('popup.toggleTheme')"
+          class="wnx-ext-control w-8 h-8 rounded-full bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text flex items-center justify-center transition-colors"
+          @click="store.toggleTheme()"
+        >
+          <ReactIcon
+            :name="store.theme === 'dark' ? 'LuSun' : 'LuMoon'"
+            :color="store.theme === 'dark' ? '#FACC15' : '#2563EB'"
+            class="w-3.5 h-3.5"
+          />
+        </button>
+
+        <button
+          type="button"
+          :aria-label="t('nav.options')"
+          :title="t('nav.options')"
+          class="wnx-ext-control w-8 h-8 rounded-full bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text flex items-center justify-center transition-colors"
+          @click="openOptionsPage()"
+        >
+          <ReactIcon name="LuSlidersHorizontal" class="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </header>
+
+    <AppNavbar v-else />
+
+    <!-- Compact Search, Site Toggle & Export Strip for Extension Popup -->
+    <section
+      v-if="inExtension"
+      class="w-full border-b border-wnx-border bg-wnx-surface px-4 py-2.5 flex flex-col gap-2"
+    >
+      <div class="flex items-center gap-2">
+        <label for="wnx-search" class="sr-only">{{ t('popup.searchPlaceholder') }}</label>
+        <div class="relative flex-1">
+          <ReactIcon
+            name="LuSearch"
+            class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-wnx-muted pointer-events-none"
+          />
+          <input
+            id="wnx-search"
+            ref="searchInput"
+            v-model="searchQuery"
+            type="search"
+            :disabled="!store.scanResult"
+            :placeholder="t('popup.searchPlaceholder')"
+            class="wnx-ext-control w-full pl-8 pr-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-wnx-border text-wnx-text placeholder:text-wnx-muted disabled:opacity-50"
+          />
+        </div>
+        <button
+          v-if="searchQuery"
+          type="button"
+          class="wnx-ext-control px-2.5 py-1.5 rounded-full text-xs font-bold bg-white border border-wnx-border hover:border-wnx-primary transition-colors"
+          @click="searchQuery = ''"
+        >
+          {{ t('popup.clearSearch') }}
+        </button>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            :disabled="!store.scanResult"
+            class="wnx-ext-control px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-wnx-border hover:border-wnx-primary disabled:opacity-50 transition-colors"
+            @click="downloadExport('json')"
+          >
+            JSON
+          </button>
+          <button
+            type="button"
+            :disabled="!store.scanResult"
+            class="wnx-ext-control px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-wnx-border hover:border-wnx-primary disabled:opacity-50 transition-colors"
+            @click="downloadExport('csv')"
+          >
+            CSV
+          </button>
+          <button
+            type="button"
+            :disabled="!store.scanResult"
+            class="wnx-ext-control px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-wnx-border hover:border-wnx-primary disabled:opacity-50 transition-colors"
+            @click="downloadExport('md')"
+          >
+            MD
+          </button>
+          <button
+            type="button"
+            :disabled="!store.scanResult"
+            class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-wnx-accent hover:bg-wnx-accent-hover text-wnx-black disabled:opacity-50 transition-colors inline-flex items-center gap-1"
+            @click="copySummary()"
+          >
+            <ReactIcon name="LuClipboardCheck" class="w-3 h-3" />
+            <span>{{ summaryCopied ? t('popup.copied') : t('popup.copySummary') }}</span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        v-if="!store.hasHostPermission"
+        class="flex items-center justify-between gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] font-semibold text-amber-900"
+      >
+        <span class="inline-flex items-center gap-1.5 min-w-0">
+          <ReactIcon name="LuZap" class="w-3.5 h-3.5 text-amber-600 shrink-0" />
+          <span class="truncate">{{ t('popup.autoDetectBanner') }}</span>
+        </span>
+        <button
+          type="button"
+          class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white shrink-0 transition-colors"
+          @click="store.requestHostPermission()"
+        >
+          {{ t('popup.enableAutoDetect') }}
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 text-[11px] text-wnx-muted">
+        <p aria-live="polite" class="truncate">
+          {{
+            store.scanning
+              ? t('popup.scanning')
+              : store.activeTab.rawMessage ||
+                t(store.activeTab.messageKey, store.activeTab.messageParams)
+          }}
+        </p>
+
+        <button
+          v-if="activeHostname"
+          type="button"
+          :aria-pressed="!isSiteDisabled"
+          class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition-colors inline-flex items-center gap-1.5 shrink-0"
+          :class="
+            isSiteDisabled
+              ? 'bg-rose-500/15 border-rose-400/50 text-rose-500 hover:bg-rose-500/20'
+              : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-600 hover:bg-emerald-500/20'
+          "
+          @click="store.toggleSiteEnabled()"
+        >
+          <ReactIcon name="LuPower" class="w-3 h-3" />
+          <span>{{ isSiteDisabled ? t('popup.siteDisabled') : t('popup.siteEnabled') }}</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Scanner Header Band (Web Preview Only) -->
+    <section v-else class="wnx-hero-backdrop w-full border-b border-wnx-border">
       <div class="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-7 flex flex-col gap-5">
         <!-- Web Preview Banner -->
         <div
@@ -41,6 +236,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-stretch">
           <!-- Active Tab Card -->
           <section
+            data-reveal
             class="min-w-0 rounded-3xl bg-white border border-wnx-border p-4 sm:p-5 shadow-wnx-sm flex flex-col justify-between gap-3"
           >
             <div class="flex items-center justify-between gap-2">
@@ -96,6 +292,8 @@
 
           <!-- Search + Export Card -->
           <section
+            data-reveal
+            data-reveal-delay="1"
             class="min-w-0 rounded-3xl bg-white border border-wnx-border p-4 sm:p-5 shadow-wnx-sm flex flex-col justify-between gap-3"
           >
             <div class="flex items-center gap-2">
@@ -168,21 +366,47 @@
               </button>
             </div>
 
-            <p class="text-xs text-wnx-muted flex items-center gap-1.5">
-              <ReactIcon name="LuShieldCheck" class="w-3.5 h-3.5 text-emerald-600" />
-              {{
-                store.settings.enableDeepProbes
-                  ? t('popup.deepProbesActive')
-                  : t('popup.zeroPrivacy')
-              }}
-            </p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button
+                v-if="activeHostname"
+                type="button"
+                :aria-pressed="!isSiteDisabled"
+                class="px-3 py-1.5 rounded-full text-xs font-bold border transition-colors inline-flex items-center gap-1.5"
+                :class="
+                  isSiteDisabled
+                    ? 'bg-rose-500/15 border-rose-400/50 text-rose-600'
+                    : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700'
+                "
+                @click="store.toggleSiteEnabled()"
+              >
+                <ReactIcon name="LuPower" class="w-3.5 h-3.5" />
+                <span>{{ isSiteDisabled ? t('popup.siteDisabled') : t('popup.siteEnabled') }}</span>
+              </button>
+
+              <button
+                type="button"
+                :aria-label="t('popup.toggleTheme')"
+                class="wnx-ext-control px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary transition-colors inline-flex items-center gap-1.5"
+                @click="store.toggleTheme()"
+              >
+                <ReactIcon
+                  :name="store.theme === 'dark' ? 'LuSun' : 'LuMoon'"
+                  :color="store.theme === 'dark' ? '#FACC15' : '#2563EB'"
+                  class="w-3.5 h-3.5"
+                />
+                <span>{{ store.theme === 'dark' ? 'Light' : 'Dark' }}</span>
+              </button>
+            </div>
           </section>
         </div>
       </div>
     </section>
 
     <!-- Boxed Results Workspace -->
-    <main class="w-full flex-1 px-4 sm:px-6 lg:px-8 py-6 sm:py-7 flex flex-col">
+    <main
+      class="w-full flex-1 flex flex-col"
+      :class="inExtension ? 'px-4 py-4' : 'px-4 sm:px-6 lg:px-8 py-6 sm:py-7'"
+    >
       <!-- Responsive Masonry Category Layout -->
       <section
         v-if="store.scanResult"
@@ -196,20 +420,26 @@
           {{ t('popup.noResults', { query: searchQuery }) }}
         </p>
 
-        <div v-else class="columns-1 md:columns-2 gap-5">
+        <div v-else :class="inExtension ? 'columns-2 gap-3.5' : 'columns-1 md:columns-2 gap-5'">
           <article
             v-for="cat in visibleCategories"
             :key="cat.id"
-            class="break-inside-avoid mb-5 rounded-3xl bg-white border border-wnx-border overflow-hidden shadow-wnx-sm"
+            class="wnx-ext-card break-inside-avoid mb-5 rounded-3xl bg-white border border-wnx-border overflow-hidden shadow-wnx-sm"
           >
             <header
               class="px-4 py-3 flex items-center justify-between gap-2 border-b border-wnx-border bg-wnx-surface"
             >
-              <div class="flex items-center gap-2 min-w-0">
-                <ReactIcon
-                  :name="getCategoryReactIcon(cat.id)"
-                  class="w-4 h-4 text-wnx-primary shrink-0"
-                />
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span
+                  class="w-7 h-7 rounded-xl bg-white border border-wnx-border shadow-wnx-sm flex items-center justify-center shrink-0"
+                  aria-hidden="true"
+                >
+                  <ReactIcon
+                    :name="getCategoryReactIconSpec(cat.id).icon"
+                    :color="getCategoryReactIconSpec(cat.id).color"
+                    class="w-4 h-4"
+                  />
+                </span>
                 <h2 class="text-sm font-bold truncate">{{ t(`categories.${cat.id}`) }}</h2>
               </div>
               <span
@@ -227,11 +457,23 @@
                   :key="font.family"
                   class="flex items-center justify-between gap-2 rounded-2xl bg-wnx-surface border border-wnx-border px-3.5 py-2.5"
                 >
-                  <div class="min-w-0">
-                    <p class="text-xs font-bold truncate">{{ font.family }}</p>
-                    <p class="text-[11px] text-wnx-muted font-mono-version truncate">
-                      {{ font.weights.join(', ') }} · {{ font.usagePercent }}%
-                    </p>
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span
+                      class="w-8 h-8 rounded-xl bg-white border border-wnx-border shadow-wnx-sm flex items-center justify-center shrink-0"
+                      aria-hidden="true"
+                    >
+                      <ReactIcon
+                        :name="font.source === 'google-fonts' ? 'SiGooglefonts' : 'LuType'"
+                        :color="font.source === 'google-fonts' ? '#4285F4' : '#7C3AED'"
+                        class="w-4 h-4"
+                      />
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold truncate">{{ font.family }}</p>
+                      <p class="text-[11px] text-wnx-muted font-mono-version truncate">
+                        {{ font.weights.join(', ') }}
+                      </p>
+                    </div>
                   </div>
                   <span
                     class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black shrink-0"
@@ -249,17 +491,21 @@
                 <div class="flex items-center justify-between">
                   <button
                     type="button"
-                    class="text-xs font-bold text-wnx-primary hover:underline font-mono-version"
+                    class="text-xs font-bold text-wnx-primary hover:underline font-mono-version inline-flex items-center gap-1.5"
                     @click="cycleColorFormat()"
                   >
-                    {{ t('popup.colorFormatToggle', { format: colorFormat.toUpperCase() }) }}
+                    <ReactIcon name="LuPalette" color="#EC4899" class="w-3.5 h-3.5" />
+                    <span>{{
+                      t('popup.colorFormatToggle', { format: colorFormat.toUpperCase() })
+                    }}</span>
                   </button>
                   <span
                     v-if="copiedColorValue"
                     aria-live="polite"
-                    class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black"
+                    class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black inline-flex items-center gap-1"
                   >
-                    {{ t('popup.copiedColor', { value: copiedColorValue }) }}
+                    <ReactIcon name="LuCheck" class="w-3 h-3" />
+                    <span>{{ t('popup.copiedColor', { value: copiedColorValue }) }}</span>
                   </span>
                 </div>
 
@@ -268,22 +514,28 @@
                     v-for="color in filteredColors"
                     :key="color.hex"
                     type="button"
-                    class="flex items-center gap-2.5 rounded-2xl bg-wnx-surface border border-wnx-border px-3 py-2 text-left hover:border-wnx-primary transition-colors"
+                    class="group flex items-center justify-between gap-2 rounded-2xl bg-wnx-surface border border-wnx-border px-3 py-2 text-left hover:border-wnx-primary transition-colors"
                     :title="`${color.hex} | ${color.rgb} | ${color.hsl}`"
                     @click="copyColor(color[colorFormat])"
                   >
-                    <span
-                      class="w-6 h-6 rounded-lg border border-black/10 shrink-0"
-                      :style="{ backgroundColor: color.hex }"
-                    />
-                    <span class="min-w-0">
-                      <span class="block text-xs font-mono-version font-bold truncate">
-                        {{ color[colorFormat] }}
-                      </span>
-                      <span class="block text-[10px] text-wnx-muted truncate">
-                        {{ t(`colors.${color.role}`) }} · {{ color.percentage }}%
+                    <span class="flex items-center gap-2.5 min-w-0">
+                      <span
+                        class="w-6 h-6 rounded-lg border border-black/10 shrink-0"
+                        :style="{ backgroundColor: color.hex }"
+                      />
+                      <span class="min-w-0">
+                        <span class="block text-xs font-mono-version font-bold truncate">
+                          {{ color[colorFormat] }}
+                        </span>
+                        <span class="block text-[10px] text-wnx-muted truncate">
+                          {{ t(`colors.${color.role}`) }}
+                        </span>
                       </span>
                     </span>
+                    <ReactIcon
+                      name="LuCopy"
+                      class="w-3.5 h-3.5 text-wnx-muted group-hover:text-wnx-primary shrink-0 transition-colors"
+                    />
                   </button>
                 </div>
               </div>
@@ -293,92 +545,108 @@
                 <li
                   v-for="tech in cat.items"
                   :key="`${cat.id}-${tech.id}`"
-                  class="rounded-2xl bg-wnx-surface border border-wnx-border px-3.5 py-2.5 flex flex-col gap-1.5"
+                  class="rounded-2xl bg-wnx-surface border border-wnx-border px-3.5 py-2.5 flex items-center justify-between gap-2"
                 >
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                      <TechIconBadge :name="tech.name" :categories="tech.categories" />
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
-                          <a
-                            v-if="sanitizeWebsiteUrl(tech.website)"
-                            :href="sanitizeWebsiteUrl(tech.website)"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="text-xs font-bold text-wnx-primary hover:underline truncate"
-                            :aria-label="t('popup.visitWebsite', { name: tech.name })"
-                          >
-                            {{ tech.name }}
-                          </a>
-                          <span v-else class="text-xs font-bold truncate">{{ tech.name }}</span>
-
-                          <span
-                            v-if="tech.version"
-                            class="px-1.5 py-0.5 rounded-md bg-white border border-wnx-border text-[10px] font-mono-version font-semibold shrink-0"
-                          >
-                            v{{ tech.version }}
-                          </span>
-                        </div>
-                        <p
-                          v-if="tech.impliedBy && tech.impliedBy.length > 0"
-                          class="text-[10px] text-wnx-muted truncate"
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <TechIconBadge :name="tech.name" :categories="tech.categories" />
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <a
+                          v-if="sanitizeWebsiteUrl(tech.website)"
+                          :href="sanitizeWebsiteUrl(tech.website)"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-xs font-bold text-wnx-primary hover:underline truncate"
+                          :aria-label="t('popup.visitWebsite', { name: tech.name })"
                         >
-                          {{ t('popup.impliedBy', { source: tech.impliedBy.join(', ') }) }}
-                        </p>
+                          {{ tech.name }}
+                        </a>
+                        <span v-else class="text-xs font-bold truncate">{{ tech.name }}</span>
+
+                        <span
+                          v-if="tech.version"
+                          class="wnx-ext-control px-1.5 py-0.5 rounded-md bg-white border border-wnx-border text-[10px] font-mono-version font-semibold shrink-0"
+                        >
+                          v{{ tech.version }}
+                        </span>
                       </div>
+                      <p
+                        v-if="tech.impliedBy && tech.impliedBy.length > 0"
+                        class="text-[10px] text-wnx-muted truncate"
+                      >
+                        {{ t('popup.impliedBy', { source: tech.impliedBy.join(', ') }) }}
+                      </p>
                     </div>
-
-                    <span
-                      class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-wnx-accent text-wnx-black shrink-0 font-mono-version"
-                      :title="t('popup.confidence', { score: tech.confidence })"
-                    >
-                      {{ tech.confidence }}%
-                    </span>
-                  </div>
-
-                  <div
-                    class="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden"
-                    role="progressbar"
-                    :aria-valuenow="tech.confidence"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    :aria-label="t('popup.confidence', { score: tech.confidence })"
-                  >
-                    <div
-                      class="h-full rounded-full transition-all"
-                      :class="tech.confidence >= 80 ? 'bg-wnx-primary' : 'bg-blue-400'"
-                      :style="{ width: `${tech.confidence}%` }"
-                    />
                   </div>
                 </li>
               </ul>
             </div>
           </article>
         </div>
+
+        <!-- Bottom Contribute / Donate Prompt -->
+        <div class="mt-4 pt-3 border-t border-wnx-border flex items-center justify-center">
+          <a
+            href="https://github.com/Ibrahist"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-full text-xs font-bold bg-wnx-surface hover:bg-wnx-primary border border-wnx-border hover:border-wnx-primary text-wnx-text hover:text-white transition-all inline-flex items-center gap-2 shadow-wnx-sm"
+          >
+            <ReactIcon name="LuHeart" color="#E11D48" class="w-3.5 h-3.5" />
+            <span>{{ t('popup.donatePrompt') }}</span>
+            <ReactIcon name="SiGithub" class="w-3.5 h-3.5" />
+          </a>
+        </div>
       </section>
 
       <section
         v-else
-        class="rounded-3xl bg-wnx-surface border border-wnx-border p-12 flex-1 flex flex-col items-center justify-center text-center gap-4"
+        class="rounded-3xl bg-wnx-surface border border-wnx-border p-10 flex-1 flex flex-col items-center justify-center text-center gap-4"
       >
         <span
-          class="w-14 h-14 rounded-2xl bg-blue-50 text-wnx-primary flex items-center justify-center"
+          class="w-14 h-14 rounded-2xl bg-wnx-bg border border-wnx-border text-wnx-primary flex items-center justify-center"
         >
-          <ReactIcon name="LuRadar" class="w-7 h-7" />
+          <ReactIcon :name="isSiteDisabled ? 'LuPower' : 'LuRadar'" class="w-7 h-7" />
         </span>
         <p class="text-sm text-wnx-muted leading-relaxed max-w-md">
-          {{ t('popup.emptyHint') }}
+          {{
+            isSiteDisabled
+              ? t('popup.sitePausedHint', { host: activeHostname })
+              : t('popup.emptyHint')
+          }}
         </p>
         <button
-          v-if="store.activeTab.tabId === null"
+          v-if="isSiteDisabled && activeHostname"
+          type="button"
+          class="px-5 py-2.5 rounded-full text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white shadow-wnx-sm transition-colors inline-flex items-center gap-1.5"
+          @click="store.toggleSiteEnabled()"
+        >
+          <ReactIcon name="LuPower" class="w-3.5 h-3.5" />
+          <span>{{ t('popup.siteEnabled') }}</span>
+        </button>
+        <button
+          v-else-if="store.activeTab.tabId === null"
           type="button"
           class="px-5 py-2.5 rounded-full text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white shadow-wnx-sm transition-colors"
           @click="store.loadDemoScan()"
         >
           {{ t('popup.loadDemo') }}
         </button>
+
+        <a
+          href="https://github.com/Ibrahist"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 px-4 py-2 rounded-full text-xs font-bold bg-wnx-bg hover:bg-wnx-primary border border-wnx-border hover:border-wnx-primary text-wnx-text hover:text-white transition-all inline-flex items-center gap-2"
+        >
+          <ReactIcon name="LuHeart" color="#E11D48" class="w-3.5 h-3.5" />
+          <span>{{ t('popup.donatePrompt') }}</span>
+          <ReactIcon name="SiGithub" class="w-3.5 h-3.5" />
+        </a>
       </section>
     </main>
+
+    <AppFooter v-if="!inExtension" />
   </div>
 </template>
 
@@ -386,7 +654,11 @@
 import type { DetectedTechnology } from '@webnaxx/detector'
 import { FINGERPRINT_CATEGORIES, type CategoryId } from '@webnaxx/fingerprints'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
+import { useScrollReveal } from '~/composables/useScrollReveal'
+import { sortCategoriesForDisplay } from '~/src/utils/categories'
+import { isBrowserExtensionContext } from '~/src/utils/env'
 import {
   formatAsCsv,
   formatAsJson,
@@ -394,11 +666,38 @@ import {
   formatShareableSummary,
   sanitizeWebsiteUrl,
 } from '~/src/utils/export'
-import { getCategoryReactIcon } from '~/src/utils/icons'
+import { getCategoryReactIconSpec } from '~/src/utils/icons'
+import { isHostIgnored, normalizeIgnoredHost } from '~/src/utils/signals'
 import { useExtensionStore } from '~/stores/extension'
 
 const store = useExtensionStore()
+const router = useRouter()
 const { t } = useI18n()
+const inExtension = isBrowserExtensionContext()
+if (!inExtension) {
+  useScrollReveal()
+}
+
+const currentTabUrl = computed(() => store.scanResult?.url || store.activeTab.url || '')
+const activeHostname = computed(() => normalizeIgnoredHost(currentTabUrl.value))
+const isSiteDisabled = computed(
+  () =>
+    Boolean(activeHostname.value) &&
+    isHostIgnored(currentTabUrl.value, store.settings.ignoredHosts),
+)
+
+async function openOptionsPage() {
+  try {
+    const mod = await import('webextension-polyfill')
+    if (mod.default?.runtime?.openOptionsPage) {
+      await mod.default.runtime.openOptionsPage()
+      return
+    }
+  } catch {
+    // Fallback to in-app route
+  }
+  await router.push('/options')
+}
 
 const searchQuery = ref('')
 const searchInput = ref<HTMLInputElement | null>(null)
@@ -471,6 +770,9 @@ const visibleCategories = computed(() => {
             'hosting',
             'databases',
             'cdn',
+            'operating-systems',
+            'payment-processors',
+            'static-site-generators',
           ].includes(c),
         ),
       )
@@ -496,7 +798,11 @@ const visibleCategories = computed(() => {
     }
   }
 
-  return cards
+  return sortCategoriesForDisplay(
+    cards,
+    (card) => card.id,
+    (id) => t(`categories.${id}`),
+  )
 })
 
 async function copyColor(value: string) {
