@@ -61,7 +61,7 @@
     },
     {
       "name": "Laravel",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://laravel.com",
       "icon": "laravel.svg",
       "cookies": {
@@ -75,7 +75,7 @@
     },
     {
       "name": "Express",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://expressjs.com",
       "icon": "express.svg",
       "headers": {
@@ -85,7 +85,7 @@
     },
     {
       "name": "Django",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://www.djangoproject.com",
       "icon": "django.svg",
       "cookies": {
@@ -97,7 +97,7 @@
     },
     {
       "name": "Ruby on Rails",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://rubyonrails.org",
       "icon": "rails.svg",
       "meta": {
@@ -172,6 +172,9 @@
       "icon": "http3.svg",
       "headers": {
         "alt-svc": ["h3="]
+      },
+      "meta": {
+        "x-navigation-protocol": ["^h3"]
       }
     },
     {
@@ -207,7 +210,7 @@
     },
     {
       "name": "Spring Boot",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://spring.io/projects/spring-boot",
       "icon": "springboot.svg",
       "headers": {
@@ -219,7 +222,7 @@
     },
     {
       "name": "Quarkus",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://quarkus.io",
       "icon": "quarkus.svg",
       "headers": {
@@ -231,7 +234,7 @@
     },
     {
       "name": "Micronaut",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://micronaut.io",
       "icon": "micronaut.svg",
       "headers": {
@@ -242,7 +245,7 @@
     },
     {
       "name": "Jakarta EE",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://jakarta.ee",
       "icon": "jakartaee.svg",
       "headers": {
@@ -257,7 +260,7 @@
     },
     {
       "name": "Vaadin",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://vaadin.com",
       "icon": "vaadin.svg",
       "scripts": ["vaadinPush\\.js", "VAADIN/static/client/"],
@@ -269,7 +272,7 @@
     },
     {
       "name": "Apache Struts",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://struts.apache.org",
       "icon": "struts.svg",
       "url": ["\\.action(?:\\?|$)"],
@@ -278,7 +281,7 @@
     },
     {
       "name": "Play Framework",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://www.playframework.com",
       "icon": "play.svg",
       "headers": {
@@ -292,7 +295,7 @@
     },
     {
       "name": "Grails",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://grails.org",
       "icon": "grails.svg",
       "headers": {
@@ -304,7 +307,7 @@
     },
     {
       "name": "ASP.NET Core",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://dotnet.microsoft.com/apps/aspnet",
       "icon": "dotnet.svg",
       "headers": {
@@ -321,7 +324,7 @@
     },
     {
       "name": "Blazor",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://dotnet.microsoft.com/apps/aspnet/web-apps/blazor",
       "icon": "blazor.svg",
       "scripts": [
@@ -337,7 +340,7 @@
     },
     {
       "name": "ASP.NET MVC",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://dotnet.microsoft.com/apps/aspnet/mvc",
       "icon": "dotnet.svg",
       "headers": {
@@ -377,7 +380,7 @@
     },
     {
       "name": "ServiceStack",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://servicestack.net",
       "icon": "servicestack.svg",
       "headers": {
@@ -391,7 +394,7 @@
     },
     {
       "name": "Drogon",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://drogon.org",
       "icon": "drogon.svg",
       "headers": {
@@ -401,7 +404,7 @@
     },
     {
       "name": "Crow",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://crowcpp.org",
       "icon": "crow.svg",
       "headers": {
@@ -411,7 +414,7 @@
     },
     {
       "name": "Wt",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://www.webtoolkit.eu/wt",
       "icon": "wt.svg",
       "headers": {
@@ -425,7 +428,7 @@
     },
     {
       "name": "CppCMS",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "http://cppcms.com",
       "icon": "cppcms.svg",
       "headers": {
@@ -435,7 +438,7 @@
     },
     {
       "name": "Pistache",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://pistacheio.github.io/pistache/",
       "icon": "pistache.svg",
       "headers": {
@@ -458,7 +461,7 @@
     },
     {
       "name": "Sinatra",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://sinatrarb.com",
       "icon": "sinatra.svg",
       "headers": {
@@ -472,7 +475,7 @@
     },
     {
       "name": "Hanami",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://hanamirb.org",
       "icon": "hanami.svg",
       "headers": {
@@ -485,7 +488,7 @@
     },
     {
       "name": "Roda",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://roda.jeremyevans.net",
       "icon": "roda.svg",
       "headers": {
@@ -511,7 +514,7 @@
     },
     {
       "name": "Grape",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "web-frameworks"],
       "website": "https://ruby-grape.org",
       "icon": "grape.svg",
       "headers": {

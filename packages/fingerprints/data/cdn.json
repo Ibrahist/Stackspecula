@@ -15,7 +15,8 @@
       "cookies": {
         "__cf_bm": "",
         "cf_clearance": ""
-      }
+      },
+      "scripts": ["challenges\\.cloudflare\\.com/", "imagedelivery\\.net/", "/cdn-cgi/"]
     },
     {
       "name": "Fastly",
@@ -25,8 +26,9 @@
       "headers": {
         "x-served-by": ["cache-"],
         "fastly-restarts": "",
-        "via": ["varnish\\;confidence:50"]
-      }
+        "x-fastly-request-id": ""
+      },
+      "scripts": ["\\.fastly\\.net/", "\\.fastlylb\\.net/"]
     },
     {
       "name": "Amazon CloudFront",
@@ -38,7 +40,8 @@
         "x-amz-cf-id": "",
         "x-amz-cf-pop": "",
         "via": ["CloudFront"]
-      }
+      },
+      "scripts": ["\\.cloudfront\\.net/"]
     },
     {
       "name": "jsDelivr",
@@ -65,7 +68,13 @@
         "server": ["AkamaiGHost"],
         "x-akamai-transformed": "",
         "akamai-grn": ""
-      }
+      },
+      "scripts": [
+        "\\.akamaized\\.net/",
+        "\\.akamaihd\\.net/",
+        "\\.edgesuite\\.net/",
+        "\\.edgekey\\.net/"
+      ]
     },
     {
       "name": "cdnjs",
@@ -114,7 +123,8 @@
       "headers": {
         "server": ["^Netlify$"],
         "x-nf-request-id": ""
-      }
+      },
+      "scripts": ["\\.netlify\\.app/", "\\.netlify\\.com/"]
     },
     {
       "name": "Vercel Edge Network",
@@ -125,7 +135,8 @@
         "server": ["^Vercel$"],
         "x-vercel-id": "",
         "x-vercel-cache": ""
-      }
+      },
+      "scripts": ["\\.vercel-insights\\.com/", "\\.vercel-scripts\\.com/", "/_vercel/"]
     },
     {
       "name": "Imperva",
@@ -148,7 +159,11 @@
       "icon": "sucuri.svg",
       "headers": {
         "server": ["^Sucuri/Cloudproxy"],
-        "x-sucuri-id": ""
+        "x-sucuri-id": "",
+        "x-sucuri-cache": ""
+      },
+      "cookies": {
+        "sucuri_cloudproxy_uuid_": ""
       }
     },
     {
@@ -159,7 +174,8 @@
       "headers": {
         "via": ["1\\.1 google"],
         "x-goog-generation": ""
-      }
+      },
+      "scripts": ["storage\\.googleapis\\.com/", "lh3\\.googleusercontent\\.com/"]
     },
     {
       "name": "Azure CDN",
@@ -169,7 +185,8 @@
       "headers": {
         "x-azure-ref": "",
         "x-msedge-ref": ""
-      }
+      },
+      "scripts": ["\\.azureedge\\.net/", "\\.azurefd\\.net/"]
     }
   ]
 }

@@ -11,7 +11,13 @@
         "<!-- This site is optimized with the Yoast SEO plugin",
         "class=\"yoast-schema-graph\""
       ],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/wordpress-seo/"],
+      "dom": {
+        "script.yoast-schema-graph": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Rank Math",
@@ -19,7 +25,13 @@
       "website": "https://rankmath.com",
       "icon": "rankmath.svg",
       "html": ["<!-- Search Engine Optimization by Rank Math", "class=\"rank-math-schema\""],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/seo-by-rank-math/"],
+      "dom": {
+        "script.rank-math-schema": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Contact Form 7",
@@ -28,7 +40,12 @@
       "icon": "cf7.svg",
       "html": ["class=\"[^\"]*wpcf7", "/wp-content/plugins/contact-form-7/"],
       "scripts": ["/plugins/contact-form-7/"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "dom": {
+        ".wpcf7, form.wpcf7-form": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "WPForms",
@@ -36,7 +53,13 @@
       "website": "https://wpforms.com",
       "icon": "wpforms.svg",
       "html": ["class=\"[^\"]*wpforms-container", "/plugins/wpforms"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/wpforms"],
+      "dom": {
+        ".wpforms-container": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Gravity Forms",
@@ -44,7 +67,13 @@
       "website": "https://www.gravityforms.com",
       "icon": "gravityforms.svg",
       "html": ["class=\"[^\"]*gform_wrapper", "/plugins/gravityforms/"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/gravityforms/"],
+      "dom": {
+        ".gform_wrapper": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Jetpack",
@@ -61,7 +90,8 @@
       "website": "https://akismet.com",
       "icon": "akismet.svg",
       "html": ["/plugins/akismet/", "akismet_comment_nonce"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/akismet/"]
     },
     {
       "name": "Advanced Custom Fields",
@@ -69,7 +99,8 @@
       "website": "https://www.advancedcustomfields.com",
       "icon": "acf.svg",
       "html": ["/plugins/advanced-custom-fields", "data-acf-"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/advanced-custom-fields"]
     },
     {
       "name": "Wordfence",
@@ -77,7 +108,8 @@
       "website": "https://www.wordfence.com",
       "icon": "wordfence.svg",
       "html": ["/plugins/wordfence/", "wordfence_lh"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/wordfence/"]
     },
     {
       "name": "Slider Revolution",
@@ -85,7 +117,13 @@
       "website": "https://www.sliderrevolution.com",
       "icon": "revslider.svg",
       "html": ["class=\"[^\"]*rev_slider", "/plugins/revslider/"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/revslider/"],
+      "dom": {
+        ".rev_slider, rs-module": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "MonsterInsights",
@@ -93,14 +131,17 @@
       "website": "https://www.monsterinsights.com",
       "icon": "monsterinsights.svg",
       "html": ["<!-- This site uses the Google Analytics by MonsterInsights", "mi_version"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/google-analytics-for-wordpress/"]
     },
     {
       "name": "WPML",
       "categories": ["wordpress-plugins"],
       "website": "https://wpml.org",
       "icon": "wpml.svg",
-      "meta": { "generator": ["WPML ver:([\\d.]+)\\;version:\\1"] },
+      "meta": {
+        "generator": ["WPML ver:([\\d.]+)\\;version:\\1"]
+      },
       "html": ["/plugins/sitepress-multilingual-cms/"],
       "implies": ["WordPress"]
     },
@@ -109,7 +150,9 @@
       "categories": ["wordpress-plugins"],
       "website": "https://polylang.pro",
       "icon": "polylang.svg",
-      "cookies": { "pll_language": "" },
+      "cookies": {
+        "pll_language": ""
+      },
       "html": ["/plugins/polylang/"],
       "implies": ["WordPress"]
     },
@@ -119,7 +162,8 @@
       "website": "https://wpmudev.com/project/wp-smush-pro/",
       "icon": "smush.svg",
       "html": ["/plugins/wp-smush", "smush-lazyload"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/wp-smush"]
     },
     {
       "name": "All in One SEO",
@@ -127,7 +171,13 @@
       "website": "https://aioseo.com",
       "icon": "aioseo.svg",
       "html": ["<!-- All in One SEO ([\\d.]+)\\;version:\\1", "class=\"aioseo-schema\""],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/all-in-one-seo-pack/"],
+      "dom": {
+        "script.aioseo-schema": {
+          "exists": ""
+        }
+      }
     }
   ]
 }

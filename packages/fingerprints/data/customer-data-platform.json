@@ -8,7 +8,9 @@
       "website": "https://www.mparticle.com",
       "icon": "mparticle.svg",
       "scripts": ["jssdkcdns\\.mparticle\\.com/"],
-      "js": { "mParticle": "" }
+      "js": {
+        "mParticle": ""
+      }
     },
     {
       "name": "Tealium AudienceStream",
@@ -16,8 +18,12 @@
       "website": "https://tealium.com/products/tealium-audiencestream-cdp/",
       "icon": "tealium.svg",
       "scripts": ["tags\\.tiqcdn\\.com/utag/"],
-      "cookies": { "utag_main": "" },
-      "js": { "utag.data": "" }
+      "cookies": {
+        "utag_main": ""
+      },
+      "js": {
+        "utag.data": ""
+      }
     },
     {
       "name": "Adobe Real-Time CDP",
@@ -25,7 +31,9 @@
       "website": "https://business.adobe.com/products/real-time-customer-data-platform/rtcdp.html",
       "icon": "adobe.svg",
       "scripts": ["alloy\\.min\\.js", "edge\\.adobedc\\.net/"],
-      "js": { "alloy": "" }
+      "js": {
+        "alloy": ""
+      }
     },
     {
       "name": "Salesforce Data Cloud",
@@ -33,7 +41,9 @@
       "website": "https://www.salesforce.com/data/",
       "icon": "salesforce.svg",
       "scripts": ["cdn\\.c360a\\.salesforce\\.com/beacon/c360a/"],
-      "js": { "SalesforceInteractions": "" }
+      "js": {
+        "SalesforceInteractions": ""
+      }
     },
     {
       "name": "Bloomreach Engagement",
@@ -41,7 +51,9 @@
       "website": "https://www.bloomreach.com",
       "icon": "bloomreach.svg",
       "scripts": ["api\\.exponea\\.com/js/exponea\\.min\\.js"],
-      "js": { "exponea": "" }
+      "js": {
+        "exponea": ""
+      }
     },
     {
       "name": "Treasure Data",
@@ -49,8 +61,12 @@
       "website": "https://www.treasuredata.com",
       "icon": "treasuredata.svg",
       "scripts": ["cdn\\.treasuredata\\.com/sdk/([\\d.]+)/td\\.min\\.js\\;version:\\1"],
-      "cookies": { "_td": "" },
-      "js": { "Treasure": "" }
+      "cookies": {
+        "_td": ""
+      },
+      "js": {
+        "Treasure": ""
+      }
     },
     {
       "name": "Lytics",
@@ -58,8 +74,12 @@
       "website": "https://www.lytics.com",
       "icon": "lytics.svg",
       "scripts": ["c\\.lytics\\.io/api/tag/"],
-      "cookies": { "seerid": "" },
-      "js": { "jstag": "" }
+      "cookies": {
+        "seerid": ""
+      },
+      "js": {
+        "jstag": ""
+      }
     },
     {
       "name": "BlueConic",
@@ -67,8 +87,12 @@
       "website": "https://www.blueconic.com",
       "icon": "blueconic.svg",
       "scripts": ["\\.blueconic\\.net/frontend/static/javascript/blueconic/"],
-      "cookies": { "BCSessionID": "" },
-      "js": { "blueConicClient": "" }
+      "cookies": {
+        "BCSessionID": ""
+      },
+      "js": {
+        "blueConicClient": ""
+      }
     },
     {
       "name": "Zeotap",
@@ -76,7 +100,9 @@
       "website": "https://zeotap.com",
       "icon": "zeotap.svg",
       "scripts": ["content\\.zeotap\\.com/sdk/"],
-      "js": { "zeotap": "" }
+      "js": {
+        "zeotap": ""
+      }
     },
     {
       "name": "Hightouch",
@@ -84,7 +110,9 @@
       "website": "https://hightouch.com",
       "icon": "hightouch.svg",
       "scripts": ["cdn\\.hightouch-events\\.com/browser/"],
-      "js": { "htevents": "" }
+      "js": {
+        "htevents": ""
+      }
     },
     {
       "name": "ActionIQ",
@@ -92,7 +120,9 @@
       "website": "https://www.actioniq.com",
       "icon": "actioniq.svg",
       "scripts": ["cdn\\.actioniq\\.co/"],
-      "js": { "aiq": "" }
+      "js": {
+        "aiq": ""
+      }
     },
     {
       "name": "Amperity",
@@ -100,7 +130,9 @@
       "website": "https://amperity.com",
       "icon": "amperity.svg",
       "scripts": ["\\.amperity\\.com/"],
-      "cookies": { "amp_id": "" }
+      "cookies": {
+        "amp_id": ""
+      }
     },
     {
       "name": "Meiro",
@@ -108,7 +140,9 @@
       "website": "https://meiro.io",
       "icon": "meiro.svg",
       "scripts": ["meiro\\.sdk\\.js", "meiro-events"],
-      "js": { "MeiroEvents": "" }
+      "js": {
+        "MeiroEvents": ""
+      }
     },
     {
       "name": "Simon Data",
@@ -116,7 +150,9 @@
       "website": "https://www.simondata.com",
       "icon": "simondata.svg",
       "scripts": ["cdn\\.simondata\\.com/"],
-      "js": { "simonData": "" }
+      "js": {
+        "simonData": ""
+      }
     },
     {
       "name": "Insider CDP",
@@ -124,7 +160,9 @@
       "website": "https://useinsider.com",
       "icon": "insider.svg",
       "scripts": ["\\.api\\.useinsider\\.com/ins\\.js"],
-      "js": { "Insider": "" }
+      "js": {
+        "Insider": ""
+      }
     }
   ]
 }

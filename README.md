@@ -11,8 +11,8 @@ Built with Nuxt 3, Vue 3, TypeScript, Pinia, Tailwind CSS, and Manifest V3 — r
 
 [![CI](https://github.com/Ibrahist/Stackspecula/actions/workflows/ci.yml/badge.svg)](https://github.com/Ibrahist/Stackspecula/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Ibrahist/Stackspecula?label=Release&color=2563EB)](https://github.com/Ibrahist/Stackspecula/releases)
-[![Categories](<https://img.shields.io/badge/Categories-37%20(618%20Signatures)-2563EB.svg>)](#detection-categories)
-[![React Icons](https://img.shields.io/badge/Icons-362%20Self--Hosted%20React%20Icons-0A0A0A.svg)](#-features)
+[![Categories](<https://img.shields.io/badge/Categories-40%20(673%20Signatures)-2563EB.svg>)](#detection-categories)
+[![React Icons](https://img.shields.io/badge/Icons-377%20Self--Hosted%20React%20Icons-0A0A0A.svg)](#-features)
 [![Browsers](https://img.shields.io/badge/Browsers-Chrome%20%7C%20Brave%20%7C%20Edge%20%7C%20Firefox-0A0A0A.svg)](#install-in-all-browsers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-FACC15.svg)](LICENSE)
 
@@ -50,21 +50,21 @@ Stackspecula opens directly into a compact `760px` two-column masonry scanner wi
   </tr>
 </table>
 
-### Per-Site On/Off Toggle & 37-Category Settings
+### Per-Site On/Off Toggle & 40-Category Settings
 
 Pause scanning for any website in one click (**Off for this site**), or customize enabled categories, ignored websites, theme, and custom JSON fingerprints in **Stackspecula Settings**.
 
 <table>
   <tr>
     <th align="center">Per-Site Toggle (Paused State)</th>
-    <th align="center">Options &amp; 37 Categories</th>
+    <th align="center">Options &amp; 40 Categories</th>
   </tr>
   <tr>
     <td align="center" width="42%">
       <img src="docs/screenshots/popup-site-off.png" alt="Stackspecula Per-Site Off Toggle State" width="100%" />
     </td>
     <td align="center" width="58%">
-      <img src="docs/screenshots/options-page.png" alt="Stackspecula Settings Page with 37 Detection Categories" width="100%" />
+      <img src="docs/screenshots/options-page.png" alt="Stackspecula Settings Page with 40 Detection Categories" width="100%" />
     </td>
   </tr>
 </table>
@@ -73,20 +73,20 @@ Pause scanning for any website in one click (**Off for this site**), or customiz
 
 ## ✨ Features
 
-| Capability                                            | Details                                                                                                                                                                                                                                    |
-| :---------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **37 Detection Categories (618 Built-in Signatures)** | Full-stack profiling across frameworks, Authentication, Video Players, Payment Processors, RUM, Customer Data Platforms, Feature Management, Static Site Generators, Issue Trackers, Operating Systems, Java/C#/C++/Ruby stacks, and more. |
-| **Automatic Scanning & Pinned Badge Count**           | Automatically scans HTTP/HTTPS pages on navigation and tab switch (`tabs.onUpdated`, `tabs.onActivated`, startup) and displays the live technology count on the pinned toolbar icon without clicking.                                      |
-| **Dedicated Extension Popup**                         | Opens straight into a clean `760px` two-column masonry layout ordered with **Tech Stack** first, then all remaining detected categories sorted alphabetically (**A–Z**) with percentage-free cards.                                        |
-| **362 Self-Hosted React Icons**                       | Bundled inline SVG icons from `react-icons` across all 37 category headers, detected technologies, fonts, and color palette controls — zero external icon requests.                                                                        |
-| **Dark / Light Mode & Per-Site On/Off Switch**        | Instant **Light / Dark** theme toggle in the popup and options page, plus a one-click **On/Off for this site** toggle that adds/removes the active hostname from your ignore list and immediately re-scans.                                |
-| **High-Accuracy Multi-Signal Engine**                 | Inspects HTTP response headers (including prefix-header matching), cookies, `<meta>` tags, Performance Resource Timing URLs, `iframe[src]`, `link[href]` preload/preconnect hints, head+tail HTML, `:root` CSS variables, DOM, and JS.     |
-| **Font Provenance & CIELAB Color Palette**            | Identifies active font families, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system) alongside CIELAB-clustered primary colors with click-to-copy `HEX` / `RGB` / `HSL` swatches.                                     |
-| **One-Click Exports & Privacy-First MV3**             | Export scan results as **JSON**, **CSV**, **Markdown**, or a shareable clipboard summary. Single codebase for **Chrome**, **Brave**, **Edge**, and **Firefox** with zero telemetry, zero remote fonts/scripts, and strict MV3 CSP.         |
+| Capability                                            | Details                                                                                                                                                                                                                                                     |
+| :---------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **40 Detection Categories (673 Built-in Signatures)** | Full-stack profiling across Web Frameworks, Web Servers, Search Engines, Caching, Authentication, Video Players, Payment Processors, RUM, Customer Data Platforms, Feature Management, Static Site Generators, Issue Trackers, Operating Systems, and more. |
+| **Automatic Scanning & Pinned Badge Count**           | Automatically scans HTTP/HTTPS pages on navigation and tab switch (`tabs.onUpdated`, `tabs.onActivated`, startup) and displays the live technology count on the pinned toolbar icon without clicking.                                                       |
+| **Dedicated Extension Popup**                         | Opens straight into a clean `760px` two-column masonry layout ordered with **Tech Stack** first, then all remaining detected categories sorted alphabetically (**A–Z**) with percentage-free cards.                                                         |
+| **377 Self-Hosted React Icons**                       | Bundled inline SVG icons from `react-icons` across all 40 category headers, detected technologies, fonts, and color palette controls — zero external icon requests.                                                                                         |
+| **Dark / Light Mode & Per-Site On/Off Switch**        | Instant **Light / Dark** theme toggle in the popup and options page, plus a one-click **On/Off for this site** toggle that adds/removes the active hostname from your ignore list and immediately re-scans.                                                 |
+| **High-Accuracy Multi-Signal Engine**                 | Inspects HTTP response headers (including prefix-header matching), cookies, `<meta>` tags, Performance Resource Timing URLs, `iframe[src]`, `link[href]` preload/preconnect hints, head+tail HTML, `:root` CSS variables, DOM, and JS.                      |
+| **Font Provenance & CIELAB Color Palette**            | Identifies active font families, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system) alongside CIELAB-clustered primary colors with click-to-copy `HEX` / `RGB` / `HSL` swatches.                                                      |
+| **One-Click Exports & Privacy-First MV3**             | Export scan results as **JSON**, **CSV**, **Markdown**, or a shareable clipboard summary. Single codebase for **Chrome**, **Brave**, **Edge**, and **Firefox** with zero telemetry, zero remote fonts/scripts, and strict MV3 CSP.                          |
 
 <a id="detection-categories"></a>
 
-### Detection Categories (37 Categories · 618 Built-in Signatures)
+### Detection Categories (40 Categories · 673 Built-in Signatures)
 
 Displayed in the popup with **Tech Stack** first, followed alphabetically (**A–Z**):
 
@@ -97,38 +97,41 @@ Displayed in the popup with **Tech Stack** first, followed alphabetically (**A�
 |  3  | **Analytics**              | Google Analytics (GA4), Plausible, Matomo, Hotjar, Mixpanel, PostHog, Amplitude, etc.                        |
 |  4  | **Authentication**         | Auth0, Clerk, Okta, Amazon Cognito, Microsoft Entra ID, Keycloak, Supabase Auth, NextAuth.js, Stytch, etc.   |
 |  5  | **Blogs**                  | WordPress, Ghost, Medium, Substack, Hugo, Jekyll, Hexo, Blogger, etc.                                        |
-|  6  | **CDN**                    | Cloudflare, Fastly, Amazon CloudFront, jsDelivr, unpkg, Akamai, Vercel Edge, etc.                            |
-|  7  | **CMS**                    | WordPress, Shopify, Drupal, Wix, Webflow, Ghost, Strapi, Sanity, Contentful, etc.                            |
-|  8  | **Cookie Compliance**      | OneTrust, Cookiebot, CookieYes, Didomi, Complianz, Osano, Usercentrics, Termly, etc.                         |
-|  9  | **Customer Data Platform** | Segment, RudderStack, mParticle, Tealium AudienceStream, Snowplow, Hightouch, Lytics, etc.                   |
-| 10  | **Databases**              | PostgreSQL, MySQL, MongoDB, Redis, Supabase, Firebase, PlanetScale, Neon, etc.                               |
-| 11  | **Ecommerce**              | Shopify, WooCommerce, Magento, BigCommerce, Spree Commerce, Squarespace Commerce, etc.                       |
-| 12  | **Feature Management**     | LaunchDarkly, Split, Flagsmith, Statsig, GrowthBook, PostHog Feature Flags, Optimizely, Unleash, etc.        |
-| 13  | **Font Scripts**           | Google Fonts, Adobe Fonts, Font Awesome, Bootstrap Icons, Bunny Fonts, etc.                                  |
-| 14  | **Hosting**                | AWS S3/EC2, Azure App Service, Firebase Hosting, Cloudflare Workers, Hostinger, SiteGround, etc.             |
-| 15  | **Issue Trackers**         | Sentry, Bugsnag, Rollbar, Jira, Linear, Raygun, Airbrake, TrackJS, LogRocket, GitHub Issues, etc.            |
-| 16  | **JavaScript Frameworks**  | React, Vue.js, Nuxt, Next.js, Angular, Svelte, Astro, Remix, SolidJS, Qwik, etc.                             |
-| 17  | **JavaScript Libraries**   | jQuery, Lodash, GSAP, Three.js, Axios, Chart.js, D3.js, Hotwire Turbo, Stimulus, etc.                        |
-| 18  | **Live Chat**              | LiveChat, Tawk.to, Crisp, Intercom, Zendesk, Freshchat, Tidio, Olark, Drift, etc.                            |
-| 19  | **Marketing Automation**   | HubSpot, Mailchimp, Klaviyo, Marketo, ActiveCampaign, Braze, Customer.io, etc.                               |
-| 20  | **Miscellaneous**          | Spring Boot, ASP.NET Core, Blazor, Ruby on Rails, Laravel, Express, Discourse, PWA, Emscripten, etc.         |
-| 21  | **Operating Systems**      | Ubuntu, Debian, Alpine Linux, CentOS, Red Hat, Windows Server, FreeBSD, Amazon Linux, etc.                   |
-| 22  | **PaaS**                   | Vercel, Netlify, Cloudflare Pages, Heroku, Render, Railway, Fly.io, DigitalOcean App Platform, etc.          |
-| 23  | **Page Builders**          | Elementor, Divi, Webflow, Wix Studio, Gutenberg, WPBakery, Framer, Oxygen, etc.                              |
-| 24  | **Payment Processors**     | Stripe, PayPal, Adyen, Braintree, Paddle, Lemon Squeezy, Klarna, Square, Razorpay, Paystack, etc.            |
-| 25  | **Performance**            | Cloudflare Rocket Loader, LiteSpeed Cache, WP Rocket, Partytown, Quicklink, HTTP/3, etc.                     |
-| 26  | **Primary Colors**         | CIELAB-clustered palette in `HEX` / `RGB` / `HSL` with role labels and one-click copy                        |
-| 27  | **Primary Fonts**          | Active font family, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system)                 |
-| 28  | **Programming Languages**  | PHP, Python, Ruby, Java, C#/.NET, C++, Node.js, Go, Rust, Elixir, etc.                                       |
-| 29  | **Reverse Proxies**        | Nginx, HAProxy, Traefik, Varnish, Envoy, Kong, Squid, AWS ELB, etc.                                          |
-| 30  | **RUM**                    | Datadog RUM, New Relic Browser, Dynatrace RUM, Sentry Replay, SpeedCurve, Cloudflare Web Analytics, etc.     |
-| 31  | **Security**               | Cloudflare Turnstile, reCAPTCHA, hCaptcha, HSTS, Content Security Policy, DataDome, Auth0, Clerk, etc.       |
-| 32  | **Static Site Generators** | Hugo, Eleventy, Jekyll, Gatsby, Docusaurus, Astro, VitePress, MkDocs, Hexo, Pelican, Bridgetown, etc.        |
-| 33  | **Tag Managers**           | Google Tag Manager, Adobe Launch, Tealium iQ, Segment, Matomo Tag Manager, etc.                              |
-| 34  | **UI Frameworks**          | Tailwind CSS (v3 & v4), Bootstrap, Material UI, Bulma, Ant Design, Chakra UI, Radix UI, shadcn/ui, etc.      |
-| 35  | **Video Players**          | Video.js, Plyr, HLS.js, Dash.js, JW Player, Vimeo, YouTube Embed, Wistia, Mux Player, Brightcove, Loom, etc. |
-| 36  | **Web Servers**            | Nginx, Apache HTTP Server, LiteSpeed, Caddy, Microsoft IIS, Apache Tomcat, Jetty, WildFly, Envoy, etc.       |
-| 37  | **WordPress Plugins**      | Yoast SEO, WooCommerce, Elementor, Contact Form 7, Rank Math, WP Rocket, etc.                                |
+|  6  | **Caching**                | Cloudflare Cache, Varnish, Vercel Cache, WP Rocket, WP Super Cache, LiteSpeed Cache, Redis, Memcached, etc.  |
+|  7  | **CDN**                    | Cloudflare, Fastly, Amazon CloudFront, jsDelivr, unpkg, Akamai, Vercel Edge, etc.                            |
+|  8  | **CMS**                    | WordPress, Shopify, Drupal, Wix, Webflow, Ghost, Strapi, Sanity, Contentful, etc.                            |
+|  9  | **Cookie Compliance**      | OneTrust, Cookiebot, CookieYes, Didomi, Complianz, Osano, Usercentrics, Termly, etc.                         |
+| 10  | **Customer Data Platform** | Segment, RudderStack, mParticle, Tealium AudienceStream, Snowplow, Hightouch, Lytics, etc.                   |
+| 11  | **Databases**              | PostgreSQL, MySQL, MongoDB, Redis, Supabase, Firebase, PlanetScale, Neon, etc.                               |
+| 12  | **Ecommerce**              | Shopify, WooCommerce, Magento, BigCommerce, Spree Commerce, Squarespace Commerce, etc.                       |
+| 13  | **Feature Management**     | LaunchDarkly, Split, Flagsmith, Statsig, GrowthBook, PostHog Feature Flags, Optimizely, Unleash, etc.        |
+| 14  | **Font Scripts**           | Google Fonts, Adobe Fonts, Font Awesome, Bootstrap Icons, Bunny Fonts, etc.                                  |
+| 15  | **Hosting**                | AWS S3/EC2, Azure App Service, Firebase Hosting, Cloudflare Workers, Hostinger, SiteGround, etc.             |
+| 16  | **Issue Trackers**         | Sentry, Bugsnag, Rollbar, Jira, Linear, Raygun, Airbrake, TrackJS, LogRocket, GitHub Issues, etc.            |
+| 17  | **JavaScript Frameworks**  | React, Vue.js, Nuxt, Next.js, Angular, Svelte, Astro, Remix, SolidJS, Qwik, etc.                             |
+| 18  | **JavaScript Libraries**   | jQuery, Lodash, GSAP, Three.js, Axios, Chart.js, D3.js, Hotwire Turbo, Stimulus, etc.                        |
+| 19  | **Live Chat**              | LiveChat, Tawk.to, Crisp, Intercom, Zendesk, Freshchat, Tidio, Olark, Drift, etc.                            |
+| 20  | **Marketing Automation**   | HubSpot, Mailchimp, Klaviyo, Marketo, ActiveCampaign, Braze, Customer.io, etc.                               |
+| 21  | **Miscellaneous**          | Spring Boot, ASP.NET Core, Blazor, Ruby on Rails, Laravel, Express, Discourse, PWA, Emscripten, etc.         |
+| 22  | **Operating Systems**      | Ubuntu, Debian, Alpine Linux, CentOS, Red Hat, Windows Server, FreeBSD, Amazon Linux, etc.                   |
+| 23  | **PaaS**                   | Vercel, Netlify, Cloudflare Pages, Heroku, Render, Railway, Fly.io, DigitalOcean App Platform, etc.          |
+| 24  | **Page Builders**          | Elementor, Divi, Webflow, Wix Studio, Gutenberg, WPBakery, Framer, Oxygen, etc.                              |
+| 25  | **Payment Processors**     | Stripe, PayPal, Adyen, Braintree, Paddle, Lemon Squeezy, Klarna, Square, Razorpay, Paystack, etc.            |
+| 26  | **Performance**            | Cloudflare Rocket Loader, LiteSpeed Cache, WP Rocket, Partytown, Quicklink, HTTP/3, etc.                     |
+| 27  | **Primary Colors**         | CIELAB-clustered palette in `HEX` / `RGB` / `HSL` with role labels and one-click copy                        |
+| 28  | **Primary Fonts**          | Active font family, weights, and source (`Google Fonts`, `Adobe Fonts`, self-hosted, system)                 |
+| 29  | **Programming Languages**  | PHP, Python, Ruby, Java, C#/.NET, C++, Node.js, Go, Rust, Elixir, etc.                                       |
+| 30  | **Reverse Proxies**        | Nginx, HAProxy, Traefik, Varnish, Envoy, Kong, Squid, AWS ELB, etc.                                          |
+| 31  | **RUM**                    | Datadog RUM, New Relic Browser, Dynatrace RUM, Sentry Replay, SpeedCurve, Cloudflare Web Analytics, etc.     |
+| 32  | **Search Engines**         | Algolia, Algolia DocSearch, Elasticsearch, Meilisearch, Typesense, Coveo, Swiftype, Pagefind, Fuse.js, etc.  |
+| 33  | **Security**               | Cloudflare Turnstile, reCAPTCHA, hCaptcha, HSTS, Content Security Policy, DataDome, Auth0, Clerk, etc.       |
+| 34  | **Static Site Generators** | Hugo, Eleventy, Jekyll, Gatsby, Docusaurus, Astro, VitePress, MkDocs, Hexo, Pelican, Bridgetown, etc.        |
+| 35  | **Tag Managers**           | Google Tag Manager, Adobe Launch, Tealium iQ, Segment, Matomo Tag Manager, etc.                              |
+| 36  | **UI Frameworks**          | Tailwind CSS (v3 & v4), Bootstrap, Material UI, Bulma, Ant Design, Chakra UI, Radix UI, shadcn/ui, etc.      |
+| 37  | **Video Players**          | Video.js, Plyr, HLS.js, Dash.js, JW Player, Vimeo, YouTube Embed, Wistia, Mux Player, Brightcove, Loom, etc. |
+| 38  | **Web Frameworks**         | Laravel, Django, Flask, FastAPI, Rails, Express, NestJS, Fastify, Hono, Phoenix, Spring Boot, ASP.NET, etc.  |
+| 39  | **Web Servers**            | Nginx, Apache, LiteSpeed, Caddy, IIS, Tomcat, Jetty, Gunicorn, Uvicorn, Puma, Cowboy, Tornado, Kestrel, etc. |
+| 40  | **WordPress Plugins**      | Yoast SEO, WooCommerce, Elementor, Contact Form 7, Rank Math, WP Rocket, etc.                                |
 
 ---
 
@@ -143,9 +146,9 @@ You can install Stackspecula either from a **GitHub Release `.zip` package** (fa
 
    | Browser             | Release Archive                   | Target Folder          |
    | :------------------ | :-------------------------------- | :--------------------- |
-   | **Chrome / Brave**  | `stackspecula-chrome-v0.2.0.zip`  | `stackspecula-chrome`  |
-   | **Microsoft Edge**  | `stackspecula-edge-v0.2.0.zip`    | `stackspecula-edge`    |
-   | **Mozilla Firefox** | `stackspecula-firefox-v0.2.0.zip` | `stackspecula-firefox` |
+   | **Chrome / Brave**  | `stackspecula-chrome-v1.0.0.zip`  | `stackspecula-chrome`  |
+   | **Microsoft Edge**  | `stackspecula-edge-v1.0.0.zip`    | `stackspecula-edge`    |
+   | **Mozilla Firefox** | `stackspecula-firefox-v1.0.0.zip` | `stackspecula-firefox` |
 
 3. Extract the downloaded `.zip` into a permanent folder on your computer (for example, `C:\Extensions\stackspecula-chrome\` or `~/extensions/stackspecula-chrome/`).
 4. Load the extracted folder using the browser-specific steps below.
@@ -255,9 +258,9 @@ Stackspecula requests only the permissions required for automatic local inspecti
 ## 📁 Monorepo Layout
 
 ```text
-apps/extension/        # Nuxt 3 UI, 362 bundled React Icons, MV3 background/content/injected scripts & builder
+apps/extension/        # Nuxt 3 UI, 377 bundled React Icons, MV3 background/content/injected scripts & builder
 packages/detector/     # Standalone framework-agnostic TypeScript detection engine
-packages/fingerprints/ # Versioned JSON fingerprint database & schema (37 categories · 618 technologies)
+packages/fingerprints/ # Versioned JSON fingerprint database & schema (40 categories · 673 technologies)
 docs/                  # Design tokens, build docs, and extension feature screenshots
 scripts/               # Local CI, privacy, bundle budget, and manifest verification scripts
 ```

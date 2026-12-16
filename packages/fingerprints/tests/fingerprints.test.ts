@@ -7,11 +7,11 @@ import { assertCompatibleLicense, mergeFingerprints } from '../src/importer.mjs'
 import { validateFingerprintDirectory } from '../src/validate.mjs'
 
 describe('Fingerprint database validation', () => {
-  it('validates all 37 bundled category files with >= 15 entries each', () => {
+  it('validates all 40 bundled category files with >= 15 entries each', () => {
     const summary = validateFingerprintDirectory()
     expect(summary.valid).toBe(true)
-    expect(summary.fileCount).toBe(37)
-    expect(summary.technologyCount).toBeGreaterThanOrEqual(555)
+    expect(summary.fileCount).toBe(40)
+    expect(summary.technologyCount).toBeGreaterThanOrEqual(600)
     for (const count of Object.values(summary.countsByCategory)) {
       expect(count).toBeGreaterThanOrEqual(15)
     }

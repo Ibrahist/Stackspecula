@@ -34,7 +34,8 @@
       "categories": ["primary-fonts"],
       "website": "https://www.fontshare.com",
       "icon": "fontshare.svg",
-      "html": ["api\\.fontshare\\.com/"]
+      "html": ["api\\.fontshare\\.com/"],
+      "scripts": ["api\\.fontshare\\.com/"]
     },
     {
       "name": "Font Awesome",
@@ -50,14 +51,16 @@
       "categories": ["primary-fonts"],
       "website": "https://fonts.google.com/icons",
       "icon": "material-symbols.svg",
-      "html": ["class=\"[^\"]*material-symbols-", "family=Material\\+(?:Icons|Symbols)"]
+      "html": ["class=\"[^\"]*material-symbols-", "family=Material\\+(?:Icons|Symbols)"],
+      "scripts": ["fonts\\.googleapis\\.com/.*Material\\+(?:Symbols|Icons)"]
     },
     {
       "name": "Bootstrap Icons",
       "categories": ["primary-fonts"],
       "website": "https://icons.getbootstrap.com",
       "icon": "bootstrap-icons.svg",
-      "css": ["bootstrap-icons", "\\.bi::before"]
+      "css": ["bootstrap-icons", "\\.bi::before"],
+      "scripts": ["bootstrap-icons(?:\\.min)?\\.css"]
     },
     {
       "name": "Lucide",
@@ -105,21 +108,24 @@
       "categories": ["primary-fonts"],
       "website": "https://rsms.me/inter/",
       "icon": "inter.svg",
-      "css": ["font-family:\\s*['\"]?Inter\\b", "rsms\\.me/inter/"]
+      "css": ["font-family:\\s*['\"]?Inter\\b", "rsms\\.me/inter/"],
+      "scripts": ["fonts\\.googleapis\\.com/.*family=Inter"]
     },
     {
       "name": "JetBrains Mono",
       "categories": ["primary-fonts"],
       "website": "https://www.jetbrains.com/lp/mono/",
       "icon": "jetbrains-mono.svg",
-      "css": ["JetBrains\\s+Mono"]
+      "css": ["JetBrains\\s+Mono"],
+      "scripts": ["fonts\\.googleapis\\.com/.*family=JetBrains\\+Mono"]
     },
     {
       "name": "Quicksand Font",
       "categories": ["primary-fonts"],
       "website": "https://fonts.google.com/specimen/Quicksand",
       "icon": "quicksand.svg",
-      "css": ["font-family:\\s*['\"]?Quicksand\\b", "quicksand-latin-"]
+      "css": ["font-family:\\s*['\"]?Quicksand\\b", "quicksand-latin-"],
+      "scripts": ["fonts\\.googleapis\\.com/.*family=Quicksand"]
     }
   ]
 }

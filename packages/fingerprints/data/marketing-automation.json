@@ -7,7 +7,12 @@
       "categories": ["marketing-automation"],
       "website": "https://www.hubspot.com",
       "icon": "hubspot.svg",
-      "scripts": ["js\\.hs-scripts\\.com/", "js\\.hsforms\\.net/"],
+      "scripts": [
+        "js\\.hs-scripts\\.com/",
+        "js\\.hsforms\\.net/",
+        "js\\.hs-analytics\\.net/",
+        "js-eu1\\.hs-scripts\\.com/"
+      ],
       "cookies": {
         "__hstc": "",
         "hubspotutk": ""
@@ -29,7 +34,11 @@
       "categories": ["marketing-automation"],
       "website": "https://www.klaviyo.com",
       "icon": "klaviyo.svg",
-      "scripts": ["static\\.klaviyo\\.com/onsite/js/klaviyo\\.js"],
+      "scripts": [
+        "static\\.klaviyo\\.com/onsite/js/klaviyo\\.js",
+        "static\\.klaviyo\\.com/",
+        "a\\.klaviyo\\.com/"
+      ],
       "js": {
         "klaviyo": ""
       }
@@ -140,7 +149,7 @@
       "categories": ["marketing-automation"],
       "website": "https://customer.io",
       "icon": "customerio.svg",
-      "scripts": ["assets\\.customer\\.io/assets/track\\.js"],
+      "scripts": ["assets\\.customer\\.io/assets/track\\.js", "assets\\.customer\\.io/"],
       "js": {
         "_cio": ""
       }
@@ -150,7 +159,7 @@
       "categories": ["marketing-automation"],
       "website": "https://www.braze.com",
       "icon": "braze.svg",
-      "scripts": ["js\\.appboycdn\\.com/"],
+      "scripts": ["js\\.appboycdn\\.com/", "sdk\\.iad-.*\\.braze\\.com/"],
       "js": {
         "braze.initialize": "",
         "appboy": ""

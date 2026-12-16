@@ -75,7 +75,8 @@
       "headers": {
         "x-fd-healthprobe": "",
         "x-azure-ref": ""
-      }
+      },
+      "scripts": ["\\.azurefd\\.net/"]
     },
     {
       "name": "Google Cloud Load Balancing",
@@ -83,7 +84,7 @@
       "website": "https://cloud.google.com/load-balancing",
       "icon": "gcp-lb.svg",
       "headers": {
-        "via": ["^1\\.1 google$"]
+        "via": ["^1\\.1 google$", "1\\.1 google"]
       }
     },
     {

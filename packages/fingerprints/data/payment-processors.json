@@ -7,8 +7,15 @@
       "categories": ["payment-processors"],
       "website": "https://www.adyen.com",
       "icon": "adyen.svg",
-      "scripts": ["checkoutshopper-[a-z]+\\.adyen\\.com/", "adyen\\.js"],
-      "js": { "AdyenCheckout": "" }
+      "scripts": [
+        "checkoutshopper-[a-z]+\\.adyen\\.com/",
+        "adyen\\.js",
+        "checkoutshopper-live\\.adyen\\.com/",
+        "checkoutshopper-test\\.adyen\\.com/"
+      ],
+      "js": {
+        "AdyenCheckout": ""
+      }
     },
     {
       "name": "Braintree",
@@ -16,15 +23,24 @@
       "website": "https://www.braintreepayments.com",
       "icon": "braintree.svg",
       "scripts": ["js\\.braintreegateway\\.com/"],
-      "js": { "braintree.client": "" }
+      "js": {
+        "braintree.client": ""
+      }
     },
     {
       "name": "Square",
       "categories": ["payment-processors"],
       "website": "https://squareup.com",
       "icon": "square.svg",
-      "scripts": ["web\\.squarecdn\\.com/v1/square\\.js", "js\\.squareup\\.com/v2/paymentform"],
-      "js": { "Square.payments": "" }
+      "scripts": [
+        "web\\.squarecdn\\.com/v1/square\\.js",
+        "js\\.squareup\\.com/v2/paymentform",
+        "web\\.squarecdn\\.com/",
+        "js\\.squareup\\.com/"
+      ],
+      "js": {
+        "Square.payments": ""
+      }
     },
     {
       "name": "Klarna",
@@ -32,7 +48,9 @@
       "website": "https://www.klarna.com",
       "icon": "klarna.svg",
       "scripts": ["x\\.klarnacdn\\.net/", "js\\.klarna\\.com/"],
-      "js": { "Klarna": "" }
+      "js": {
+        "Klarna": ""
+      }
     },
     {
       "name": "Affirm",
@@ -40,7 +58,9 @@
       "website": "https://www.affirm.com",
       "icon": "affirm.svg",
       "scripts": ["cdn1\\.affirm\\.com/js/"],
-      "js": { "affirm.checkout": "" }
+      "js": {
+        "affirm.checkout": ""
+      }
     },
     {
       "name": "Mollie",
@@ -48,15 +68,22 @@
       "website": "https://www.mollie.com",
       "icon": "mollie.svg",
       "scripts": ["js\\.mollie\\.com/v(\\d+)/mollie\\.js\\;version:\\1"],
-      "js": { "Mollie": "" }
+      "js": {
+        "Mollie": ""
+      }
     },
     {
       "name": "Razorpay",
       "categories": ["payment-processors"],
       "website": "https://razorpay.com",
       "icon": "razorpay.svg",
-      "scripts": ["checkout\\.razorpay\\.com/v(\\d+)/checkout\\.js\\;version:\\1"],
-      "js": { "Razorpay": "" }
+      "scripts": [
+        "checkout\\.razorpay\\.com/v(\\d+)/checkout\\.js\\;version:\\1",
+        "checkout\\.razorpay\\.com/"
+      ],
+      "js": {
+        "Razorpay": ""
+      }
     },
     {
       "name": "Checkout.com",
@@ -64,7 +91,9 @@
       "website": "https://www.checkout.com",
       "icon": "checkoutcom.svg",
       "scripts": ["cdn\\.checkout\\.com/js/framesv2\\.min\\.js"],
-      "js": { "Frames": "\\;confidence:60" }
+      "js": {
+        "Frames": "\\;confidence:60"
+      }
     },
     {
       "name": "Authorize.Net",
@@ -72,7 +101,9 @@
       "website": "https://www.authorize.net",
       "icon": "authorizenet.svg",
       "scripts": ["js\\.authorize\\.net/v(\\d+)/Accept\\.js\\;version:\\1"],
-      "js": { "Accept.dispatchData": "" }
+      "js": {
+        "Accept.dispatchData": ""
+      }
     },
     {
       "name": "Apple Pay",
@@ -88,7 +119,9 @@
       "website": "https://pay.google.com",
       "icon": "googlepay.svg",
       "scripts": ["pay\\.google\\.com/gp/p/js/pay\\.js"],
-      "js": { "google.payments.api.PaymentsClient": "" }
+      "js": {
+        "google.payments.api.PaymentsClient": ""
+      }
     },
     {
       "name": "Recurly",
@@ -96,7 +129,9 @@
       "website": "https://recurly.com",
       "icon": "recurly.svg",
       "scripts": ["js\\.recurly\\.com/v(\\d+)/recurly\\.js\\;version:\\1"],
-      "js": { "recurly": "" }
+      "js": {
+        "recurly": ""
+      }
     },
     {
       "name": "Chargebee",
@@ -104,15 +139,19 @@
       "website": "https://www.chargebee.com",
       "icon": "chargebee.svg",
       "scripts": ["js\\.chargebee\\.com/v(\\d+)/chargebee\\.js\\;version:\\1"],
-      "js": { "Chargebee": "" }
+      "js": {
+        "Chargebee": ""
+      }
     },
     {
       "name": "Paystack",
       "categories": ["payment-processors"],
       "website": "https://paystack.com",
       "icon": "paystack.svg",
-      "scripts": ["js\\.paystack\\.co/v(\\d+)/inline\\.js\\;version:\\1"],
-      "js": { "PaystackPop": "" }
+      "scripts": ["js\\.paystack\\.co/v(\\d+)/inline\\.js\\;version:\\1", "js\\.paystack\\.co/"],
+      "js": {
+        "PaystackPop": ""
+      }
     },
     {
       "name": "Flutterwave",
@@ -120,7 +159,9 @@
       "website": "https://flutterwave.com",
       "icon": "flutterwave.svg",
       "scripts": ["checkout\\.flutterwave\\.com/v(\\d+)\\.js\\;version:\\1"],
-      "js": { "FlutterwaveCheckout": "" }
+      "js": {
+        "FlutterwaveCheckout": ""
+      }
     },
     {
       "name": "Worldpay",
@@ -128,7 +169,9 @@
       "website": "https://www.worldpay.com",
       "icon": "worldpay.svg",
       "scripts": ["cdn\\.worldpay\\.com/v(\\d+)/worldpay\\.js\\;version:\\1"],
-      "js": { "Worldpay": "" }
+      "js": {
+        "Worldpay": ""
+      }
     }
   ]
 }

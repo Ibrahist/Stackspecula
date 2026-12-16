@@ -7,10 +7,19 @@
       "categories": ["issue-trackers"],
       "website": "https://www.atlassian.com/software/jira",
       "icon": "jira.svg",
-      "headers": { "x-arequestid": "", "x-ausername": "", "x-asen": "" },
-      "meta": { "application-name": ["^JIRA"] },
+      "headers": {
+        "x-arequestid": "",
+        "x-ausername": "",
+        "x-asen": ""
+      },
+      "meta": {
+        "application-name": ["^JIRA"]
+      },
       "html": ["id=\"jira\"", "atlassian-jira", "jira\\.webresources"],
-      "js": { "AJS.Meta": "", "JIRA": "" }
+      "js": {
+        "AJS.Meta": "",
+        "JIRA": ""
+      }
     },
     {
       "name": "Linear",
@@ -34,16 +43,23 @@
       "categories": ["issue-trackers"],
       "website": "https://about.gitlab.com/stages-devops-lifecycle/issueboard/",
       "icon": "gitlab.svg",
-      "cookies": { "_gitlab_session": "" },
+      "cookies": {
+        "_gitlab_session": ""
+      },
       "html": ["gl-issue-", "data-page=\"projects:issues:"],
-      "js": { "gon.gitlab_url": "" }
+      "js": {
+        "gon.gitlab_url": ""
+      }
     },
     {
       "name": "Bugzilla",
       "categories": ["issue-trackers"],
       "website": "https://www.bugzilla.org",
       "icon": "bugzilla.svg",
-      "cookies": { "Bugzilla_login": "", "Bugzilla_logincookie": "" },
+      "cookies": {
+        "Bugzilla_login": "",
+        "Bugzilla_logincookie": ""
+      },
       "html": ["show_bug\\.cgi", "enter_bug\\.cgi", "bugzilla_body"],
       "implies": ["Perl"]
     },
@@ -52,8 +68,12 @@
       "categories": ["issue-trackers"],
       "website": "https://www.redmine.org",
       "icon": "redmine.svg",
-      "meta": { "description": ["Redmine"] },
-      "cookies": { "_redmine_session": "" },
+      "meta": {
+        "description": ["Redmine"]
+      },
+      "cookies": {
+        "_redmine_session": ""
+      },
       "html": ["Powered by <a[^>]+Redmine", "class=\"[^\"]*controller-issues"],
       "implies": ["Ruby"]
     },
@@ -62,7 +82,9 @@
       "categories": ["issue-trackers"],
       "website": "https://www.jetbrains.com/youtrack/",
       "icon": "youtrack.svg",
-      "headers": { "x-youtrack-version": "^([\\d.]+)\\;version:\\1" },
+      "headers": {
+        "x-youtrack-version": "^([\\d.]+)\\;version:\\1"
+      },
       "html": ["data-test=\"youtrack", "ring-ui-"],
       "scripts": ["/youtrack/"]
     },
@@ -111,7 +133,9 @@
       "categories": ["issue-trackers"],
       "website": "https://www.mantisbt.org",
       "icon": "mantisbt.svg",
-      "cookies": { "MANTIS_STRING_COOKIE": "" },
+      "cookies": {
+        "MANTIS_STRING_COOKIE": ""
+      },
       "html": ["Powered by <a[^>]+MantisBT", "mantisbt"],
       "implies": ["PHP"]
     },
@@ -120,7 +144,9 @@
       "categories": ["issue-trackers"],
       "website": "https://trac.edgewall.org",
       "icon": "trac.svg",
-      "cookies": { "trac_form_token": "" },
+      "cookies": {
+        "trac_form_token": ""
+      },
       "html": ["Powered by <a[^>]+Trac", "id=\"trac-"],
       "implies": ["Python"]
     },
@@ -129,7 +155,10 @@
       "categories": ["issue-trackers"],
       "website": "https://www.phacility.com/phabricator/",
       "icon": "phabricator.svg",
-      "cookies": { "phusr": "", "phsid": "" },
+      "cookies": {
+        "phusr": "",
+        "phsid": ""
+      },
       "html": ["phabricator-main-menu", "phui-header-shell"],
       "implies": ["PHP"]
     },
@@ -141,9 +170,12 @@
       "scripts": [
         "d2wy8f7a9ursnm\\.cloudfront\\.net/v([\\d.]+)/bugsnag\\;version:\\1",
         "notify\\.bugsnag\\.com/",
-        "sessions\\.bugsnag\\.com/"
+        "sessions\\.bugsnag\\.com/",
+        "d2wy8f7a9ursnm\\.cloudfront\\.net/"
       ],
-      "js": { "Bugsnag": "" }
+      "js": {
+        "Bugsnag": ""
+      }
     },
     {
       "name": "Rollbar",
@@ -151,7 +183,9 @@
       "website": "https://rollbar.com",
       "icon": "rollbar.svg",
       "scripts": ["cdn\\.rollbar\\.com/", "api\\.rollbar\\.com/"],
-      "js": { "Rollbar": "" }
+      "js": {
+        "Rollbar": ""
+      }
     }
   ]
 }

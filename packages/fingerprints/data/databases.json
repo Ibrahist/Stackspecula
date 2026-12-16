@@ -7,32 +7,59 @@
       "categories": ["databases", "paas"],
       "website": "https://supabase.com",
       "icon": "supabase.svg",
-      "scripts": ["@supabase/supabase-js", "\\.supabase\\.co/"],
+      "scripts": [
+        "@supabase/supabase-js",
+        "\\.supabase\\.co/",
+        "\\.supabase\\.in/",
+        "\\.supabase\\.co/rest/v1/"
+      ],
       "html": ["\\.supabase\\.co"],
-      "cookies": { "sb-access-token": "", "sb-refresh-token": "" }
+      "cookies": {
+        "sb-access-token": "",
+        "sb-refresh-token": ""
+      }
     },
     {
       "name": "Firebase",
       "categories": ["databases", "paas"],
       "website": "https://firebase.google.com",
       "icon": "firebase.svg",
-      "scripts": ["gstatic\\.com/firebasejs/([\\d.]+)/\\;version:\\1", "firebaseapp\\.com/"],
-      "js": { "firebase.SDK_VERSION": "^([\\d.]+)\\;version:\\1" }
+      "scripts": [
+        "gstatic\\.com/firebasejs/([\\d.]+)/\\;version:\\1",
+        "firebaseapp\\.com/",
+        "firestore\\.googleapis\\.com/",
+        "firebaseio\\.com/",
+        "identitytoolkit\\.googleapis\\.com/"
+      ],
+      "js": {
+        "firebase.SDK_VERSION": "^([\\d.]+)\\;version:\\1"
+      }
     },
     {
       "name": "MongoDB Realm",
       "categories": ["databases"],
       "website": "https://www.mongodb.com",
       "icon": "mongodb.svg",
-      "scripts": ["realm-web", "stitch\\.mongodb\\.com/"]
+      "scripts": [
+        "realm-web",
+        "stitch\\.mongodb\\.com/",
+        "realm\\.mongodb\\.com/",
+        "data\\.mongodb-api\\.com/"
+      ],
+      "js": {
+        "Realm.App": ""
+      }
     },
     {
       "name": "PlanetScale",
       "categories": ["databases"],
       "website": "https://planetscale.com",
       "icon": "planetscale.svg",
-      "html": ["planetscale\\.com"],
-      "headers": { "x-pscale-": "" }
+      "html": ["\\.psdb\\.cloud"],
+      "headers": {
+        "x-pscale-": ""
+      },
+      "scripts": ["\\.psdb\\.cloud"]
     },
     {
       "name": "Neon",
@@ -40,35 +67,43 @@
       "website": "https://neon.tech",
       "icon": "neon.svg",
       "html": ["\\.neon\\.tech"],
-      "scripts": ["@neondatabase/serverless"]
+      "scripts": ["@neondatabase/serverless", "\\.neon\\.tech"]
     },
     {
       "name": "Turso",
       "categories": ["databases"],
       "website": "https://turso.tech",
       "icon": "turso.svg",
-      "html": ["\\.turso\\.io"]
+      "html": ["\\.turso\\.io"],
+      "scripts": ["\\.turso\\.io"]
     },
     {
       "name": "Upstash",
       "categories": ["databases"],
       "website": "https://upstash.com",
       "icon": "upstash.svg",
-      "html": ["\\.upstash\\.io"]
+      "html": ["\\.upstash\\.io"],
+      "scripts": ["\\.upstash\\.io"]
     },
     {
       "name": "Redis",
-      "categories": ["databases"],
+      "categories": ["databases", "caching"],
       "website": "https://redis.io",
       "icon": "redis.svg",
-      "headers": { "x-redis-cache": "" }
+      "headers": {
+        "x-redis-cache": "",
+        "x-cache-engine": ["redis"]
+      }
     },
     {
       "name": "PostgreSQL",
       "categories": ["databases"],
       "website": "https://www.postgresql.org",
       "icon": "postgresql.svg",
-      "headers": { "x-powered-by": ["PostgREST"] }
+      "headers": {
+        "x-powered-by": ["PostgREST"]
+      },
+      "scripts": ["/rest/v1/.*\\?select="]
     },
     {
       "name": "MySQL",
@@ -89,8 +124,12 @@
       "categories": ["databases", "paas"],
       "website": "https://appwrite.io",
       "icon": "appwrite.svg",
-      "headers": { "x-appwrite-": "" },
-      "cookies": { "a_session_": "" }
+      "headers": {
+        "x-appwrite-": ""
+      },
+      "cookies": {
+        "a_session_": ""
+      }
     },
     {
       "name": "PocketBase",
@@ -98,22 +137,31 @@
       "website": "https://pocketbase.io",
       "icon": "pocketbase.svg",
       "html": ["/api/collections/", "pb_auth"],
-      "implies": ["Go"]
+      "implies": ["Go"],
+      "scripts": ["/api/collections/", "pocketbase"]
     },
     {
       "name": "Convex",
       "categories": ["databases"],
       "website": "https://www.convex.dev",
       "icon": "convex.svg",
-      "html": ["\\.convex\\.cloud"]
+      "html": ["\\.convex\\.cloud"],
+      "scripts": ["\\.convex\\.cloud", "\\.convex\\.site"]
     },
     {
       "name": "Algolia",
-      "categories": ["databases"],
+      "categories": ["databases", "search-engines"],
       "website": "https://www.algolia.com",
       "icon": "algolia.svg",
-      "scripts": ["algoliasearch", "cdn\\.jsdelivr\\.net/npm/instantsearch"],
-      "js": { "algoliasearch": "" }
+      "scripts": [
+        "algoliasearch",
+        "cdn\\.jsdelivr\\.net/npm/instantsearch",
+        "\\.algolia\\.net/",
+        "\\.algolianet\\.com/"
+      ],
+      "js": {
+        "algoliasearch": ""
+      }
     }
   ]
 }

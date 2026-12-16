@@ -7,9 +7,18 @@
       "categories": ["ecommerce"],
       "website": "https://www.bigcommerce.com",
       "icon": "bigcommerce.svg",
-      "scripts": ["cdn\\d+\\.bigcommerce\\.com/", "bigcommerce\\.com/"],
-      "js": { "BCData": "" },
-      "headers": { "x-bc-storefront-type": "" }
+      "scripts": [
+        "cdn\\d+\\.bigcommerce\\.com/",
+        "bigcommerce\\.com/",
+        "cdn11\\.bigcommerce\\.com/",
+        "microapps\\.bigcommerce\\.com/"
+      ],
+      "js": {
+        "BCData": ""
+      },
+      "headers": {
+        "x-bc-storefront-type": ""
+      }
     },
     {
       "name": "OpenCart",
@@ -17,7 +26,9 @@
       "website": "https://www.opencart.com",
       "icon": "opencart.svg",
       "html": ["catalog/view/theme/", "index\\.php\\?route=product/"],
-      "cookies": { "OCSESSID": "" },
+      "cookies": {
+        "OCSESSID": ""
+      },
       "implies": ["PHP"]
     },
     {
@@ -25,8 +36,13 @@
       "categories": ["ecommerce"],
       "website": "https://www.shopware.com",
       "icon": "shopware.svg",
-      "meta": { "generator": ["^Shopware"] },
-      "cookies": { "sw-cache-hash": "", "session-": "\\;confidence:25" },
+      "meta": {
+        "generator": ["^Shopware"]
+      },
+      "cookies": {
+        "sw-cache-hash": "",
+        "session-": "\\;confidence:25"
+      },
       "implies": ["PHP"]
     },
     {
@@ -35,7 +51,9 @@
       "website": "https://www.ecwid.com",
       "icon": "ecwid.svg",
       "scripts": ["app\\.ecwid\\.com/script\\.js"],
-      "js": { "Ecwid.OnAPILoaded": "" }
+      "js": {
+        "Ecwid.OnAPILoaded": ""
+      }
     },
     {
       "name": "Snipcart",
@@ -44,15 +62,21 @@
       "icon": "snipcart.svg",
       "scripts": ["cdn\\.snipcart\\.com/themes/v([\\d.]+)/\\;version:\\1"],
       "html": ["id=\"snipcart\"", "class=\"snipcart-add-item\""],
-      "js": { "Snipcart": "" }
+      "js": {
+        "Snipcart": ""
+      }
     },
     {
       "name": "Medusa",
       "categories": ["ecommerce"],
       "website": "https://medusajs.com",
       "icon": "medusa.svg",
-      "headers": { "x-powered-by": ["Medusa"] },
-      "cookies": { "_medusa_cart_id": "" },
+      "headers": {
+        "x-powered-by": ["Medusa"]
+      },
+      "cookies": {
+        "_medusa_cart_id": ""
+      },
       "implies": ["Node.js"]
     },
     {
@@ -60,7 +84,9 @@
       "categories": ["ecommerce"],
       "website": "https://saleor.io",
       "icon": "saleor.svg",
-      "meta": { "generator": ["Saleor"] },
+      "meta": {
+        "generator": ["Saleor"]
+      },
       "html": ["saleor-storefront"],
       "implies": ["Python"]
     },
@@ -78,7 +104,9 @@
       "website": "https://www.lemonsqueezy.com",
       "icon": "lemonsqueezy.svg",
       "scripts": ["assets\\.lemonsqueezy\\.com/lemon\\.js"],
-      "js": { "LemonSqueezy": "" }
+      "js": {
+        "LemonSqueezy": ""
+      }
     },
     {
       "name": "Paddle",
@@ -86,7 +114,9 @@
       "website": "https://www.paddle.com",
       "icon": "paddle.svg",
       "scripts": ["cdn\\.paddle\\.com/paddle/"],
-      "js": { "Paddle.Setup": "" }
+      "js": {
+        "Paddle.Setup": ""
+      }
     },
     {
       "name": "Square Online",
@@ -102,15 +132,23 @@
       "website": "https://sylius.com",
       "icon": "sylius.svg",
       "html": ["sylius-product-", "sylius_shop_"],
-      "implies": ["PHP"]
+      "implies": ["PHP"],
+      "scripts": ["/bundles/sylius"],
+      "cookies": {
+        "sylius_cart": ""
+      }
     },
     {
       "name": "Zen Cart",
       "categories": ["ecommerce"],
       "website": "https://www.zen-cart.com",
       "icon": "zencart.svg",
-      "meta": { "generator": ["Zen Cart"] },
-      "cookies": { "zenid": "" },
+      "meta": {
+        "generator": ["Zen Cart"]
+      },
+      "cookies": {
+        "zenid": ""
+      },
       "implies": ["PHP"]
     },
     {
@@ -118,7 +156,9 @@
       "categories": ["ecommerce"],
       "website": "https://www.oscommerce.com",
       "icon": "oscommerce.svg",
-      "cookies": { "osCsid": "" },
+      "cookies": {
+        "osCsid": ""
+      },
       "html": ["Powered by <a[^>]+oscommerce"],
       "implies": ["PHP"]
     },
@@ -128,7 +168,9 @@
       "website": "https://fastspring.com",
       "icon": "fastspring.svg",
       "scripts": ["d1f8f9xcsvx3ha\\.cloudfront\\.net/sbl/", "sbl\\.onfastspring\\.com/"],
-      "js": { "fastspring.builder": "" }
+      "js": {
+        "fastspring.builder": ""
+      }
     }
   ]
 }

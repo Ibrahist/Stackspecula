@@ -10,11 +10,14 @@
       "scripts": [
         "googletagmanager\\.com/gtag/js",
         "google-analytics\\.com/(?:analytics|ga)\\.js",
-        "google-analytics\\.com/g/collect"
+        "google-analytics\\.com/g/collect",
+        "analytics\\.google\\.com/g/collect",
+        "googletagmanager\\.com/gtag/js\\?id=G-"
       ],
       "cookies": {
         "_ga": "",
-        "_gid": ""
+        "_gid": "",
+        "_ga_": ""
       },
       "js": {
         "gtag": "",
@@ -37,9 +40,14 @@
       "categories": ["analytics"],
       "website": "https://plausible.io",
       "icon": "plausible.svg",
-      "scripts": ["plausible\\.io/js/"],
+      "scripts": ["plausible\\.io/js/", "/api/event\\;confidence:30"],
       "js": {
         "plausible": ""
+      },
+      "dom": {
+        "script[data-domain][src*=\"plausible\"]": {
+          "exists": ""
+        }
       }
     },
     {
@@ -47,7 +55,7 @@
       "categories": ["analytics"],
       "website": "https://matomo.org",
       "icon": "matomo.svg",
-      "scripts": ["/matomo\\.js", "/piwik\\.js"],
+      "scripts": ["/matomo\\.js", "/piwik\\.js", "matomo\\.php"],
       "js": {
         "Matomo": "",
         "_paq": ""
@@ -58,7 +66,7 @@
       "categories": ["analytics"],
       "website": "https://www.hotjar.com",
       "icon": "hotjar.svg",
-      "scripts": ["static\\.hotjar\\.com/"],
+      "scripts": ["static\\.hotjar\\.com/", "script\\.hotjar\\.com/"],
       "js": {
         "hj": "",
         "_hjSettings.hjid": ""
@@ -104,7 +112,8 @@
         "us\\.i\\.posthog\\.com/",
         "eu\\.i\\.posthog\\.com/",
         "us-assets\\.i\\.posthog\\.com/",
-        "eu-assets\\.i\\.posthog\\.com/"
+        "eu-assets\\.i\\.posthog\\.com/",
+        "app\\.posthog\\.com/"
       ],
       "js": {
         "posthog.capture": ""

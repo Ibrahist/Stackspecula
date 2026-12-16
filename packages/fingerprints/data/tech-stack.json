@@ -37,7 +37,8 @@
       "website": "https://nextjs.org/docs/app",
       "icon": "nextjs.svg",
       "html": ["self\\.__next_f\\.push"],
-      "implies": ["Next.js", "React"]
+      "implies": ["Next.js", "React"],
+      "scripts": ["/_next/static/chunks/app/"]
     },
     {
       "name": "Nuxt Universal",
@@ -45,7 +46,11 @@
       "website": "https://nuxt.com/docs/guide/concepts/rendering",
       "icon": "nuxt.svg",
       "html": ["data-ssr=\"true\""],
-      "implies": ["Nuxt", "Vue.js"]
+      "implies": ["Nuxt", "Vue.js"],
+      "scripts": ["/_nuxt/"],
+      "js": {
+        "__NUXT__": ""
+      }
     },
     {
       "name": "WordPress Stack",
@@ -53,7 +58,8 @@
       "website": "https://wordpress.org",
       "icon": "wordpress.svg",
       "html": ["/wp-content/themes/"],
-      "implies": ["WordPress", "PHP"]
+      "implies": ["WordPress", "PHP"],
+      "scripts": ["/wp-content/", "/wp-includes/"]
     },
     {
       "name": "Shopify Storefront",
@@ -61,7 +67,11 @@
       "website": "https://shopify.dev/docs/storefronts",
       "icon": "shopify.svg",
       "html": ["shopify-section-"],
-      "implies": ["Shopify"]
+      "implies": ["Shopify"],
+      "scripts": ["cdn\\.shopify\\.com/"],
+      "js": {
+        "Shopify.shop": ""
+      }
     },
     {
       "name": "Laravel Stack",
@@ -76,7 +86,8 @@
       "categories": ["tech-stack"],
       "website": "https://vite.dev",
       "icon": "vite.svg",
-      "scripts": ["/@vite/client", "/assets/index-[a-zA-Z0-9_-]{8}\\.js"]
+      "scripts": ["/@vite/client", "/assets/index-[a-zA-Z0-9_-]{8}\\.js"],
+      "html": ["type=\"module\"[^>]+src=\"/assets/index-"]
     },
     {
       "name": "GraphQL API",

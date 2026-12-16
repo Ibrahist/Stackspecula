@@ -7,35 +7,49 @@
       "categories": ["advertising"],
       "website": "https://ads.google.com",
       "icon": "google-ads.svg",
-      "scripts": ["googleadservices\\.com/pagead/conversion"],
+      "scripts": [
+        "googleadservices\\.com/pagead/conversion",
+        "googleadservices\\.com/pagead/",
+        "googleads\\.g\\.doubleclick\\.net/"
+      ],
       "cookies": {
         "_gcl_au": ""
-      }
+      },
+      "html": ["gtag\\(['\"](?:config|event)['\"],\\s*['\"]AW-"]
     },
     {
       "name": "Meta Pixel",
       "categories": ["advertising"],
       "website": "https://www.facebook.com/business/tools/meta-pixel",
       "icon": "meta-pixel.svg",
-      "scripts": ["connect\\.facebook\\.net/[^\"']+/fbevents\\.js"],
+      "scripts": [
+        "connect\\.facebook\\.net/[^\"']+/fbevents\\.js",
+        "connect\\.facebook\\.net/.*/fbevents\\.js",
+        "facebook\\.com/tr\\?"
+      ],
       "cookies": {
         "_fbp": ""
       },
       "js": {
         "fbq": ""
-      }
+      },
+      "html": ["fbq\\(['\"]init['\"]"]
     },
     {
       "name": "TikTok Pixel",
       "categories": ["advertising"],
       "website": "https://ads.tiktok.com",
       "icon": "tiktok-pixel.svg",
-      "scripts": ["analytics\\.tiktok\\.com/i18n/pixel/events\\.js"],
+      "scripts": [
+        "analytics\\.tiktok\\.com/i18n/pixel/events\\.js",
+        "analytics\\.tiktok\\.com/i18n/pixel/"
+      ],
       "cookies": {
         "_ttp": ""
       },
       "js": {
-        "ttq.track": ""
+        "ttq.track": "",
+        "ttq.load": ""
       }
     },
     {
@@ -47,6 +61,11 @@
       "html": ["class=\"adsbygoogle\""],
       "js": {
         "adsbygoogle": ""
+      },
+      "dom": {
+        "ins.adsbygoogle": {
+          "exists": ""
+        }
       }
     },
     {
@@ -54,7 +73,11 @@
       "categories": ["advertising"],
       "website": "https://business.linkedin.com/marketing-solutions/insight-tag",
       "icon": "linkedin-ads.svg",
-      "scripts": ["snap\\.licdn\\.com/li\\.lms-analytics/insight\\.min\\.js"],
+      "scripts": [
+        "snap\\.licdn\\.com/li\\.lms-analytics/insight\\.min\\.js",
+        "snap\\.licdn\\.com/li\\.lms-analytics/",
+        "px\\.ads\\.linkedin\\.com/collect"
+      ],
       "js": {
         "_linkedin_data_partner_ids": ""
       }
@@ -74,7 +97,7 @@
       "categories": ["advertising"],
       "website": "https://ads.pinterest.com",
       "icon": "pinterest-ads.svg",
-      "scripts": ["s\\.pinimg\\.com/ct/core\\.js"],
+      "scripts": ["s\\.pinimg\\.com/ct/core\\.js", "ct\\.pinterest\\.com/v3/"],
       "js": {
         "pintrk": ""
       }

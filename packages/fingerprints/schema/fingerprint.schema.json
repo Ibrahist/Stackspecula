@@ -61,6 +61,9 @@
         "issue-trackers",
         "authentication",
         "video-players",
+        "search-engines",
+        "web-frameworks",
+        "caching",
         "miscellaneous"
       ]
     },

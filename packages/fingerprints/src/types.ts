@@ -37,6 +37,9 @@ export const FINGERPRINT_CATEGORIES = [
   'issue-trackers',
   'authentication',
   'video-players',
+  'search-engines',
+  'web-frameworks',
+  'caching',
   'miscellaneous',
 ] as const
 

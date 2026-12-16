@@ -3,6 +3,7 @@ import advertising from '../data/advertising.json'
 import analytics from '../data/analytics.json'
 import authentication from '../data/authentication.json'
 import blogs from '../data/blogs.json'
+import caching from '../data/caching.json'
 import cdn from '../data/cdn.json'
 import cms from '../data/cms.json'
 import cookieCompliance from '../data/cookie-compliance.json'
@@ -28,12 +29,14 @@ import primaryFonts from '../data/primary-fonts.json'
 import programmingLanguages from '../data/programming-languages.json'
 import reverseProxies from '../data/reverse-proxies.json'
 import rum from '../data/rum.json'
+import searchEngines from '../data/search-engines.json'
 import security from '../data/security.json'
 import staticSiteGenerators from '../data/static-site-generators.json'
 import tagManagers from '../data/tag-managers.json'
 import techStack from '../data/tech-stack.json'
 import uiFrameworks from '../data/ui-frameworks.json'
 import videoPlayers from '../data/video-players.json'
+import webFrameworks from '../data/web-frameworks.json'
 import webServers from '../data/web-servers.json'
 import wordpressPlugins from '../data/wordpress-plugins.json'
 import type { CategoryFingerprintFile, TechnologyFingerprint } from './types.js'
@@ -77,6 +80,9 @@ export const CATEGORY_FINGERPRINT_FILES: CategoryFingerprintFile[] = [
   issueTrackers as unknown as CategoryFingerprintFile,
   authentication as unknown as CategoryFingerprintFile,
   videoPlayers as unknown as CategoryFingerprintFile,
+  searchEngines as unknown as CategoryFingerprintFile,
+  webFrameworks as unknown as CategoryFingerprintFile,
+  caching as unknown as CategoryFingerprintFile,
   miscellaneous as unknown as CategoryFingerprintFile,
 ]
 

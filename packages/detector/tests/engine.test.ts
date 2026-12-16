@@ -390,4 +390,62 @@ describe('Detection engine', () => {
     expect(uiNames).toContain('Bootstrap')
     expect(uiNames).not.toContain('Tailwind CSS')
   })
+
+  it('detects production React/Vue roots, stylesheet assets, HTTP/3 protocol, and prevents false positives', () => {
+    const res = detectTechnologies({
+      url: 'https://modern-app.example.com/',
+      meta: { 'x-navigation-protocol': ['h3'] },
+      stylesheets: [
+        'https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css',
+        'https://modern-app.example.com/wp-content/plugins/elementor/assets/css/frontend.min.css',
+        'https://modern-app.example.com/wp-content/plugins/wordpress-seo/css/dist/yoast.css',
+      ],
+      js: {
+        __REACT_FIBER__: true,
+        __VUE_MOUNT__: true,
+      },
+      headers: {
+        'x-powered-by': 'Django',
+        via: '1.1 varnish',
+      },
+      cookies: {
+        pf_session: '',
+        'sb-proj-auth-token': '',
+      },
+      scripts: ['https://modern-app.example.com/p.js'],
+    })
+
+    const names = res.technologies.map((t) => t.name)
+    expect(names).toContain('React')
+    expect(names).toContain('Vue.js')
+    expect(names).toContain('HTTP/3')
+    expect(names).toContain('jsDelivr')
+    expect(names).toContain('Bulma')
+    expect(names).toContain('Elementor')
+    expect(names).toContain('Yoast SEO')
+    expect(names).toContain('Supabase Auth')
+    expect(names).toContain('Varnish')
+
+    // Anti-false-positive guarantees
+    expect(names).not.toContain('Ping Identity')
+    expect(names).not.toContain('Go')
+    expect(names).not.toContain('Fastly')
+    expect(names).not.toContain('Jitsu')
+
+    // Search Engines, Web Frameworks, Caching, and Web Servers categories
+    const infraRes = detectTechnologies({
+      url: 'https://api.example.com/',
+      headers: {
+        server: 'TornadoServer/6.4',
+        'x-powered-by': 'NestJS',
+        'cf-cache-status': 'HIT',
+      },
+      scripts: ['https://cdn.jsdelivr.net/npm/@docsearch/js@3/dist/umd/index.js'],
+      js: { docsearch: true },
+    })
+    expect(infraRes.grouped['search-engines'].map((t) => t.name)).toContain('Algolia DocSearch')
+    expect(infraRes.grouped['web-frameworks'].map((t) => t.name)).toContain('NestJS')
+    expect(infraRes.grouped['web-servers'].map((t) => t.name)).toContain('Tornado')
+    expect(infraRes.grouped.caching.map((t) => t.name)).toContain('Cloudflare Cache')
+  })
 })

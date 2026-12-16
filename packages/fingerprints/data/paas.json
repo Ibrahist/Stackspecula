@@ -7,8 +7,13 @@
       "categories": ["paas", "hosting"],
       "website": "https://vercel.com",
       "icon": "vercel.svg",
-      "headers": { "x-vercel-id": "", "x-vercel-cache": "", "server": ["^Vercel$"] },
-      "url": ["\\.vercel\\.app$"]
+      "headers": {
+        "x-vercel-id": "",
+        "x-vercel-cache": "",
+        "server": ["^Vercel$"]
+      },
+      "url": ["\\.vercel\\.app$"],
+      "scripts": ["/_vercel/insights/", "/_vercel/speed-insights/"]
     },
     {
       "name": "Netlify",
@@ -39,7 +44,10 @@
       "categories": ["paas", "hosting"],
       "website": "https://render.com",
       "icon": "render.svg",
-      "headers": { "x-render-origin-server": "", "x-render-routing": "" },
+      "headers": {
+        "x-render-origin-server": "",
+        "x-render-routing": ""
+      },
       "url": ["\\.onrender\\.com$"]
     },
     {
@@ -47,7 +55,10 @@
       "categories": ["paas", "hosting"],
       "website": "https://fly.io",
       "icon": "flyio.svg",
-      "headers": { "fly-request-id": "", "server": ["^Fly/"] },
+      "headers": {
+        "fly-request-id": "",
+        "server": ["^Fly/"]
+      },
       "url": ["\\.fly\\.dev$"]
     },
     {
@@ -55,7 +66,10 @@
       "categories": ["paas", "hosting"],
       "website": "https://railway.app",
       "icon": "railway.svg",
-      "headers": { "x-railway-": "", "server": ["^railway-edge$"] },
+      "headers": {
+        "x-railway-": "",
+        "server": ["^railway-edge$"]
+      },
       "url": ["\\.up\\.railway\\.app$"]
     },
     {
@@ -63,7 +77,10 @@
       "categories": ["paas", "hosting"],
       "website": "https://www.digitalocean.com/products/app-platform",
       "icon": "digitalocean.svg",
-      "headers": { "x-do-app-origin": "", "x-do-orig-status": "" },
+      "headers": {
+        "x-do-app-origin": "",
+        "x-do-orig-status": ""
+      },
       "url": ["\\.ondigitalocean\\.app$"]
     },
     {
@@ -71,8 +88,13 @@
       "categories": ["paas", "hosting"],
       "website": "https://www.cloudways.com",
       "icon": "cloudways.svg",
-      "headers": { "x-cloudways-": "", "server": ["Cloudways"] },
-      "cookies": { "cw_cache": "" }
+      "headers": {
+        "x-cloudways-": "",
+        "server": ["Cloudways"]
+      },
+      "cookies": {
+        "cw_cache": ""
+      }
     },
     {
       "name": "Pantheon",
@@ -104,14 +126,21 @@
       "categories": ["paas", "hosting"],
       "website": "https://kinsta.com",
       "icon": "kinsta.svg",
-      "headers": { "x-kinsta-cache": "", "ki-cache-type": "", "ki-edge": "" }
+      "headers": {
+        "x-kinsta-cache": "",
+        "ki-cache-type": "",
+        "ki-edge": ""
+      }
     },
     {
       "name": "Platform.sh",
       "categories": ["paas", "hosting"],
       "website": "https://platform.sh",
       "icon": "platformsh.svg",
-      "headers": { "x-platform-cluster": "", "x-platform-processor": "" },
+      "headers": {
+        "x-platform-cluster": "",
+        "x-platform-processor": ""
+      },
       "url": ["\\.platformsh\\.site$"]
     },
     {
@@ -119,7 +148,10 @@
       "categories": ["paas", "hosting"],
       "website": "https://www.koyeb.com",
       "icon": "koyeb.svg",
-      "headers": { "x-koyeb-request-id": "", "server": ["^koyeb"] },
+      "headers": {
+        "x-koyeb-request-id": "",
+        "server": ["^koyeb"]
+      },
       "url": ["\\.koyeb\\.app$"]
     },
     {
@@ -127,7 +159,9 @@
       "categories": ["paas", "hosting"],
       "website": "https://glitch.com",
       "icon": "glitch.svg",
-      "headers": { "x-glitch-request-id": "" },
+      "headers": {
+        "x-glitch-request-id": ""
+      },
       "url": ["\\.glitch\\.me$"]
     },
     {
@@ -135,7 +169,10 @@
       "categories": ["paas", "hosting"],
       "website": "https://deno.com/deploy",
       "icon": "deno.svg",
-      "headers": { "server": ["^deno/"], "x-deno-ray": "" },
+      "headers": {
+        "server": ["^deno/"],
+        "x-deno-ray": ""
+      },
       "url": ["\\.deno\\.dev$"]
     }
   ]

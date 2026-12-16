@@ -10,7 +10,11 @@
       "js": {
         "jQuery.fn.jquery": "^([\\d.]+)\\;version:\\1"
       },
-      "scripts": ["/jquery(?:-([\\d.]+))?(?:\\.slim)?(?:\\.min)?\\.js\\;version:\\1"]
+      "scripts": [
+        "/jquery(?:-([\\d.]+))?(?:\\.slim)?(?:\\.min)?\\.js\\;version:\\1",
+        "code\\.jquery\\.com/jquery-",
+        "/jquery(?:-([\\d.]+))?(?:\\.min)?\\.js\\;version:\\1"
+      ]
     },
     {
       "name": "Lodash",
@@ -30,7 +34,11 @@
       "js": {
         "gsap.version": "^([\\d.]+)\\;version:\\1"
       },
-      "scripts": ["/gsap(?:\\.min)?\\.js"]
+      "scripts": [
+        "/gsap(?:\\.min)?\\.js",
+        "cdnjs\\.cloudflare\\.com/ajax/libs/gsap/",
+        "cdn\\.jsdelivr\\.net/npm/gsap"
+      ]
     },
     {
       "name": "Three.js",

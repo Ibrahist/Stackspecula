@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0",
+  "category": "search-engines",
+  "technologies": [
+    {
+      "name": "Algolia DocSearch",
+      "categories": ["search-engines"],
+      "website": "https://docsearch.algolia.com",
+      "icon": "algolia.svg",
+      "scripts": ["cdn\\.jsdelivr\\.net/npm/@docsearch/", "docsearch\\.min\\.js"],
+      "dom": { ".DocSearch, .DocSearch-Button": { "exists": "" } },
+      "js": { "docsearch": "" },
+      "implies": ["Algolia"]
+    },
+    {
+      "name": "Elasticsearch",
+      "categories": ["search-engines", "databases"],
+      "website": "https://www.elastic.co/elasticsearch",
+      "icon": "elasticsearch.svg",
+      "scripts": ["/@elastic/search-ui", "elasticsearch(?:\\.min)?\\.js"],
+      "headers": { "x-elastic-product": ["Elasticsearch"] },
+      "html": ["elastic-search-ui"]
+    },
+    {
+      "name": "Meilisearch",
+      "categories": ["search-engines"],
+      "website": "https://www.meilisearch.com",
+      "icon": "meilisearch.svg",
+      "scripts": ["meilisearch", "instant-meilisearch", "\\.meilisearch\\.io/"],
+      "html": ["meilisearch"]
+    },
+    {
+      "name": "Typesense",
+      "categories": ["search-engines"],
+      "website": "https://typesense.org",
+      "icon": "typesense.svg",
+      "scripts": ["typesense", "\\.typesense\\.net/"],
+      "html": ["typesense-instantsearch"]
+    },
+    {
+      "name": "Coveo",
+      "categories": ["search-engines"],
+      "website": "https://www.coveo.com",
+      "icon": "coveo.svg",
+      "scripts": ["static\\.cloud\\.coveo\\.com/", "platform\\.cloud\\.coveo\\.com/"],
+      "dom": { ".CoveoSearchInterface, atomic-search-interface": { "exists": "" } },
+      "js": { "Coveo": "" }
+    },
+    {
+      "name": "Swiftype",
+      "categories": ["search-engines"],
+      "website": "https://swiftype.com",
+      "icon": "swiftype.svg",
+      "scripts": ["s\\.swiftypecdn\\.com/", "api\\.swiftype\\.com/"],
+      "js": { "_st": "" }
+    },
+    {
+      "name": "Searchspring",
+      "categories": ["search-engines", "ecommerce"],
+      "website": "https://searchspring.com",
+      "icon": "searchspring.svg",
+      "scripts": ["cdn\\.searchspring\\.net/", "snapui\\.searchspring\\.io/"],
+      "js": { "searchspring": "" }
+    },
+    {
+      "name": "Klevu",
+      "categories": ["search-engines", "ecommerce"],
+      "website": "https://www.klevu.com",
+      "icon": "klevu.svg",
+      "scripts": ["js\\.klevu\\.com/", "eucs\\d*\\.ksearchnet\\.com/"],
+      "js": { "klevu": "" }
+    },
+    {
+      "name": "Yext Search",
+      "categories": ["search-engines"],
+      "website": "https://www.yext.com/products/search",
+      "icon": "yext.svg",
+      "scripts": ["assets\\.sitescdn\\.net/answers/", "liveapi\\.yext\\.com/"],
+      "js": { "ANSWERS": "" }
+    },
+    {
+      "name": "Cludo",
+      "categories": ["search-engines"],
+      "website": "https://www.cludo.com",
+      "icon": "cludo.svg",
+      "scripts": ["customer\\.cludo\\.com/scripts/"],
+      "js": { "CludoSearch": "" }
+    },
+    {
+      "name": "SearchStax",
+      "categories": ["search-engines"],
+      "website": "https://www.searchstax.com",
+      "icon": "searchstax.svg",
+      "scripts": ["static\\.searchstax\\.com/", "searchstax-ux-js"],
+      "dom": { ".searchstax-main-page-wrapper": { "exists": "" } }
+    },
+    {
+      "name": "AddSearch",
+      "categories": ["search-engines"],
+      "website": "https://www.addsearch.com",
+      "icon": "addsearch.svg",
+      "scripts": ["cdn\\.addsearch\\.com/"],
+      "js": { "AddSearchClient": "" }
+    },
+    {
+      "name": "Pagefind",
+      "categories": ["search-engines"],
+      "website": "https://pagefind.app",
+      "icon": "pagefind.svg",
+      "scripts": ["/pagefind/pagefind(?:-ui)?\\.js"],
+      "dom": { ".pagefind-ui": { "exists": "" } },
+      "js": { "PagefindUI": "" }
+    },
+    {
+      "name": "Lunr.js",
+      "categories": ["search-engines", "javascript-libraries"],
+      "website": "https://lunrjs.com",
+      "icon": "lunr.svg",
+      "scripts": ["/lunr(?:\\.min)?\\.js"],
+      "js": { "lunr.version": "^([\\d.]+)$\\;version:\\1" }
+    },
+    {
+      "name": "Fuse.js",
+      "categories": ["search-engines", "javascript-libraries"],
+      "website": "https://www.fusejs.io",
+      "icon": "fusejs.svg",
+      "scripts": ["/fuse(?:\\.basic)?(?:\\.min)?\\.js", "cdn\\.jsdelivr\\.net/npm/fuse\\.js"],
+      "js": { "Fuse": "" }
+    },
+    {
+      "name": "Google Programmable Search",
+      "categories": ["search-engines"],
+      "website": "https://programmablesearchengine.google.com",
+      "icon": "google.svg",
+      "scripts": ["cse\\.google\\.com/cse\\.js"],
+      "dom": { ".gcse-search, .gcse-searchbox": { "exists": "" } },
+      "js": { "google.search.cse": "" }
+    }
+  ]
+}

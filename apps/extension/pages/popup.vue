@@ -22,11 +22,6 @@
             <span class="text-sm font-bold tracking-tight leading-none text-wnx-text">
               Stackspecula
             </span>
-            <span
-              class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black font-mono-version"
-            >
-              v{{ store.extensionVersion }}
-            </span>
           </div>
           <p class="text-[11px] text-wnx-primary truncate font-mono-version max-w-[300px] mt-0.5">
             {{ store.scanResult?.url || store.activeTab.url || '—' }}
@@ -761,6 +756,7 @@ const visibleCategories = computed(() => {
         tech.categories.some((c) =>
           [
             'javascript-frameworks',
+            'web-frameworks',
             'cms',
             'ecommerce',
             'programming-languages',

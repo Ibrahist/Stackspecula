@@ -18,7 +18,32 @@ import {
   parseSetCookieHeader,
 } from '../utils/signals.js'
 
-const MAX_BUFFERED_URLS = 400
+const MAX_BUFFERED_URLS = 600
+const SAME_ORIGIN_TECH_HEADERS = new Set([
+  'server',
+  'x-powered-by',
+  'x-runtime',
+  'x-aspnet-version',
+  'x-aspnetmvc-version',
+  'x-drupal-cache',
+  'x-drupal-dynamic-cache',
+  'x-generator',
+  'x-vercel-id',
+  'x-vercel-cache',
+  'x-nf-request-id',
+  'cf-ray',
+  'x-amz-cf-id',
+  'x-served-by',
+  'x-cache',
+  'x-shopify-stage',
+  'x-github-request-id',
+  'x-render-origin-server',
+  'fly-request-id',
+  'x-railway-edge',
+  'alt-svc',
+  'strict-transport-security',
+  'content-security-policy',
+])
 const SETTINGS_KEY = 'stackspecula_settings'
 const TAB_BUFFER_PREFIX = 'stackspecula_tab_buffer_'
 const TAB_RESULT_PREFIX = 'stackspecula_tab_result_'
@@ -265,6 +290,33 @@ const onHeadersReceived = (details: browser.WebRequest.OnHeadersReceivedDetailsT
     }
     tabBuffers.set(details.tabId, fresh)
     void persistTabBuffer(details.tabId, fresh)
+    return
+  }
+
+  if (details.type === 'xmlhttprequest') {
+    const existing = tabBuffers.get(details.tabId)
+    if (!existing || !existing.url) return
+    try {
+      if (new URL(details.url).origin !== new URL(existing.url).origin) return
+    } catch {
+      return
+    }
+    let mutated = false
+    for (const h of details.responseHeaders ?? []) {
+      const name = h.name.toLowerCase()
+      const value = h.value ?? ''
+      if (name === 'set-cookie') {
+        parseSetCookieHeader(value, existing.cookies)
+        mutated = true
+      } else if (SAME_ORIGIN_TECH_HEADERS.has(name) && !(name in existing.headers)) {
+        existing.headers[name] = [value]
+        mutated = true
+      }
+    }
+    if (mutated) {
+      existing.updatedAt = Date.now()
+      void persistTabBuffer(details.tabId, existing)
+    }
   }
 }
 

@@ -24,6 +24,10 @@
       "headers": {
         "server": ["Python/([\\d.]+)\\;version:\\1", "Werkzeug", "gunicorn", "uvicorn"],
         "x-powered-by": ["Python"]
+      },
+      "cookies": {
+        "csrftoken": "",
+        "sessionid": ""
       }
     },
     {
@@ -33,7 +37,8 @@
       "icon": "ruby.svg",
       "headers": {
         "server": ["Phusion Passenger", "Puma", "WEBrick"],
-        "x-powered-by": ["Phusion Passenger"]
+        "x-powered-by": ["Phusion Passenger"],
+        "x-runtime": ["^0\\.\\d{6}$\\;confidence:40"]
       }
     },
     {
@@ -72,7 +77,13 @@
       "website": "https://nodejs.org",
       "icon": "nodejs.svg",
       "headers": {
-        "x-powered-by": ["^Express\\;confidence:80", "^Node\\.js"]
+        "x-powered-by": [
+          "^Express\\;confidence:80",
+          "^Node\\.js",
+          "^Express",
+          "^Next\\.js",
+          "^Nuxt"
+        ]
       }
     },
     {
@@ -81,7 +92,7 @@
       "website": "https://go.dev",
       "icon": "go.svg",
       "headers": {
-        "x-powered-by": ["Go"],
+        "x-powered-by": ["^Go(?:$|/|\\s)"],
         "server": ["^Caddy\\;confidence:50"]
       }
     },
@@ -91,7 +102,8 @@
       "website": "https://www.rust-lang.org",
       "icon": "rust.svg",
       "headers": {
-        "x-powered-by": ["Actix", "Rocket", "Axum"]
+        "x-powered-by": ["\\b(?:Actix|Rocket|Axum)\\b"],
+        "server": ["^actix-web", "^rocket"]
       }
     },
     {
@@ -100,10 +112,12 @@
       "website": "https://elixir-lang.org",
       "icon": "elixir.svg",
       "headers": {
-        "server": ["Cowboy\\;confidence:60"],
-        "x-request-id": ["^[a-zA-Z0-9]{20}$\\;confidence:25"]
+        "server": ["Cowboy\\;confidence:60"]
       },
-      "html": ["data-phx-main", "phx-socket"]
+      "html": ["data-phx-main", "phx-socket"],
+      "cookies": {
+        "_phoenix_key": ""
+      }
     },
     {
       "name": "Scala",

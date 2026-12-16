@@ -8,9 +8,14 @@
       "website": "https://www.didomi.io",
       "icon": "didomi.svg",
       "scripts": ["sdk\\.privacy-center\\.org/", "cdn\\.didomi\\.io/"],
-      "cookies": { "didomi_token": "" },
+      "cookies": {
+        "didomi_token": ""
+      },
       "html": ["id=\"didomi-host\"", "didomi-popup-backdrop"],
-      "js": { "Didomi": "", "didomiOnReady": "" }
+      "js": {
+        "Didomi": "",
+        "didomiOnReady": ""
+      }
     },
     {
       "name": "Complianz",
@@ -18,9 +23,14 @@
       "website": "https://complianz.io",
       "icon": "complianz.svg",
       "scripts": ["/complianz-gdpr(?:-premium)?/"],
-      "cookies": { "cmplz_policy_id": "", "cmplz_functional": "" },
+      "cookies": {
+        "cmplz_policy_id": "",
+        "cmplz_functional": ""
+      },
       "html": ["cmplz-cookiebanner-container"],
-      "js": { "complianz": "" },
+      "js": {
+        "complianz": ""
+      },
       "implies": ["WordPress"]
     },
     {
@@ -29,7 +39,9 @@
       "website": "https://hu-manity.co",
       "icon": "cookie-notice.svg",
       "scripts": ["cookie-notice/js/front"],
-      "cookies": { "cookie_notice_accepted": "" },
+      "cookies": {
+        "cookie_notice_accepted": ""
+      },
       "html": ["id=\"cookie-notice\"", "class=\"[^\"]*cookie-notice-container"],
       "implies": ["WordPress"]
     },
@@ -39,9 +51,13 @@
       "website": "https://borlabs.io",
       "icon": "borlabs.svg",
       "scripts": ["borlabs-cookie"],
-      "cookies": { "borlabs-cookie": "" },
+      "cookies": {
+        "borlabs-cookie": ""
+      },
       "html": ["id=\"BorlabsCookieBox\""],
-      "js": { "BorlabsCookie": "" },
+      "js": {
+        "BorlabsCookie": ""
+      },
       "implies": ["WordPress"]
     },
     {
@@ -62,9 +78,15 @@
       "website": "https://www.axeptio.eu",
       "icon": "axeptio.svg",
       "scripts": ["static\\.axept\\.io/sdk\\.js", "client\\.axept\\.io/"],
-      "cookies": { "axeptio_cookies": "", "axeptio_authorized_vendors": "" },
+      "cookies": {
+        "axeptio_cookies": "",
+        "axeptio_authorized_vendors": ""
+      },
       "html": ["id=\"axeptio_overlay\""],
-      "js": { "axeptioSettings": "", "_axcb": "" }
+      "js": {
+        "axeptioSettings": "",
+        "_axcb": ""
+      }
     },
     {
       "name": "Termly",
@@ -73,7 +95,9 @@
       "icon": "termly.svg",
       "scripts": ["app\\.termly\\.io/resource-blocker/", "app\\.termly\\.io/embed\\.min\\.js"],
       "html": ["id=\"termly-code-snippet-support\""],
-      "js": { "Termly": "" }
+      "js": {
+        "Termly": ""
+      }
     },
     {
       "name": "Iubenda",
@@ -81,9 +105,13 @@
       "website": "https://www.iubenda.com",
       "icon": "iubenda.svg",
       "scripts": ["cdn\\.iubenda\\.com/cs/iubenda_cs\\.js", "cdn\\.iubenda\\.com/cs/"],
-      "cookies": { "_iub_cs-": "" },
+      "cookies": {
+        "_iub_cs-": ""
+      },
       "html": ["id=\"iubenda-cs-banner\"", "iubenda-cs-container"],
-      "js": { "_iub": "" }
+      "js": {
+        "_iub": ""
+      }
     },
     {
       "name": "Civic Cookie Control",
@@ -91,9 +119,13 @@
       "website": "https://www.civicuk.com/cookie-control",
       "icon": "civic.svg",
       "scripts": ["cc\\.cdn\\.civiccomputing\\.com/"],
-      "cookies": { "CookieControl": "" },
+      "cookies": {
+        "CookieControl": ""
+      },
       "html": ["id=\"ccc-module\"", "id=\"ccc-notify\""],
-      "js": { "CookieControl": "" }
+      "js": {
+        "CookieControl": ""
+      }
     },
     {
       "name": "Klaro",
@@ -101,9 +133,14 @@
       "website": "https://heyklaro.com",
       "icon": "klaro.svg",
       "scripts": ["/klaro(?:\\.min)?\\.js", "cdn\\.kiprotect\\.com/klaro/"],
-      "cookies": { "klaro": "" },
+      "cookies": {
+        "klaro": ""
+      },
       "html": ["id=\"klaro\""],
-      "js": { "klaro": "", "klaroConfig": "" }
+      "js": {
+        "klaro": "",
+        "klaroConfig": ""
+      }
     },
     {
       "name": "CookieFirst",
@@ -111,9 +148,13 @@
       "website": "https://cookiefirst.com",
       "icon": "cookiefirst.svg",
       "scripts": ["consent\\.cookiefirst\\.com/", "cdn\\.cookiefirst\\.com/"],
-      "cookies": { "cookiefirst-consent": "" },
+      "cookies": {
+        "cookiefirst-consent": ""
+      },
       "html": ["cookiefirst-root"],
-      "js": { "CookieFirst": "" }
+      "js": {
+        "CookieFirst": ""
+      }
     },
     {
       "name": "Cookie Information",
@@ -121,9 +162,13 @@
       "website": "https://cookieinformation.com",
       "icon": "cookieinformation.svg",
       "scripts": ["policy\\.app\\.cookieinformation\\.com/"],
-      "cookies": { "CookieInformationConsent": "" },
+      "cookies": {
+        "CookieInformationConsent": ""
+      },
       "html": ["id=\"cookie-information-template-wrapper\""],
-      "js": { "CookieInformation": "" }
+      "js": {
+        "CookieInformation": ""
+      }
     },
     {
       "name": "Sourcepoint",
@@ -132,7 +177,9 @@
       "icon": "sourcepoint.svg",
       "scripts": ["cdn\\.privacy-mgmt\\.com/", "wrapperMessagingWithoutDetection\\.js"],
       "html": ["id=\"sp_message_container_"],
-      "js": { "_sp_": "" }
+      "js": {
+        "_sp_": ""
+      }
     },
     {
       "name": "Ketch",
@@ -140,9 +187,13 @@
       "website": "https://www.ketch.com",
       "icon": "ketch.svg",
       "scripts": ["global\\.ketchcdn\\.com/", "cdn\\.ketchjs\\.com/"],
-      "cookies": { "_ketch_consent_v1_": "" },
+      "cookies": {
+        "_ketch_consent_v1_": ""
+      },
       "html": ["id=\"lanyard_root\""],
-      "js": { "ketch": "" }
+      "js": {
+        "ketch": ""
+      }
     },
     {
       "name": "ConsentManager",
@@ -150,9 +201,14 @@
       "website": "https://www.consentmanager.net",
       "icon": "consentmanager.svg",
       "scripts": ["cdn\\.consentmanager\\.net/", "delivery\\.consentmanager\\.net/"],
-      "cookies": { "__cmpconsent": "", "__cmpcccx": "" },
+      "cookies": {
+        "__cmpconsent": "",
+        "__cmpcccx": ""
+      },
       "html": ["id=\"cmpbox\""],
-      "js": { "cmpmngr": "" }
+      "js": {
+        "cmpmngr": ""
+      }
     }
   ]
 }

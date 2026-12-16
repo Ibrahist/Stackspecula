@@ -152,7 +152,12 @@ function evaluateMapPatterns(
     const lowerKey = rawKey.toLowerCase()
     let values = observed.get(lowerKey)
 
-    if (!values && (allowPrefixKeyMatch || lowerKey.endsWith('-'))) {
+    if (
+      !values &&
+      (allowPrefixKeyMatch
+        ? lowerKey.endsWith('-') || lowerKey.endsWith('_')
+        : lowerKey.endsWith('-'))
+    ) {
       const collected: string[] = []
       for (const [obsKey, obsValues] of observed.entries()) {
         if (obsKey.startsWith(lowerKey)) {
@@ -291,7 +296,11 @@ export function detectTechnologies(signals: ScanSignals, options: DetectOptions 
   const normalizedHeaders = normalizeRecord(signals.headers)
   const normalizedMeta = normalizeRecord(signals.meta)
   const normalizedCookies = normalizeRecord(signals.cookies)
-  const scriptAndRequestUrls = [...(signals.scripts ?? []), ...(signals.requests ?? [])]
+  const scriptAndRequestUrls = [
+    ...(signals.scripts ?? []),
+    ...(signals.stylesheets ?? []),
+    ...(signals.requests ?? []),
+  ]
   const cssInputs = [...(signals.css ?? []), ...(signals.stylesheets ?? [])]
   const htmlInputs = signals.html ? [signals.html] : []
   const urlInputs: string[] = []

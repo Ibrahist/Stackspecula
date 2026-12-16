@@ -9,7 +9,7 @@
       "icon": "ubuntu.svg",
       "headers": {
         "server": ["\\bUbuntu\\b"],
-        "x-powered-by": ["\\bUbuntu\\b"]
+        "x-powered-by": ["\\bUbuntu\\b", "Ubuntu"]
       }
     },
     {
@@ -19,7 +19,7 @@
       "icon": "debian.svg",
       "headers": {
         "server": ["\\bDebian\\b"],
-        "x-powered-by": ["\\bDebian\\b"]
+        "x-powered-by": ["\\bDebian\\b", "Debian"]
       }
     },
     {
@@ -111,7 +111,8 @@
       "website": "https://www.microsoft.com/en-us/windows-server",
       "icon": "windows.svg",
       "headers": {
-        "server": ["\\bWin(?:32|64)\\b", "Microsoft-IIS", "Microsoft-HTTPAPI"]
+        "server": ["\\bWin(?:32|64)\\b", "Microsoft-IIS", "Microsoft-HTTPAPI"],
+        "x-powered-by": ["ASP\\.NET"]
       }
     },
     {

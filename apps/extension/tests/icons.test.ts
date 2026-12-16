@@ -9,8 +9,8 @@ import {
 import { REACT_ICONS } from '../src/utils/reactIconsData.js'
 
 describe('React Icons mapping', () => {
-  it('provides a valid react-icons definition for all 37 detection categories', () => {
-    expect(FINGERPRINT_CATEGORIES.length).toBe(37)
+  it('provides a valid react-icons definition for all 40 detection categories', () => {
+    expect(FINGERPRINT_CATEGORIES.length).toBe(40)
     for (const cat of FINGERPRINT_CATEGORIES) {
       const iconName = getCategoryReactIcon(cat)
       const def = REACT_ICONS[iconName]
@@ -93,13 +93,18 @@ describe('React Icons mapping', () => {
     expect(getTechnologyReactIcon('YouTube Embed', ['video-players']).icon).toBe('SiYoutube')
     expect(getTechnologyReactIcon('Vimeo Player', ['video-players']).icon).toBe('SiVimeo')
     expect(getTechnologyReactIcon('Video.js', ['video-players']).icon).toBe('LuCirclePlay')
+    expect(getTechnologyReactIcon('Meilisearch', ['search-engines']).icon).toBe('SiMeilisearch')
+    expect(getTechnologyReactIcon('Elasticsearch', ['search-engines']).icon).toBe('SiElasticsearch')
+    expect(getTechnologyReactIcon('FastAPI', ['web-frameworks']).icon).toBe('SiFastapi')
+    expect(getTechnologyReactIcon('NestJS', ['web-frameworks']).icon).toBe('SiNestjs')
+    expect(getTechnologyReactIcon('Cloudflare Cache', ['caching']).icon).toBe('SiCloudflare')
     expect(getTechnologyReactIcon('Supabase', ['databases']).icon).toBe('SiSupabase')
     expect(getTechnologyReactIcon('Vercel', ['paas']).icon).toBe('SiVercel')
     expect(getTechnologyReactIcon('UnknownCustomHost', ['hosting']).icon).toBe('LuHardDrive')
     expect(getTechnologyReactIcon('UnknownCustomTool', ['cdn']).icon).toBe('LuGlobe')
   })
 
-  it('resolves every technology across all 37 fingerprint files to a valid non-empty SVG', () => {
+  it('resolves every technology across all 40 fingerprint files to a valid non-empty SVG', () => {
     for (const file of CATEGORY_FINGERPRINT_FILES) {
       for (const tech of file.technologies) {
         const spec = getTechnologyReactIcon(tech.name, tech.categories)

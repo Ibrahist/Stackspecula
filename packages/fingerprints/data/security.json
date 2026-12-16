@@ -7,7 +7,10 @@
       "categories": ["security"],
       "website": "https://www.cloudflare.com/products/bot-management/",
       "icon": "cloudflare-security.svg",
-      "cookies": { "__cf_bm": "", "cf_clearance": "" },
+      "cookies": {
+        "__cf_bm": "",
+        "cf_clearance": ""
+      },
       "scripts": ["/cdn-cgi/challenge-platform/", "/cdn-cgi/bm/cv/"],
       "implies": ["Cloudflare"]
     },
@@ -16,32 +19,53 @@
       "categories": ["security"],
       "website": "https://datadome.co",
       "icon": "datadome.svg",
-      "headers": { "x-datadome": "", "x-datadome-cid": "" },
-      "cookies": { "datadome": "" },
+      "headers": {
+        "x-datadome": "",
+        "x-datadome-cid": ""
+      },
+      "cookies": {
+        "datadome": ""
+      },
       "scripts": ["js\\.datadome\\.co/", "ct\\.captcha-delivery\\.com/"],
-      "js": { "ddjskey": "" }
+      "js": {
+        "ddjskey": ""
+      }
     },
     {
       "name": "HUMAN (PerimeterX)",
       "categories": ["security"],
       "website": "https://www.humansecurity.com",
       "icon": "perimeterx.svg",
-      "cookies": { "_px3": "", "_px2": "", "_pxvid": "", "_pxhd": "" },
+      "cookies": {
+        "_px3": "",
+        "_px2": "",
+        "_pxvid": "",
+        "_pxhd": ""
+      },
       "scripts": [
         "client\\.perimeterx\\.net/",
         "px-cdn\\.net/",
         "px-cloud\\.net/",
         "captcha\\.px-cdn\\.net/"
       ],
-      "js": { "_pxAppId": "" }
+      "js": {
+        "_pxAppId": ""
+      }
     },
     {
       "name": "Akamai Bot Manager",
       "categories": ["security"],
       "website": "https://www.akamai.com/products/bot-manager",
       "icon": "akamai-bot.svg",
-      "cookies": { "_abck": "", "bm_sz": "", "ak_bmsc": "", "bm_sv": "" },
-      "js": { "bmak": "" },
+      "cookies": {
+        "_abck": "",
+        "bm_sz": "",
+        "ak_bmsc": "",
+        "bm_sv": ""
+      },
+      "js": {
+        "bmak": ""
+      },
       "implies": ["Akamai"]
     },
     {
@@ -49,17 +73,25 @@
       "categories": ["security"],
       "website": "https://aws.amazon.com/waf/",
       "icon": "awswaf.svg",
-      "cookies": { "aws-waf-token": "" },
-      "headers": { "x-amzn-waf-action": "" },
+      "cookies": {
+        "aws-waf-token": ""
+      },
+      "headers": {
+        "x-amzn-waf-action": ""
+      },
       "scripts": ["awswaf\\.com/", "token\\.awswaf\\.com/"],
-      "js": { "AwsWafIntegration": "" }
+      "js": {
+        "AwsWafIntegration": ""
+      }
     },
     {
       "name": "ModSecurity",
       "categories": ["security"],
       "website": "https://modsecurity.org",
       "icon": "modsecurity.svg",
-      "headers": { "server": ["mod_security", "Mod_Security"] }
+      "headers": {
+        "server": ["mod_security", "Mod_Security"]
+      }
     },
     {
       "name": "Arkose Labs",
@@ -68,7 +100,9 @@
       "icon": "arkose.svg",
       "scripts": ["arkoselabs\\.com/", "client-api\\.arkoselabs\\.com/", "funcaptcha\\.com/"],
       "html": ["data-arkose-"],
-      "js": { "ArkoseEnforcement": "" }
+      "js": {
+        "ArkoseEnforcement": ""
+      }
     },
     {
       "name": "OneTrust",
@@ -80,9 +114,15 @@
         "cdn-ukwest\\.onetrust\\.com/",
         "cdn\\.onetrust\\.com/"
       ],
-      "cookies": { "OptanonConsent": "", "OptanonAlertBoxClosed": "" },
+      "cookies": {
+        "OptanonConsent": "",
+        "OptanonAlertBoxClosed": ""
+      },
       "html": ["id=\"onetrust-banner-sdk\"", "id=\"onetrust-consent-sdk\""],
-      "js": { "OneTrust": "", "Optanon": "" }
+      "js": {
+        "OneTrust": "",
+        "Optanon": ""
+      }
     },
     {
       "name": "Cookiebot",
@@ -90,9 +130,13 @@
       "website": "https://www.cookiebot.com",
       "icon": "cookiebot.svg",
       "scripts": ["consent\\.cookiebot\\.com/uc\\.js", "consentcdn\\.cookiebot\\.com/"],
-      "cookies": { "CookieConsent": "" },
+      "cookies": {
+        "CookieConsent": ""
+      },
       "html": ["id=\"CybotCookiebotDialog\""],
-      "js": { "Cookiebot": "" }
+      "js": {
+        "Cookiebot": ""
+      }
     },
     {
       "name": "CookieYes",
@@ -100,9 +144,13 @@
       "website": "https://www.cookieyes.com",
       "icon": "cookieyes.svg",
       "scripts": ["cdn-cookieyes\\.com/client_data/", "cdn-cookieyes\\.com/"],
-      "cookies": { "cookieyes-consent": "" },
+      "cookies": {
+        "cookieyes-consent": ""
+      },
       "html": ["class=\"[^\"]*cky-consent-container", "data-cky-tag="],
-      "js": { "getCkyConsent": "" }
+      "js": {
+        "getCkyConsent": ""
+      }
     },
     {
       "name": "Osano",
@@ -110,9 +158,13 @@
       "website": "https://www.osano.com",
       "icon": "osano.svg",
       "scripts": ["cmp\\.osano\\.com/"],
-      "cookies": { "osano_consentmanager": "" },
+      "cookies": {
+        "osano_consentmanager": ""
+      },
       "html": ["class=\"[^\"]*osano-cm-window"],
-      "js": { "Osano": "" }
+      "js": {
+        "Osano": ""
+      }
     },
     {
       "name": "TrustArc",
@@ -120,9 +172,13 @@
       "website": "https://trustarc.com",
       "icon": "trustarc.svg",
       "scripts": ["consent\\.trustarc\\.com/", "consent\\.truste\\.com/"],
-      "cookies": { "notice_behavior": "" },
+      "cookies": {
+        "notice_behavior": ""
+      },
       "html": ["id=\"truste-consent-track\""],
-      "js": { "truste": "" }
+      "js": {
+        "truste": ""
+      }
     },
     {
       "name": "Usercentrics",
@@ -130,9 +186,14 @@
       "website": "https://usercentrics.com",
       "icon": "usercentrics.svg",
       "scripts": ["app\\.usercentrics\\.eu/", "web\\.cmp\\.usercentrics\\.eu/"],
-      "cookies": { "uc_user_interaction": "" },
+      "cookies": {
+        "uc_user_interaction": ""
+      },
       "html": ["id=\"usercentrics-root\"", "data-usercentrics="],
-      "js": { "UC_UI": "", "__ucCmp": "" }
+      "js": {
+        "UC_UI": "",
+        "__ucCmp": ""
+      }
     },
     {
       "name": "Auth0",
@@ -140,8 +201,13 @@
       "website": "https://auth0.com",
       "icon": "auth0.svg",
       "scripts": ["cdn\\.auth0\\.com/js/auth0", "auth0-spa-js"],
-      "cookies": { "auth0.is.authenticated": "" },
-      "js": { "auth0": "", "createAuth0Client": "" }
+      "cookies": {
+        "auth0.is.authenticated": ""
+      },
+      "js": {
+        "auth0": "",
+        "createAuth0Client": ""
+      }
     },
     {
       "name": "Clerk",
@@ -149,9 +215,14 @@
       "website": "https://clerk.com",
       "icon": "clerk.svg",
       "scripts": ["clerk\\.browser\\.js", "\\.clerk\\.accounts\\.dev", "/npm/@clerk/clerk-js"],
-      "cookies": { "__clerk_db_jwt": "", "__client_uat": "" },
+      "cookies": {
+        "__clerk_db_jwt": "",
+        "__client_uat": ""
+      },
       "html": ["class=\"[^\"]*cl-rootBox"],
-      "js": { "Clerk": "" }
+      "js": {
+        "Clerk": ""
+      }
     }
   ]
 }

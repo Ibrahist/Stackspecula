@@ -10,7 +10,15 @@
       "scripts": ["vjs\\.zencdn\\.net/", "/video(?:\\.min)?\\.js"],
       "css": ["video-js\\.css", "\\.vjs-big-play-button"],
       "html": ["class=\"[^\"]*\\bvideo-js\\b"],
-      "js": { "videojs.VERSION": "^([\\d.]+)\\;version:\\1", "videojs": "" }
+      "js": {
+        "videojs.VERSION": "^([\\d.]+)\\;version:\\1",
+        "videojs": ""
+      },
+      "dom": {
+        ".video-js, video-js": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Plyr",
@@ -20,7 +28,14 @@
       "scripts": ["cdn\\.plyr\\.io/", "/plyr(?:\\.min)?\\.js"],
       "css": ["cdn\\.plyr\\.io/", "\\.plyr__controls"],
       "html": ["class=\"[^\"]*\\bplyr__video-wrapper\\b"],
-      "js": { "Plyr": "" }
+      "js": {
+        "Plyr": ""
+      },
+      "dom": {
+        ".plyr": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "HLS.js",
@@ -28,7 +43,10 @@
       "website": "https://github.com/video-dev/hls.js",
       "icon": "hlsjs.svg",
       "scripts": ["/hls(?:\\.min)?\\.js", "cdn\\.jsdelivr\\.net/npm/hls\\.js"],
-      "js": { "Hls.version": "^([\\d.]+)\\;version:\\1", "Hls.isSupported": "" }
+      "js": {
+        "Hls.version": "^([\\d.]+)\\;version:\\1",
+        "Hls.isSupported": ""
+      }
     },
     {
       "name": "Dash.js",
@@ -36,7 +54,9 @@
       "website": "https://dashif.org/dash.js/",
       "icon": "dashjs.svg",
       "scripts": ["dash\\.all(?:\\.min)?\\.js", "cdn\\.dashjs\\.org/"],
-      "js": { "dashjs.MediaPlayer": "" }
+      "js": {
+        "dashjs.MediaPlayer": ""
+      }
     },
     {
       "name": "JW Player",
@@ -45,7 +65,10 @@
       "icon": "jwplayer.svg",
       "scripts": ["cdn\\.jwplayer\\.com/", "content\\.jwplatform\\.com/", "jwplayer\\.js"],
       "html": ["class=\"[^\"]*\\bjwplayer\\b"],
-      "js": { "jwplayer.version": "^([\\d.]+)\\;version:\\1", "jwplayer": "" }
+      "js": {
+        "jwplayer.version": "^([\\d.]+)\\;version:\\1",
+        "jwplayer": ""
+      }
     },
     {
       "name": "Vimeo Player",
@@ -54,7 +77,14 @@
       "icon": "vimeo.svg",
       "scripts": ["player\\.vimeo\\.com/api/player\\.js", "player\\.vimeo\\.com/video/"],
       "html": ["player\\.vimeo\\.com/video/"],
-      "js": { "Vimeo.Player": "" }
+      "js": {
+        "Vimeo.Player": ""
+      },
+      "dom": {
+        "iframe[src*=\"player.vimeo.com\"]": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "YouTube Embed",
@@ -67,7 +97,14 @@
         "youtube-nocookie\\.com/embed/"
       ],
       "html": ["youtube\\.com/embed/", "youtube-nocookie\\.com/embed/"],
-      "js": { "YT.Player": "" }
+      "js": {
+        "YT.Player": ""
+      },
+      "dom": {
+        "iframe[src*=\"youtube.com/embed\"], iframe[src*=\"youtube-nocookie.com/embed\"]": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Wistia",
@@ -76,15 +113,27 @@
       "icon": "wistia.svg",
       "scripts": ["fast\\.wistia\\.com/", "fast\\.wistia\\.net/"],
       "html": ["class=\"[^\"]*wistia_embed"],
-      "js": { "Wistia": "" }
+      "js": {
+        "Wistia": ""
+      }
     },
     {
       "name": "Mux Player",
       "categories": ["video-players"],
       "website": "https://www.mux.com/player",
       "icon": "mux.svg",
-      "scripts": ["stream\\.mux\\.com/", "@mux/mux-player", "src\\.litix\\.io/"],
-      "html": ["<mux-player", "<mux-video"]
+      "scripts": [
+        "stream\\.mux\\.com/",
+        "@mux/mux-player",
+        "src\\.litix\\.io/",
+        "cdn\\.jsdelivr\\.net/npm/@mux/mux-player"
+      ],
+      "html": ["<mux-player", "<mux-video"],
+      "dom": {
+        "mux-player": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Brightcove",
@@ -93,7 +142,10 @@
       "icon": "brightcove.svg",
       "scripts": ["players\\.brightcove\\.net/", "edge\\.api\\.brightcove\\.com/"],
       "html": ["data-video-id=\"[^\"]*\"[^>]*data-account="],
-      "js": { "bc": "\\;confidence:40", "brightcove": "" }
+      "js": {
+        "bc": "\\;confidence:40",
+        "brightcove": ""
+      }
     },
     {
       "name": "Kaltura",
@@ -101,7 +153,10 @@
       "website": "https://corp.kaltura.com",
       "icon": "kaltura.svg",
       "scripts": ["cdnapisec\\.kaltura\\.com/", "kaltura\\.com/p/"],
-      "js": { "kWidget": "", "KalturaPlayer": "" }
+      "js": {
+        "kWidget": "",
+        "KalturaPlayer": ""
+      }
     },
     {
       "name": "Bitmovin Player",
@@ -109,7 +164,9 @@
       "website": "https://bitmovin.com/video-player/",
       "icon": "bitmovin.svg",
       "scripts": ["cdn\\.bitmovin\\.com/player/"],
-      "js": { "bitmovin.player": "" }
+      "js": {
+        "bitmovin.player": ""
+      }
     },
     {
       "name": "Shaka Player",
@@ -117,7 +174,9 @@
       "website": "https://github.com/shaka-project/shaka-player",
       "icon": "shaka.svg",
       "scripts": ["shaka-player(?:\\.compiled)?(?:\\.min)?\\.js"],
-      "js": { "shaka.Player": "" }
+      "js": {
+        "shaka.Player": ""
+      }
     },
     {
       "name": "Clappr",
@@ -125,7 +184,9 @@
       "website": "https://clappr.io",
       "icon": "clappr.svg",
       "scripts": ["cdn\\.jsdelivr\\.net/npm/clappr", "/clappr(?:\\.min)?\\.js"],
-      "js": { "Clappr.Player": "" }
+      "js": {
+        "Clappr.Player": ""
+      }
     },
     {
       "name": "Flowplayer",
@@ -134,14 +195,20 @@
       "icon": "flowplayer.svg",
       "scripts": ["cdn\\.flowplayer\\.com/", "releases\\.flowplayer\\.org/"],
       "html": ["class=\"[^\"]*\\bflowplayer\\b"],
-      "js": { "flowplayer": "" }
+      "js": {
+        "flowplayer": ""
+      }
     },
     {
       "name": "Cloudflare Stream",
       "categories": ["video-players"],
       "website": "https://www.cloudflare.com/products/cloudflare-stream/",
       "icon": "cloudflare.svg",
-      "scripts": ["embed\\.videodelivery\\.net/", "cloudflarestream\\.com/"],
+      "scripts": [
+        "embed\\.videodelivery\\.net/",
+        "cloudflarestream\\.com/",
+        "videodelivery\\.net/"
+      ],
       "html": ["<stream\\s[^>]*src=", "videodelivery\\.net/"],
       "implies": ["Cloudflare"]
     },
@@ -152,7 +219,9 @@
       "icon": "vidyard.svg",
       "scripts": ["play\\.vidyard\\.com/"],
       "html": ["class=\"[^\"]*vidyard-player-embed"],
-      "js": { "VidyardV4": "" }
+      "js": {
+        "VidyardV4": ""
+      }
     },
     {
       "name": "Loom Embed",
@@ -160,7 +229,12 @@
       "website": "https://www.loom.com",
       "icon": "loom.svg",
       "scripts": ["cdn\\.loom\\.com/", "loom\\.com/embed/"],
-      "html": ["loom\\.com/embed/"]
+      "html": ["loom\\.com/embed/"],
+      "dom": {
+        "iframe[src*=\"loom.com/embed\"]": {
+          "exists": ""
+        }
+      }
     }
   ]
 }

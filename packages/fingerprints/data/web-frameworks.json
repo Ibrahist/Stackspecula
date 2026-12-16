@@ -1,0 +1,220 @@
+{
+  "version": "1.0.0",
+  "category": "web-frameworks",
+  "technologies": [
+    {
+      "name": "Flask",
+      "categories": ["web-frameworks"],
+      "website": "https://flask.palletsprojects.com",
+      "icon": "flask.svg",
+      "headers": {
+        "server": ["Werkzeug(?:/([\\d.]+))?\\;version:\\1"]
+      },
+      "cookies": {
+        "session": "^eyJ\\;confidence:30"
+      },
+      "implies": ["Python"]
+    },
+    {
+      "name": "FastAPI",
+      "categories": ["web-frameworks"],
+      "website": "https://fastapi.tiangolo.com",
+      "icon": "fastapi.svg",
+      "headers": {
+        "x-powered-by": ["^FastAPI"]
+      },
+      "html": ["FastAPI - Swagger UI", "FastAPI - ReDoc"],
+      "implies": ["Python"]
+    },
+    {
+      "name": "Symfony",
+      "categories": ["web-frameworks"],
+      "website": "https://symfony.com",
+      "icon": "symfony.svg",
+      "headers": {
+        "x-debug-token": "",
+        "x-powered-by": ["^Symfony"]
+      },
+      "cookies": {
+        "sf_redirect": ""
+      },
+      "html": ["sf-toolbar"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "CodeIgniter",
+      "categories": ["web-frameworks"],
+      "website": "https://codeigniter.com",
+      "icon": "codeigniter.svg",
+      "cookies": {
+        "ci_session": "",
+        "ci_csrf_token": ""
+      },
+      "headers": {
+        "x-powered-by": ["^CodeIgniter"]
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "NestJS",
+      "categories": ["web-frameworks"],
+      "website": "https://nestjs.com",
+      "icon": "nestjs.svg",
+      "headers": {
+        "x-powered-by": ["^NestJS"]
+      },
+      "scripts": ["@nestjs/"],
+      "implies": ["Node.js", "TypeScript"]
+    },
+    {
+      "name": "Fastify",
+      "categories": ["web-frameworks"],
+      "website": "https://fastify.dev",
+      "icon": "fastify.svg",
+      "headers": {
+        "x-powered-by": ["^Fastify"]
+      },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Koa",
+      "categories": ["web-frameworks"],
+      "website": "https://koajs.com",
+      "icon": "koa.svg",
+      "headers": {
+        "x-powered-by": ["^Koa"]
+      },
+      "cookies": {
+        "koa.sess": ""
+      },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Hono",
+      "categories": ["web-frameworks"],
+      "website": "https://hono.dev",
+      "icon": "hono.svg",
+      "headers": {
+        "x-powered-by": ["^Hono"]
+      },
+      "implies": ["TypeScript"]
+    },
+    {
+      "name": "AdonisJS",
+      "categories": ["web-frameworks"],
+      "website": "https://adonisjs.com",
+      "icon": "adonisjs.svg",
+      "cookies": {
+        "adonis-session": ""
+      },
+      "headers": {
+        "x-powered-by": ["^AdonisJS"]
+      },
+      "implies": ["Node.js", "TypeScript"]
+    },
+    {
+      "name": "Phoenix",
+      "categories": ["web-frameworks"],
+      "website": "https://www.phoenixframework.org",
+      "icon": "phoenix.svg",
+      "html": ["data-phx-main", "phx-socket", "data-phx-session"],
+      "cookies": {
+        "_phoenix_key": ""
+      },
+      "js": {
+        "liveSocket": ""
+      },
+      "implies": ["Elixir"]
+    },
+    {
+      "name": "CakePHP",
+      "categories": ["web-frameworks"],
+      "website": "https://cakephp.org",
+      "icon": "cakephp.svg",
+      "cookies": {
+        "CAKEPHP": ""
+      },
+      "headers": {
+        "x-powered-by": ["^CakePHP"]
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Yii",
+      "categories": ["web-frameworks"],
+      "website": "https://www.yiiframework.com",
+      "icon": "yii.svg",
+      "cookies": {
+        "YII_CSRF_TOKEN": "",
+        "_csrf-frontend": ""
+      },
+      "meta": {
+        "csrf-param": ["^_csrf(?:-frontend|-backend)?$"]
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Laminas",
+      "categories": ["web-frameworks"],
+      "website": "https://getlaminas.org",
+      "icon": "laminas.svg",
+      "headers": {
+        "x-powered-by": ["^Laminas", "^Zend Framework"]
+      },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Gin",
+      "categories": ["web-frameworks"],
+      "website": "https://gin-gonic.com",
+      "icon": "gin.svg",
+      "headers": {
+        "x-powered-by": ["^Gin"]
+      },
+      "implies": ["Go"]
+    },
+    {
+      "name": "Fiber",
+      "categories": ["web-frameworks"],
+      "website": "https://gofiber.io",
+      "icon": "fiber.svg",
+      "headers": {
+        "x-powered-by": ["^Fiber"]
+      },
+      "implies": ["Go"]
+    },
+    {
+      "name": "Actix Web",
+      "categories": ["web-frameworks"],
+      "website": "https://actix.rs",
+      "icon": "actix.svg",
+      "headers": {
+        "server": ["^actix-web"],
+        "x-powered-by": ["^Actix"]
+      },
+      "implies": ["Rust"]
+    },
+    {
+      "name": "Rocket",
+      "categories": ["web-frameworks"],
+      "website": "https://rocket.rs",
+      "icon": "rocket.svg",
+      "headers": {
+        "server": ["^Rocket"],
+        "x-powered-by": ["^Rocket"]
+      },
+      "implies": ["Rust"]
+    },
+    {
+      "name": "Meteor",
+      "categories": ["web-frameworks", "javascript-frameworks"],
+      "website": "https://www.meteor.com",
+      "icon": "meteor.svg",
+      "js": {
+        "Meteor.release": "METEOR@([\\d.]+)\\;version:\\1"
+      },
+      "html": ["__meteor_runtime_config__"],
+      "implies": ["Node.js"]
+    }
+  ]
+}

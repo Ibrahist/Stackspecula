@@ -14,7 +14,9 @@
         "--tw-ring-shadow",
         "--tw-translate-x",
         "--tw-font-weight",
-        "/tailwindcss"
+        "/tailwindcss",
+        "--tw-ring-color",
+        "--spacing:"
       ],
       "html": [
         "class=\"[^\"]*\\b(?:sm|md|lg|xl|2xl):(?:flex|grid|px-|py-|text-|bg-|grid-cols-|col-span-)",
@@ -26,9 +28,19 @@
       "categories": ["ui-frameworks"],
       "website": "https://getbootstrap.com",
       "icon": "bootstrap.svg",
-      "css": ["--bs-primary", "--bs-body-bg", "--bs-gutter-x", "/bootstrap(?:\\.min)?\\.css"],
+      "css": [
+        "--bs-primary",
+        "--bs-body-bg",
+        "--bs-gutter-x",
+        "/bootstrap(?:\\.min)?\\.css",
+        "--bs-body-bg:",
+        "--bs-primary:"
+      ],
       "html": ["data-bs-toggle=\"(?:modal|collapse|dropdown|offcanvas|tab|tooltip)\""],
-      "scripts": ["/bootstrap(?:\\.bundle)?(?:\\.min)?\\.js"],
+      "scripts": [
+        "/bootstrap(?:\\.bundle)?(?:\\.min)?\\.js",
+        "/bootstrap(?:\\.bundle)?(?:\\.min)?\\.(?:js|css)"
+      ],
       "js": {
         "bootstrap.Tooltip.VERSION": "^([\\d.]+)\\;version:\\1",
         "bootstrap.Modal.VERSION": "^([\\d.]+)\\;version:\\1"
@@ -41,14 +53,20 @@
       "icon": "mui.svg",
       "html": ["class=\"[^\"]*\\bMui[A-Z][a-zA-Z]+-root\\b"],
       "css": ["\\.MuiButton-root", "\\.MuiTypography-root", "\\.MuiBox-root", "\\.MuiPaper-root"],
-      "implies": ["React"]
+      "implies": ["React"],
+      "dom": {
+        ".MuiBox-root, .MuiButton-root, .MuiTypography-root": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Bulma",
       "categories": ["ui-frameworks"],
       "website": "https://bulma.io",
       "icon": "bulma.svg",
-      "css": ["/bulma(?:\\.min)?\\.css", "\\.is-primary\\.button", "--bulma-primary"]
+      "css": ["/bulma(?:\\.min)?\\.css", "\\.is-primary\\.button", "--bulma-primary", "--bulma-"],
+      "scripts": ["/bulma(?:\\.min)?\\.css"]
     },
     {
       "name": "Ant Design",
@@ -57,7 +75,12 @@
       "icon": "antd.svg",
       "html": ["class=\"[^\"]*\\bant-(?:btn|layout|menu|table|form|modal)\\b"],
       "css": ["\\.ant-btn\\b", "\\.ant-layout\\b", "--ant-color-primary"],
-      "implies": ["React"]
+      "implies": ["React"],
+      "dom": {
+        ".ant-btn, .ant-layout, .ant-menu": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Chakra UI",
@@ -66,7 +89,12 @@
       "icon": "chakra.svg",
       "html": ["class=\"[^\"]*\\bchakra-(?:button|stack|text|heading|modal|input)\\b"],
       "css": ["--chakra-colors-", "--chakra-space-"],
-      "implies": ["React"]
+      "implies": ["React"],
+      "dom": {
+        ".chakra-ui-light, .chakra-ui-dark, .chakra-button": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Foundation",
@@ -83,7 +111,13 @@
       "categories": ["ui-frameworks"],
       "website": "https://semantic-ui.com",
       "icon": "semanticui.svg",
-      "css": ["/semantic(?:\\.min)?\\.css", "\\.ui\\.primary\\.button"]
+      "css": ["/semantic(?:\\.min)?\\.css", "\\.ui\\.primary\\.button"],
+      "scripts": ["/semantic(?:\\.min)?\\.(?:js|css)"],
+      "dom": {
+        ".ui.container, .ui.menu": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "daisyUI",
@@ -91,7 +125,13 @@
       "website": "https://daisyui.com",
       "icon": "daisyui.svg",
       "css": ["--fallback-p", "--color-base-100", "/daisyui"],
-      "implies": ["Tailwind CSS"]
+      "implies": ["Tailwind CSS"],
+      "scripts": ["daisyui"],
+      "dom": {
+        "[data-theme] .btn, .drawer-toggle": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Vuetify",
@@ -131,7 +171,12 @@
         "data-radix-menu-content",
         "id=\"radix-:"
       ],
-      "implies": ["React"]
+      "implies": ["React"],
+      "dom": {
+        "[data-radix-popper-content-wrapper], [data-radix-collection-item]": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "shadcn/ui",

@@ -13,44 +13,54 @@
     },
     {
       "name": "NitroPack",
-      "categories": ["performance"],
+      "categories": ["performance", "caching"],
       "website": "https://nitropack.io",
       "icon": "nitropack.svg",
-      "headers": { "x-nitro-cache": "" },
+      "headers": {
+        "x-nitro-cache": ""
+      },
       "html": ["nitropack", "nitro-telemetry"]
     },
     {
       "name": "WP Rocket",
-      "categories": ["performance", "wordpress-plugins"],
+      "categories": ["performance", "wordpress-plugins", "caching"],
       "website": "https://wp-rocket.me",
       "icon": "wprocket.svg",
       "html": ["<!-- This website is like a Rocket", "data-rocket-lazyload"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/plugins/wp-rocket/", "/wp-content/cache/min/"]
     },
     {
       "name": "Autoptimize",
-      "categories": ["performance", "wordpress-plugins"],
+      "categories": ["performance", "wordpress-plugins", "caching"],
       "website": "https://autoptimize.com",
       "icon": "autoptimize.svg",
       "html": ["/wp-content/cache/autoptimize/"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "scripts": ["/wp-content/cache/autoptimize/"]
     },
     {
       "name": "LiteSpeed Cache",
-      "categories": ["performance", "wordpress-plugins"],
+      "categories": ["performance", "wordpress-plugins", "caching"],
       "website": "https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration",
       "icon": "litespeed-cache.svg",
-      "headers": { "x-litespeed-cache": "" },
+      "headers": {
+        "x-litespeed-cache": ""
+      },
       "html": ["<!-- Page optimized by LiteSpeed Cache"],
-      "implies": ["LiteSpeed"]
+      "implies": ["LiteSpeed"],
+      "scripts": ["/wp-content/litespeed/"]
     },
     {
       "name": "W3 Total Cache",
-      "categories": ["performance", "wordpress-plugins"],
+      "categories": ["performance", "wordpress-plugins", "caching"],
       "website": "https://www.boldgrid.com/w3-total-cache/",
       "icon": "w3tc.svg",
       "html": ["Performance optimized by W3 Total Cache"],
-      "implies": ["WordPress"]
+      "implies": ["WordPress"],
+      "headers": {
+        "x-powered-by": ["W3 Total Cache"]
+      }
     },
     {
       "name": "Partytown",
@@ -66,14 +76,17 @@
       "website": "https://getquick.link",
       "icon": "quicklink.svg",
       "scripts": ["/quicklink(?:\\.umd)?\\.js"],
-      "js": { "quicklink.listen": "" }
+      "js": {
+        "quicklink.listen": ""
+      }
     },
     {
       "name": "Instant.page",
       "categories": ["performance"],
       "website": "https://instant.page",
       "icon": "instantpage.svg",
-      "scripts": ["instant\\.page/"]
+      "scripts": ["instant\\.page/"],
+      "html": ["instant\\.page/"]
     },
     {
       "name": "lazysizes",
@@ -81,14 +94,21 @@
       "website": "https://github.com/aFarkas/lazysizes",
       "icon": "lazysizes.svg",
       "scripts": ["/lazysizes(?:\\.min)?\\.js"],
-      "js": { "lazySizes": "" }
+      "js": {
+        "lazySizes": ""
+      }
     },
     {
       "name": "Speculation Rules API",
       "categories": ["performance"],
       "website": "https://developer.mozilla.org/docs/Web/API/Speculation_Rules_API",
       "icon": "speculation.svg",
-      "html": ["type=\"speculationrules\""]
+      "html": ["type=\"speculationrules\""],
+      "dom": {
+        "script[type=\"speculationrules\"]": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "New Relic Browser",
@@ -96,7 +116,9 @@
       "website": "https://newrelic.com/platform/browser-monitoring",
       "icon": "newrelic.svg",
       "scripts": ["js-agent\\.newrelic\\.com/", "bam\\.nr-data\\.net/"],
-      "js": { "NREUM": "" }
+      "js": {
+        "NREUM": ""
+      }
     },
     {
       "name": "SpeedCurve",
@@ -104,7 +126,9 @@
       "website": "https://www.speedcurve.com",
       "icon": "speedcurve.svg",
       "scripts": ["cdn\\.speedcurve\\.com/js/lux\\.js"],
-      "js": { "LUX": "" }
+      "js": {
+        "LUX": ""
+      }
     },
     {
       "name": "Raygun",
@@ -112,14 +136,18 @@
       "website": "https://raygun.com",
       "icon": "raygun.svg",
       "scripts": ["cdn\\.raygun\\.io/raygun4js/"],
-      "js": { "Raygun": "" }
+      "js": {
+        "Raygun": ""
+      }
     },
     {
       "name": "Cloudflare Polish",
       "categories": ["performance"],
       "website": "https://developers.cloudflare.com/images/polish/",
       "icon": "cf-polish.svg",
-      "headers": { "cf-polished": "" },
+      "headers": {
+        "cf-polished": ""
+      },
       "implies": ["Cloudflare"]
     }
   ]

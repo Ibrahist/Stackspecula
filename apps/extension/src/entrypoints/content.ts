@@ -28,8 +28,10 @@ interface ContentWindow extends Window {
 
 const MAX_HTML_HEAD_CHARS = 240_000
 const MAX_HTML_TAIL_CHARS = 80_000
-const MAX_CSS_CHARS = 120_000
-const MAX_RESOURCE_URLS = 400
+const MAX_INLINE_SCRIPT_CHARS = 48_000
+const MAX_CSS_CHARS = 150_000
+const MAX_RESOURCE_URLS = 600
+const MAX_DOM_MATCHES_PER_RULE = 20
 const MAX_SAMPLED_ELEMENTS = 250
 const MAIN_WORLD_TIMEOUT_MS = 400
 const SPA_DEBOUNCE_MS = 800
@@ -69,6 +71,16 @@ function collectMetaTags(): Record<string, string[]> {
     const lower = key.toLowerCase()
     meta[lower] = [...(meta[lower] ?? []), content.slice(0, 512)]
   }
+  try {
+    const navEntries = performance.getEntriesByType('navigation')
+    const firstNav = navEntries[0] as PerformanceNavigationTiming | undefined
+    if (firstNav?.nextHopProtocol) {
+      meta['x-navigation-protocol'] = [firstNav.nextHopProtocol.toLowerCase()]
+    }
+  } catch {
+    // Ignore Navigation Timing unavailability
+  }
+
   return meta
 }
 
@@ -102,22 +114,28 @@ function collectCssSignals(): string[] {
     }
   }
 
-  try {
-    const rootStyles = getComputedStyle(document.documentElement)
-    const customVars: string[] = []
-    for (let i = 0; i < rootStyles.length; i += 1) {
-      const prop = rootStyles[i]
-      if (prop && prop.startsWith('--')) {
-        customVars.push(`${prop}:${rootStyles.getPropertyValue(prop).trim()}`)
+  const collectCustomVarsFrom = (targetEl: Element | null, scopeLabel: string, cap: number) => {
+    if (!targetEl) return
+    try {
+      const styles = getComputedStyle(targetEl)
+      const customVars: string[] = []
+      for (let i = 0; i < styles.length; i += 1) {
+        const prop = styles[i]
+        if (prop && prop.startsWith('--')) {
+          customVars.push(`${prop}:${styles.getPropertyValue(prop).trim()}`)
+        }
+        if (customVars.length >= cap) break
       }
-      if (customVars.length >= 350) break
+      if (customVars.length > 0) {
+        pushChunk(`${scopeLabel}{${customVars.join(';')}}`)
+      }
+    } catch {
+      // Ignore computed style failure on synthetic docs
     }
-    if (customVars.length > 0) {
-      pushChunk(`:root{${customVars.join(';')}}`)
-    }
-  } catch {
-    // Ignore computed style failure on synthetic docs
   }
+
+  collectCustomVarsFrom(document.documentElement, ':root', 350)
+  collectCustomVarsFrom(document.body, 'body', 200)
 
   return chunks
 }
@@ -130,41 +148,52 @@ export function collectDomObservations(
 
   for (const selector of selectors) {
     try {
-      const el = document.querySelector(selector)
-      if (!el) continue
-
-      const attributes: Record<string, string> = {}
-      const properties: Record<string, string> = {}
       const meta = domRules[selector]
+      const inspectsDetails = Boolean(
+        (meta?.attributes && meta.attributes.length > 0) ||
+        (meta?.properties && meta.properties.length > 0),
+      )
+      const elements =
+        inspectsDetails && typeof document.querySelectorAll === 'function'
+          ? Array.from(document.querySelectorAll(selector)).slice(0, MAX_DOM_MATCHES_PER_RULE)
+          : (() => {
+              const first = document.querySelector(selector)
+              return first ? [first] : []
+            })()
 
-      for (const attrName of meta?.attributes ?? []) {
-        if (attrName.endsWith('-')) {
-          for (const attr of Array.from(el.attributes)) {
-            if (attr.name.startsWith(attrName)) {
-              attributes[attrName] = attr.value.slice(0, 128)
-              break
+      for (const el of elements) {
+        const attributes: Record<string, string> = {}
+        const properties: Record<string, string> = {}
+
+        for (const attrName of meta?.attributes ?? []) {
+          if (attrName.endsWith('-')) {
+            for (const attr of Array.from(el.attributes)) {
+              if (attr.name.startsWith(attrName)) {
+                attributes[attrName] = attr.value.slice(0, 128)
+                break
+              }
             }
+          } else {
+            const val = el.getAttribute(attrName)
+            if (val !== null) attributes[attrName] = val.slice(0, 128)
           }
-        } else {
-          const val = el.getAttribute(attrName)
-          if (val !== null) attributes[attrName] = val.slice(0, 128)
         }
-      }
 
-      for (const propName of meta?.properties ?? []) {
-        const val = (el as unknown as Record<string, unknown>)[propName]
-        if (val !== undefined && val !== null) {
-          properties[propName] = typeof val === 'string' ? val.slice(0, 128) : 'true'
+        for (const propName of meta?.properties ?? []) {
+          const val = (el as unknown as Record<string, unknown>)[propName]
+          if (val !== undefined && val !== null) {
+            properties[propName] = typeof val === 'string' ? val.slice(0, 128) : 'true'
+          }
         }
-      }
 
-      observations.push({
-        selector,
-        exists: true,
-        text: (el.textContent ?? '').trim().slice(0, 120),
-        attributes,
-        properties,
-      })
+        observations.push({
+          selector,
+          exists: true,
+          text: (el.textContent ?? '').trim().slice(0, 120),
+          attributes,
+          properties,
+        })
+      }
     } catch {
       // Invalid CSS selector in custom rule
     }
@@ -415,10 +444,21 @@ export async function collectPageSignals(queryLists?: {
 
       for (const link of Array.from(
         document.querySelectorAll(
-          'link[rel="preconnect"][href], link[rel="dns-prefetch"][href], link[rel="preload"][href], link[rel="modulepreload"][href]',
+          'link[rel="preconnect"][href], link[rel="dns-prefetch"][href], link[rel="preload"][href], link[rel="modulepreload"][href], link[rel*="icon"][href]',
         ),
       )) {
         addRequest((link as HTMLLinkElement).href)
+      }
+
+      for (const media of Array.from(
+        document.querySelectorAll('video[src], video source[src], audio source[src], img[src]'),
+      )) {
+        const src = (media as HTMLImageElement | HTMLSourceElement | HTMLVideoElement).src
+        addRequest(src)
+      }
+
+      for (const form of Array.from(document.querySelectorAll('form[action]'))) {
+        addRequest((form as HTMLFormElement).action)
       }
 
       try {
@@ -443,10 +483,26 @@ export async function collectPageSignals(queryLists?: {
       }
 
       const rawHtml = document.documentElement?.outerHTML ?? ''
-      const html =
+      let html =
         rawHtml.length <= MAX_HTML_HEAD_CHARS + MAX_HTML_TAIL_CHARS
           ? rawHtml
           : `${rawHtml.slice(0, MAX_HTML_HEAD_CHARS)}\n${rawHtml.slice(-MAX_HTML_TAIL_CHARS)}`
+
+      if (rawHtml.length > MAX_HTML_HEAD_CHARS + MAX_HTML_TAIL_CHARS) {
+        let inlineChars = 0
+        const inlineSnippets: string[] = []
+        for (const scriptEl of Array.from(document.querySelectorAll('script:not([src])'))) {
+          if (inlineChars >= MAX_INLINE_SCRIPT_CHARS) break
+          const content = scriptEl.textContent?.trim() ?? ''
+          if (!content) continue
+          const slice = content.slice(0, Math.min(4000, MAX_INLINE_SCRIPT_CHARS - inlineChars))
+          inlineSnippets.push(`<script>${slice}</script>`)
+          inlineChars += slice.length
+        }
+        if (inlineSnippets.length > 0) {
+          html = `${html}\n${inlineSnippets.join('\n')}`
+        }
+      }
 
       const { fontSamples, colorSamples } = collectVisualSamples()
 

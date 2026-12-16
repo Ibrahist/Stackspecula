@@ -11,7 +11,13 @@
         "generator": ["^Docusaurus(?:\\s+v?([\\d.]+))?\\;version:\\1"]
       },
       "html": ["data-docusaurus", "class=\"[^\"]*docusaurus-highlight-code-line"],
-      "implies": ["React"]
+      "implies": ["React"],
+      "scripts": ["/assets/js/runtime~main\\."],
+      "dom": {
+        "#__docusaurus": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "VitePress",
@@ -22,7 +28,12 @@
         "generator": ["^VitePress(?:\\s+v?([\\d.]+))?\\;version:\\1"]
       },
       "html": ["class=\"[^\"]*\\bVPNav\\b", "class=\"[^\"]*\\bVPContent\\b"],
-      "implies": ["Vue.js"]
+      "implies": ["Vue.js"],
+      "dom": {
+        ".VPApp, .vp-doc": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "VuePress",
@@ -32,7 +43,9 @@
       "meta": {
         "generator": ["^VuePress(?:\\s+v?([\\d.]+))?\\;version:\\1"]
       },
-      "js": { "__VUEPRESS__": "" },
+      "js": {
+        "__VUEPRESS__": ""
+      },
       "implies": ["Vue.js"]
     },
     {
@@ -44,7 +57,12 @@
         "generator": ["^mkdocs-([\\d.]+)\\;version:\\1", "^MkDocs"]
       },
       "html": ["mkdocs-material", "data-md-component=\"header\""],
-      "implies": ["Python"]
+      "implies": ["Python"],
+      "dom": {
+        ".md-header, .md-main": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Sphinx",
@@ -55,7 +73,9 @@
         "generator": ["^Sphinx(?:\\s+([\\d.]+))?\\;version:\\1"]
       },
       "html": ["sphinx_rtd_theme", "class=\"[^\"]*sphinxsidebar"],
-      "js": { "DOCUMENTATION_OPTIONS": "" },
+      "js": {
+        "DOCUMENTATION_OPTIONS": ""
+      },
       "implies": ["Python"]
     },
     {
@@ -73,7 +93,12 @@
       "website": "https://nextra.site",
       "icon": "nextra.svg",
       "html": ["nextra-nav-container", "nextra-sidebar-container"],
-      "implies": ["Next.js"]
+      "implies": ["Next.js"],
+      "dom": {
+        ".nextra-nav-container, .nextra-sidebar-container": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Starlight",
@@ -160,7 +185,13 @@
       "categories": ["static-site-generators"],
       "website": "https://rust-lang.github.io/mdBook/",
       "icon": "mdbook.svg",
-      "html": ["id=\"mdbook-help-container\"", "class=\"[^\"]*mdbook-sidebar"]
+      "html": ["id=\"mdbook-help-container\"", "class=\"[^\"]*mdbook-sidebar"],
+      "scripts": ["/book\\.js"],
+      "dom": {
+        "#mdbook-help-container, .sidebar-scrollbox": {
+          "exists": ""
+        }
+      }
     }
   ]
 }

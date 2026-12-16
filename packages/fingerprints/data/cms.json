@@ -19,7 +19,13 @@
         "wordpress_logged_in_": "",
         "wp-settings-": ""
       },
-      "implies": ["PHP"]
+      "implies": ["PHP"],
+      "css": ["--wp--preset--"],
+      "dom": {
+        "link[href*=\"/wp-content/\"], img[src*=\"/wp-content/\"]": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Shopify",
@@ -35,9 +41,14 @@
         "_shopify_y": ""
       },
       "html": ["cdn\\.shopify\\.com/"],
-      "scripts": ["cdn\\.shopify\\.com/"],
+      "scripts": ["cdn\\.shopify\\.com/", "monorail-edge\\.shopifysvc\\.com/", "shop\\.app/"],
       "js": {
         "Shopify.shop": ""
+      },
+      "dom": {
+        "meta[name=\"shopify-checkout-api-token\"]": {
+          "exists": ""
+        }
       }
     },
     {
@@ -55,7 +66,9 @@
       "js": {
         "Drupal.behaviors": ""
       },
-      "implies": ["PHP"]
+      "implies": ["PHP"],
+      "scripts": ["/sites/default/files/", "/core/misc/drupal\\.js"],
+      "html": ["data-drupal-selector=", "drupal-settings-json"]
     },
     {
       "name": "Wix",
@@ -68,7 +81,8 @@
       "headers": {
         "x-wix-request-id": ""
       },
-      "scripts": ["static\\.parastorage\\.com/", "static\\.wixstatic\\.com/"]
+      "scripts": ["static\\.parastorage\\.com/", "static\\.wixstatic\\.com/"],
+      "html": ["wix-warmup-data", "data-mesh-id="]
     },
     {
       "name": "Webflow",
@@ -78,8 +92,12 @@
       "meta": {
         "generator": ["^Webflow"]
       },
-      "html": ["data-wf-domain=", "data-wf-page="],
-      "scripts": ["website-files\\.com/", "webflow\\.[a-z0-9]+\\.js"]
+      "html": ["data-wf-domain=", "data-wf-page=", "data-wf-site="],
+      "scripts": [
+        "website-files\\.com/",
+        "webflow\\.[a-z0-9]+\\.js",
+        "cdn\\.prod\\.website-files\\.com/"
+      ]
     },
     {
       "name": "Ghost",
@@ -92,7 +110,9 @@
       "headers": {
         "x-ghost-cache-status": ""
       },
-      "implies": ["Node.js"]
+      "implies": ["Node.js"],
+      "scripts": ["/public/cards\\.min\\.js", "/public/member-attribution\\.min\\.js"],
+      "html": ["data-ghost-search", "gh-portal-trigger"]
     },
     {
       "name": "Joomla",
@@ -113,6 +133,10 @@
       "html": ["<!-- This is Squarespace\\. -->", "static1\\.squarespace\\.com/"],
       "js": {
         "Static.SQUARESPACE_CONTEXT": ""
+      },
+      "scripts": ["images\\.squarespace-cdn\\.com/", "assets\\.squarespace\\.com/"],
+      "cookies": {
+        "crumb": ""
       }
     },
     {
@@ -169,7 +193,12 @@
       "website": "https://www.contentful.com",
       "icon": "contentful.svg",
       "html": ["images\\.ctfassets\\.net/"],
-      "scripts": ["ctfassets\\.net/"]
+      "scripts": [
+        "ctfassets\\.net/",
+        "images\\.ctfassets\\.net/",
+        "videos\\.ctfassets\\.net/",
+        "cdn\\.contentful\\.com/"
+      ]
     },
     {
       "name": "Strapi",
@@ -188,7 +217,7 @@
       "website": "https://www.sanity.io",
       "icon": "sanity.svg",
       "html": ["cdn\\.sanity\\.io/images/"],
-      "scripts": ["cdn\\.sanity\\.io/"]
+      "scripts": ["cdn\\.sanity\\.io/", "cdn\\.sanity\\.io/images/", "apicdn\\.sanity\\.io/"]
     },
     {
       "name": "Hugo",
@@ -197,7 +226,8 @@
       "icon": "hugo.svg",
       "meta": {
         "generator": ["^Hugo\\s+([\\d.]+)\\;version:\\1"]
-      }
+      },
+      "html": ["hugo-theme-", "data-hugo-"]
     }
   ]
 }

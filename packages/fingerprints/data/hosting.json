@@ -9,8 +9,10 @@
       "icon": "hostinger.svg",
       "headers": {
         "server": ["^hpanel"],
-        "x-hcdn-cache-status": ""
-      }
+        "x-hcdn-cache-status": "",
+        "x-hcdn-request-id": ""
+      },
+      "url": ["\\.hostingersite\\.com$"]
     },
     {
       "name": "SiteGround",
@@ -19,7 +21,9 @@
       "icon": "siteground.svg",
       "headers": {
         "x-sg-": "",
-        "sg-optimizer-worker": ""
+        "sg-optimizer-worker": "",
+        "x-proxy-cache": "",
+        "sg-optimizer-worker-status": ""
       }
     },
     {
@@ -29,7 +33,8 @@
       "icon": "bluehost.svg",
       "headers": {
         "x-bluehost-": ""
-      }
+      },
+      "html": ["bluehost\\.com/"]
     },
     {
       "name": "GoDaddy Hosting",
@@ -57,7 +62,8 @@
       "website": "https://www.namecheap.com",
       "icon": "namecheap.svg",
       "headers": {
-        "x-nc-": ""
+        "x-nc-": "",
+        "x-turbo-charged-by": ["LiteSpeed"]
       }
     },
     {
@@ -99,14 +105,18 @@
         "server": ["^AmazonS3$"],
         "x-amz-request-id": ""
       },
-      "url": ["\\.s3[.-].*\\.amazonaws\\.com"]
+      "url": ["\\.s3[.-].*\\.amazonaws\\.com"],
+      "scripts": ["\\.s3\\.amazonaws\\.com/", "\\.s3\\.[a-z0-9-]+\\.amazonaws\\.com/"]
     },
     {
       "name": "Amazon EC2",
       "categories": ["hosting"],
       "website": "https://aws.amazon.com/ec2/",
       "icon": "aws-ec2.svg",
-      "url": ["\\.compute\\.amazonaws\\.com$"]
+      "url": ["\\.compute\\.amazonaws\\.com$"],
+      "headers": {
+        "x-amz-id-2": ""
+      }
     },
     {
       "name": "Google Cloud Storage",

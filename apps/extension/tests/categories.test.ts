@@ -35,7 +35,7 @@ describe('sortCategoriesForDisplay', () => {
     ])
   })
 
-  it('orders all 37 categories with tech-stack first followed by A-Z labels', () => {
+  it('orders all 40 categories with tech-stack first followed by A-Z labels', () => {
     const sorted = sortCategoriesForDisplay(
       FINGERPRINT_CATEGORIES,
       (id) => id,

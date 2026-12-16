@@ -85,6 +85,9 @@
     "issue-trackers": "Issue Trackers",
     "authentication": "Authentication",
     "video-players": "Video Players",
+    "search-engines": "Search Engines",
+    "web-frameworks": "Web Frameworks",
+    "caching": "Caching",
     "miscellaneous": "Miscellaneous"
   },
   "fonts": {

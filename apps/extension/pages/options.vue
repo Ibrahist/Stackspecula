@@ -8,11 +8,6 @@
       <div class="flex items-center gap-2.5">
         <img src="/icons/logo.svg" alt="Stackspecula logo" width="30" height="30" class="w-7 h-7" />
         <span class="text-base font-bold tracking-tight text-wnx-text">Stackspecula</span>
-        <span
-          class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-accent text-wnx-black font-mono-version"
-        >
-          v{{ store.extensionVersion }}
-        </span>
       </div>
       <div class="flex items-center gap-2">
         <button

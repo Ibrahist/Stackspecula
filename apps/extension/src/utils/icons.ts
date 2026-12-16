@@ -44,6 +44,9 @@ export const CATEGORY_REACT_ICON: Record<CategoryId, ReactIconName> = {
   'issue-trackers': 'LuBug',
   authentication: 'LuKeyRound',
   'video-players': 'LuCirclePlay',
+  'search-engines': 'LuSearchCode',
+  'web-frameworks': 'LuLayoutGrid',
+  caching: 'LuDatabaseZap',
   miscellaneous: 'LuCpu',
 }
 
@@ -84,11 +87,27 @@ export const CATEGORY_REACT_ICON_COLOR: Record<CategoryId, string> = {
   'issue-trackers': '#E11D48',
   authentication: '#0D9488',
   'video-players': '#DC2626',
+  'search-engines': '#0284C7',
+  'web-frameworks': '#4F46E5',
+  caching: '#D97706',
   miscellaneous: '#64748B',
 }
 
 const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
-  // Programming languages (18)
+  // Programming languages (18) & Web Frameworks
+  [/\bflask\b/i, { icon: 'SiFlask', color: '#0F172A' }],
+  [/fastapi/i, { icon: 'SiFastapi', color: '#009688' }],
+  [/symfony/i, { icon: 'SiSymfony', color: '#0F172A' }],
+  [/codeigniter/i, { icon: 'SiCodeigniter', color: '#EF4223' }],
+  [/nestjs/i, { icon: 'SiNestjs', color: '#E0234E' }],
+  [/fastify/i, { icon: 'SiFastify', color: '#0F172A' }],
+  [/adonisjs/i, { icon: 'SiAdonisjs', color: '#5A45FF' }],
+  [/\bphoenix\b/i, { icon: 'SiPhoenixframework', color: '#FD4F00' }],
+  [/cakephp/i, { icon: 'SiCakephp', color: '#D33C43' }],
+  [/\bmeteor\b/i, { icon: 'SiMeteor', color: '#DE4F4F' }],
+  [/\bhono\b/i, { icon: 'SiHono', color: '#E36002' }],
+  [/^\bgin\b$/i, { icon: 'SiGin', color: '#00ADD8' }],
+  [/actix/i, { icon: 'SiActix', color: '#0F172A' }],
   [/^php$|php\b/i, { icon: 'SiPhp', color: '#777BB4' }],
   [/gunicorn/i, { icon: 'SiGunicorn', color: '#499848' }],
   [/^python$|django|uvicorn|pelican/i, { icon: 'SiPython', color: '#3776AB' }],
@@ -525,6 +544,9 @@ export const CATEGORY_ICON_CLASS: Record<CategoryId, string> = {
   'issue-trackers': 'bi-bug-fill',
   authentication: 'bi-key-fill',
   'video-players': 'bi-play-circle-fill',
+  'search-engines': 'bi-search',
+  'web-frameworks': 'bi-grid-3x3-gap-fill',
+  caching: 'bi-lightning-charge-fill',
   miscellaneous: 'bi-cpu-fill',
 }
 

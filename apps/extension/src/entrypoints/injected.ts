@@ -37,12 +37,69 @@ function readPropertyPath(
   return undefined
 }
 
+function hasReactMountRoot(): boolean {
+  const candidates = [
+    document.getElementById('root'),
+    document.getElementById('__next'),
+    document.getElementById('app'),
+    document.body?.firstElementChild ?? null,
+    document.body,
+  ]
+  for (const el of candidates) {
+    if (!el) continue
+    try {
+      for (const key of Object.keys(el)) {
+        if (
+          key.startsWith('__reactContainer$') ||
+          key.startsWith('__reactFiber$') ||
+          key.startsWith('__reactProps$') ||
+          key === '_reactRootContainer'
+        ) {
+          return true
+        }
+      }
+    } catch {
+      // Ignore host object property errors
+    }
+  }
+  return false
+}
+
+function hasVueMountRoot(): boolean {
+  const candidates = [
+    document.getElementById('__nuxt'),
+    document.getElementById('app'),
+    document.querySelector('[data-v-app]'),
+    document.body?.firstElementChild ?? null,
+  ]
+  for (const el of candidates) {
+    if (!el) continue
+    const rec = el as unknown as Record<string, unknown>
+    if (rec.__vue_app__ || rec.__vue__ || rec.__vueParentComponent) {
+      return true
+    }
+  }
+  return false
+}
+
 export function collectGlobalsFromWindow(
   root: unknown,
   paths: string[],
 ): Record<string, string | number | boolean | null> {
   const globals: Record<string, string | number | boolean | null> = {}
   for (const path of paths) {
+    if (path === '__REACT_FIBER__') {
+      if (typeof document !== 'undefined' && hasReactMountRoot()) {
+        globals[path] = true
+      }
+      continue
+    }
+    if (path === '__VUE_MOUNT__') {
+      if (typeof document !== 'undefined' && hasVueMountRoot()) {
+        globals[path] = true
+      }
+      continue
+    }
     const value = readPropertyPath(root, path)
     if (value !== undefined) {
       globals[path] = value

@@ -63,7 +63,10 @@
       "categories": ["primary-colors"],
       "website": "https://tailwindcss.com/docs/customizing-colors",
       "icon": "tailwind-colors.svg",
-      "css": ["--tw-(?:bg|text|border)-opacity"]
+      "css": [
+        "--tw-(?:bg|text|border)-opacity",
+        "--color-(?:slate|gray|zinc|blue|indigo|emerald)-\\d{2,3}:"
+      ]
     },
     {
       "name": "Bootstrap Theme Variables",
