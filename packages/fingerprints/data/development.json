@@ -1,0 +1,174 @@
+{
+  "version": "1.0.0",
+  "category": "development",
+  "technologies": [
+    {
+      "name": "Storybook",
+      "categories": ["development"],
+      "website": "https://storybook.js.org",
+      "icon": "storybook.svg",
+      "scripts": ["sb-main", "storybook-static/"],
+      "html": ["id=\"storybook-root\"", "id=\"storybook-preview-iframe\""],
+      "js": {
+        "__STORYBOOK_CLIENT_API__": "",
+        "__STORYBOOK_PREVIEW__": ""
+      }
+    },
+    {
+      "name": "Swagger UI",
+      "categories": ["development"],
+      "website": "https://swagger.io/tools/swagger-ui/",
+      "icon": "swagger.svg",
+      "scripts": ["swagger-ui-bundle(?:\\.min)?\\.js", "swagger-ui-standalone-preset"],
+      "html": ["id=\"swagger-ui\"", "class=\"[^\"]*swagger-ui"],
+      "js": {
+        "SwaggerUIBundle": ""
+      }
+    },
+    {
+      "name": "Redoc",
+      "categories": ["development"],
+      "website": "https://redocly.com",
+      "icon": "redoc.svg",
+      "scripts": ["redoc\\.standalone\\.js", "cdn\\.redoc\\.ly/"],
+      "html": ["<redoc\\b", "spec-url="],
+      "js": {
+        "Redoc": ""
+      }
+    },
+    {
+      "name": "Scalar",
+      "categories": ["development"],
+      "website": "https://scalar.com",
+      "icon": "scalar.svg",
+      "scripts": ["@scalar/api-reference", "cdn\\.jsdelivr\\.net/npm/@scalar/api-reference"],
+      "html": ["id=\"api-reference\"[^>]*data-url="]
+    },
+    {
+      "name": "Vite",
+      "categories": ["development"],
+      "website": "https://vite.dev",
+      "icon": "vite.svg",
+      "scripts": ["/@vite/client", "/@vite/env"],
+      "js": {
+        "__vite_is_modern_browser": ""
+      }
+    },
+    {
+      "name": "Parcel",
+      "categories": ["development"],
+      "website": "https://parceljs.org",
+      "icon": "parcel.svg",
+      "js": {
+        "parcelRequire": ""
+      }
+    },
+    {
+      "name": "Turbopack",
+      "categories": ["development"],
+      "website": "https://turbo.build/pack",
+      "icon": "turbopack.svg",
+      "scripts": ["/_next/static/chunks/turbopack-"],
+      "js": {
+        "TURBOPACK": ""
+      }
+    },
+    {
+      "name": "GraphiQL",
+      "categories": ["development"],
+      "website": "https://github.com/graphql/graphiql",
+      "icon": "graphiql.svg",
+      "scripts": ["graphiql(?:\\.min)?\\.js"],
+      "html": ["class=\"[^\"]*graphiql-container"],
+      "js": {
+        "GraphiQL": ""
+      }
+    },
+    {
+      "name": "Apollo Client",
+      "categories": ["development"],
+      "website": "https://www.apollographql.com/docs/react/",
+      "icon": "apollo.svg",
+      "html": ["__APOLLO_STATE__"],
+      "js": {
+        "__APOLLO_CLIENT__": "",
+        "__APOLLO_STATE__": ""
+      }
+    },
+    {
+      "name": "TanStack Query",
+      "categories": ["development"],
+      "website": "https://tanstack.com/query",
+      "icon": "tanstack.svg",
+      "scripts": ["@tanstack/react-query", "@tanstack/vue-query"],
+      "js": {
+        "__REACT_QUERY_DEVTOOLS_GLOBAL_HOOK__": ""
+      }
+    },
+    {
+      "name": "CodeMirror",
+      "categories": ["development"],
+      "website": "https://codemirror.net",
+      "icon": "codemirror.svg",
+      "scripts": ["codemirror(?:\\.min)?\\.js", "@codemirror/"],
+      "html": ["class=\"[^\"]*cm-editor", "class=\"[^\"]*CodeMirror\\b"],
+      "js": {
+        "CodeMirror": ""
+      }
+    },
+    {
+      "name": "Monaco Editor",
+      "categories": ["development"],
+      "website": "https://microsoft.github.io/monaco-editor/",
+      "icon": "monaco.svg",
+      "scripts": ["monaco-editor/", "/vs/editor/editor\\.main\\.js"],
+      "html": ["class=\"[^\"]*monaco-editor"],
+      "js": {
+        "monaco.editor": ""
+      }
+    },
+    {
+      "name": "CodePen Embed",
+      "categories": ["development"],
+      "website": "https://codepen.io",
+      "icon": "codepen.svg",
+      "scripts": [
+        "cpwebassets\\.codepen\\.io/assets/embed/",
+        "static\\.codepen\\.io/assets/embed/"
+      ],
+      "html": ["class=\"[^\"]*codepen\"[^>]*data-slug-hash="],
+      "js": {
+        "__CPEmbed": ""
+      }
+    },
+    {
+      "name": "StackBlitz",
+      "categories": ["development"],
+      "website": "https://stackblitz.com",
+      "icon": "stackblitz.svg",
+      "scripts": ["@stackblitz/sdk", "stackblitz\\.com/embed/"],
+      "html": ["stackblitz\\.com/embed/"],
+      "js": {
+        "StackBlitzSDK": ""
+      }
+    },
+    {
+      "name": "CodeSandbox",
+      "categories": ["development"],
+      "website": "https://codesandbox.io",
+      "icon": "codesandbox.svg",
+      "scripts": ["codesandbox\\.io/embed/", "sandpack-bundler"],
+      "html": ["codesandbox\\.io/embed/"]
+    },
+    {
+      "name": "Mermaid",
+      "categories": ["development"],
+      "website": "https://mermaid.js.org",
+      "icon": "mermaid.svg",
+      "scripts": ["mermaid(?:\\.min|\\.esm)?\\.js", "cdn\\.jsdelivr\\.net/npm/mermaid"],
+      "js": {
+        "mermaid.initialize": ""
+      }
+    }
+  ]
+}

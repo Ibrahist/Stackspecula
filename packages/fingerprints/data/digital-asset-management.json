@@ -1,0 +1,150 @@
+{
+  "version": "1.0.0",
+  "category": "digital-asset-management",
+  "technologies": [
+    {
+      "name": "Cloudinary",
+      "categories": ["digital-asset-management", "cdn"],
+      "website": "https://cloudinary.com",
+      "icon": "cloudinary.svg",
+      "scripts": ["res\\.cloudinary\\.com/", "cloudinary-core"],
+      "html": ["res\\.cloudinary\\.com/"],
+      "js": {
+        "cloudinary": ""
+      }
+    },
+    {
+      "name": "Imgix",
+      "categories": ["digital-asset-management", "cdn"],
+      "website": "https://www.imgix.com",
+      "icon": "imgix.svg",
+      "scripts": ["\\.imgix\\.net/", "/imgix(?:\\.min)?\\.js"],
+      "html": ["\\.imgix\\.net/"],
+      "js": {
+        "imgix": ""
+      }
+    },
+    {
+      "name": "Bynder",
+      "categories": ["digital-asset-management"],
+      "website": "https://www.bynder.com",
+      "icon": "bynder.svg",
+      "scripts": ["\\.bynder\\.com/", "d2csxpduxe849s\\.cloudfront\\.net/"],
+      "html": ["assets\\.bynder\\.com/"]
+    },
+    {
+      "name": "Brandfolder",
+      "categories": ["digital-asset-management"],
+      "website": "https://brandfolder.com",
+      "icon": "brandfolder.svg",
+      "scripts": ["cdn\\.bfldr\\.com/"],
+      "html": ["cdn\\.bfldr\\.com/"]
+    },
+    {
+      "name": "Adobe Experience Manager Assets",
+      "categories": ["digital-asset-management"],
+      "website": "https://business.adobe.com/products/experience-manager/assets/aem-assets.html",
+      "icon": "adobe.svg",
+      "scripts": ["s7d\\d\\.scene7\\.com/", "/content/dam/"],
+      "html": ["s7d\\d\\.scene7\\.com/is/image/"]
+    },
+    {
+      "name": "Acquia DAM",
+      "categories": ["digital-asset-management"],
+      "website": "https://www.acquia.com/products/acquia-dam",
+      "icon": "acquia.svg",
+      "scripts": ["\\.widencdn\\.net/"],
+      "html": ["\\.widencdn\\.net/"]
+    },
+    {
+      "name": "Canto",
+      "categories": ["digital-asset-management"],
+      "website": "https://www.canto.com",
+      "icon": "canto.svg",
+      "scripts": ["\\.canto\\.com/", "d3bql97l1ytoxn\\.cloudfront\\.net/"],
+      "html": ["\\.canto\\.com/direct/"]
+    },
+    {
+      "name": "Frontify",
+      "categories": ["digital-asset-management"],
+      "website": "https://www.frontify.com",
+      "icon": "frontify.svg",
+      "scripts": ["cdn-assets-eu\\.frontify\\.com/", "cdn-assets-dynamic\\.frontify\\.com/"],
+      "html": ["\\.frontify\\.com/"]
+    },
+    {
+      "name": "Uploadcare",
+      "categories": ["digital-asset-management"],
+      "website": "https://uploadcare.com",
+      "icon": "uploadcare.svg",
+      "scripts": ["ucarecdn\\.com/", "uploadcare(?:\\.full)?(?:\\.min)?\\.js"],
+      "html": ["ucarecdn\\.com/"],
+      "js": {
+        "uploadcare": ""
+      }
+    },
+    {
+      "name": "ImageKit",
+      "categories": ["digital-asset-management", "cdn"],
+      "website": "https://imagekit.io",
+      "icon": "imagekit.svg",
+      "scripts": ["ik\\.imagekit\\.io/"],
+      "html": ["ik\\.imagekit\\.io/"]
+    },
+    {
+      "name": "Sirv",
+      "categories": ["digital-asset-management"],
+      "website": "https://sirv.com",
+      "icon": "sirv.svg",
+      "scripts": ["scripts\\.sirv\\.com/", "\\.sirv\\.com/"],
+      "html": ["\\.sirv\\.com/"],
+      "js": {
+        "Sirv": ""
+      }
+    },
+    {
+      "name": "Filestack",
+      "categories": ["digital-asset-management"],
+      "website": "https://www.filestack.com",
+      "icon": "filestack.svg",
+      "scripts": ["static\\.filestackapi\\.com/", "cdn\\.filestackcontent\\.com/"],
+      "js": {
+        "filestack": ""
+      }
+    },
+    {
+      "name": "Scaleflex Filerobot",
+      "categories": ["digital-asset-management"],
+      "website": "https://www.scaleflex.com",
+      "icon": "scaleflex.svg",
+      "scripts": ["\\.filerobot\\.com/", "\\.cloudimg\\.io/"],
+      "html": ["\\.cloudimg\\.io/"]
+    },
+    {
+      "name": "Aprimo",
+      "categories": ["digital-asset-management"],
+      "website": "https://www.aprimo.com",
+      "icon": "aprimo.svg",
+      "scripts": ["\\.aprimo\\.com/", "aprimocdn\\.net/"],
+      "html": ["aprimocdn\\.net/"]
+    },
+    {
+      "name": "Celum",
+      "categories": ["digital-asset-management"],
+      "website": "https://www.celum.com",
+      "icon": "celum.svg",
+      "scripts": ["\\.celum\\.cloud/"],
+      "html": ["\\.celum\\.cloud/"]
+    },
+    {
+      "name": "Transloadit",
+      "categories": ["digital-asset-management"],
+      "website": "https://transloadit.com",
+      "icon": "transloadit.svg",
+      "scripts": ["releases\\.transloadit\\.com/"],
+      "js": {
+        "Transloadit": ""
+      }
+    }
+  ]
+}

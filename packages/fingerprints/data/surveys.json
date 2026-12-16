@@ -1,0 +1,165 @@
+{
+  "version": "1.0.0",
+  "category": "surveys",
+  "technologies": [
+    {
+      "name": "Qualtrics",
+      "categories": ["surveys"],
+      "website": "https://www.qualtrics.com",
+      "icon": "qualtrics.svg",
+      "scripts": ["siteintercept\\.qualtrics\\.com/", "\\.qualtrics\\.com/jfe/"],
+      "js": {
+        "QSI.API": ""
+      }
+    },
+    {
+      "name": "SurveyMonkey",
+      "categories": ["surveys"],
+      "website": "https://www.surveymonkey.com",
+      "icon": "surveymonkey.svg",
+      "scripts": ["widget\\.surveymonkey\\.com/", "\\.surveymonkey\\.com/r/"],
+      "html": ["surveymonkey\\.com/r/"]
+    },
+    {
+      "name": "Medallia",
+      "categories": ["surveys"],
+      "website": "https://www.medallia.com",
+      "icon": "medallia.svg",
+      "scripts": [
+        "nebula-cdn\\.kampyle\\.com/",
+        "resources\\.digital-cloud-west\\.medallia\\.com/"
+      ],
+      "js": {
+        "KAMPYLE_ONSITE_SDK": ""
+      }
+    },
+    {
+      "name": "Usabilla",
+      "categories": ["surveys"],
+      "website": "https://www.getfeedback.com",
+      "icon": "usabilla.svg",
+      "scripts": ["w\\.usabilla\\.com/"],
+      "js": {
+        "usabilla_live": ""
+      }
+    },
+    {
+      "name": "Delighted",
+      "categories": ["surveys"],
+      "website": "https://delighted.com",
+      "icon": "delighted.svg",
+      "scripts": ["d2yyd1h5u9mauk\\.cloudfront\\.net/integrations/web/"],
+      "js": {
+        "delighted": ""
+      }
+    },
+    {
+      "name": "Survicate",
+      "categories": ["surveys"],
+      "website": "https://survicate.com",
+      "icon": "survicate.svg",
+      "scripts": ["survey\\.survicate\\.com/"],
+      "js": {
+        "_sva": ""
+      }
+    },
+    {
+      "name": "Qualaroo",
+      "categories": ["surveys"],
+      "website": "https://qualaroo.com",
+      "icon": "qualaroo.svg",
+      "scripts": ["cl\\.qualaroo\\.com/", "s3\\.amazonaws\\.com/ki\\.js/"],
+      "js": {
+        "_kiq": ""
+      }
+    },
+    {
+      "name": "Alchemer",
+      "categories": ["surveys"],
+      "website": "https://www.alchemer.com",
+      "icon": "alchemer.svg",
+      "scripts": ["survey\\.alchemer\\.com/", "surveygizmo\\.com/"],
+      "html": ["alchemer\\.com/s3/"]
+    },
+    {
+      "name": "Sprig",
+      "categories": ["surveys"],
+      "website": "https://sprig.com",
+      "icon": "sprig.svg",
+      "scripts": ["cdn\\.sprig\\.com/"],
+      "js": {
+        "Sprig": ""
+      }
+    },
+    {
+      "name": "UserVoice",
+      "categories": ["surveys"],
+      "website": "https://www.uservoice.com",
+      "icon": "uservoice.svg",
+      "scripts": ["widget\\.uservoice\\.com/"],
+      "js": {
+        "UserVoice": ""
+      }
+    },
+    {
+      "name": "Wootric",
+      "categories": ["surveys"],
+      "website": "https://www.inmoment.com",
+      "icon": "wootric.svg",
+      "scripts": ["cdn\\.wootric\\.com/"],
+      "js": {
+        "wootric": ""
+      }
+    },
+    {
+      "name": "Refiner",
+      "categories": ["surveys"],
+      "website": "https://refiner.io",
+      "icon": "refiner.svg",
+      "scripts": ["js\\.refiner\\.io/"],
+      "js": {
+        "_refiner": ""
+      }
+    },
+    {
+      "name": "AskNicely",
+      "categories": ["surveys"],
+      "website": "https://www.asknice.ly",
+      "icon": "asknicely.svg",
+      "scripts": ["static\\.asknice\\.ly/"],
+      "js": {
+        "asknicely": ""
+      }
+    },
+    {
+      "name": "Mopinion",
+      "categories": ["surveys"],
+      "website": "https://mopinion.com",
+      "icon": "mopinion.svg",
+      "scripts": ["deploy\\.mopinion\\.com/"],
+      "js": {
+        "_pastease": ""
+      }
+    },
+    {
+      "name": "Formbricks",
+      "categories": ["surveys"],
+      "website": "https://formbricks.com",
+      "icon": "formbricks.svg",
+      "scripts": ["@formbricks/js", "app\\.formbricks\\.com/"],
+      "js": {
+        "formbricks": ""
+      }
+    },
+    {
+      "name": "OpinionLab",
+      "categories": ["surveys"],
+      "website": "https://www.verint.com",
+      "icon": "opinionlab.svg",
+      "scripts": ["oo_engine\\.min\\.js", "onlineopinion"],
+      "js": {
+        "OOo": ""
+      }
+    }
+  ]
+}

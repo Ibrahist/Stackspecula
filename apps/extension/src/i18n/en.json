@@ -88,6 +88,15 @@
     "search-engines": "Search Engines",
     "web-frameworks": "Web Frameworks",
     "caching": "Caching",
+    "development": "Development",
+    "personalization": "Personalization",
+    "ab-testing": "A/B Testing",
+    "mobile-frameworks": "Mobile Frameworks",
+    "digital-asset-management": "Digital Asset Management",
+    "surveys": "Surveys",
+    "load-balancers": "Load Balancers",
+    "form-builders": "Form Builders",
+    "iaas": "IaaS",
     "miscellaneous": "Miscellaneous"
   },
   "fonts": {

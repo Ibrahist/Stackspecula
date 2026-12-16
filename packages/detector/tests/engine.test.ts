@@ -447,5 +447,45 @@ describe('Detection engine', () => {
     expect(infraRes.grouped['web-frameworks'].map((t) => t.name)).toContain('NestJS')
     expect(infraRes.grouped['web-servers'].map((t) => t.name)).toContain('Tornado')
     expect(infraRes.grouped.caching.map((t) => t.name)).toContain('Cloudflare Cache')
+
+    // Newly added categories: development, personalization, ab-testing, mobile-frameworks,
+    // digital-asset-management, surveys, load-balancers, form-builders, iaas
+    const extendedRes = detectTechnologies({
+      url: 'https://platform.example.com/',
+      headers: {
+        'x-amz-request-id': 'abc123',
+        'x-iplb-request-id': 'lb-987',
+      },
+      scripts: [
+        'https://cdn.dynamicyield.com/api/123/api_dynamic.js',
+        'https://cdn-4.convertexperiments.com/js/123.js',
+        'https://res.cloudinary.com/demo/image/upload/sample.jpg',
+        'https://siteintercept.qualtrics.com/dxjsmodule/CoreModule.js',
+        'https://embed.typeform.com/next/embed.js',
+        'https://platform.example.com/flutter_bootstrap.js',
+        'https://platform.example.com/swagger-ui-bundle.js',
+      ],
+      js: {
+        'DY.API': true,
+        'convert.data': true,
+        cloudinary: true,
+        'QSI.API': true,
+        _flutter: true,
+        SwaggerUIBundle: true,
+      },
+    })
+    expect(extendedRes.grouped.development.map((t) => t.name)).toContain('Swagger UI')
+    expect(extendedRes.grouped.personalization.map((t) => t.name)).toContain('Dynamic Yield')
+    expect(extendedRes.grouped['ab-testing'].map((t) => t.name)).toContain('Convert')
+    expect(extendedRes.grouped['mobile-frameworks'].map((t) => t.name)).toContain('Flutter Web')
+    expect(extendedRes.grouped['digital-asset-management'].map((t) => t.name)).toContain(
+      'Cloudinary',
+    )
+    expect(extendedRes.grouped.surveys.map((t) => t.name)).toContain('Qualtrics')
+    expect(extendedRes.grouped['load-balancers'].map((t) => t.name)).toContain(
+      'OVHcloud Load Balancer',
+    )
+    expect(extendedRes.grouped['form-builders'].map((t) => t.name)).toContain('Typeform')
+    expect(extendedRes.grouped.iaas.map((t) => t.name)).toContain('Amazon Web Services')
   })
 })

@@ -47,7 +47,7 @@
     },
     {
       "name": "Bloomreach Engagement",
-      "categories": ["customer-data-platform", "marketing-automation"],
+      "categories": ["customer-data-platform", "marketing-automation", "personalization"],
       "website": "https://www.bloomreach.com",
       "icon": "bloomreach.svg",
       "scripts": ["api\\.exponea\\.com/js/exponea\\.min\\.js"],
@@ -70,7 +70,7 @@
     },
     {
       "name": "Lytics",
-      "categories": ["customer-data-platform"],
+      "categories": ["customer-data-platform", "personalization"],
       "website": "https://www.lytics.com",
       "icon": "lytics.svg",
       "scripts": ["c\\.lytics\\.io/api/tag/"],
@@ -83,7 +83,7 @@
     },
     {
       "name": "BlueConic",
-      "categories": ["customer-data-platform"],
+      "categories": ["customer-data-platform", "personalization"],
       "website": "https://www.blueconic.com",
       "icon": "blueconic.svg",
       "scripts": ["\\.blueconic\\.net/frontend/static/javascript/blueconic/"],
@@ -156,7 +156,7 @@
     },
     {
       "name": "Insider CDP",
-      "categories": ["customer-data-platform", "marketing-automation"],
+      "categories": ["customer-data-platform", "marketing-automation", "personalization"],
       "website": "https://useinsider.com",
       "icon": "insider.svg",
       "scripts": ["\\.api\\.useinsider\\.com/ins\\.js"],

@@ -1,0 +1,175 @@
+{
+  "version": "1.0.0",
+  "category": "ab-testing",
+  "technologies": [
+    {
+      "name": "Convert",
+      "categories": ["ab-testing"],
+      "website": "https://www.convert.com",
+      "icon": "convert.svg",
+      "scripts": ["cdn-4\\.convertexperiments\\.com/", "convertexperiments\\.com/"],
+      "cookies": {
+        "_conv_v": ""
+      },
+      "js": {
+        "convert.data": ""
+      }
+    },
+    {
+      "name": "Crazy Egg",
+      "categories": ["ab-testing", "analytics"],
+      "website": "https://www.crazyegg.com",
+      "icon": "crazyegg.svg",
+      "scripts": ["script\\.crazyegg\\.com/"],
+      "js": {
+        "CE2": ""
+      }
+    },
+    {
+      "name": "Intelligems",
+      "categories": ["ab-testing"],
+      "website": "https://www.intelligems.io",
+      "icon": "intelligems.svg",
+      "scripts": ["cdn\\.intelligems\\.io/"],
+      "js": {
+        "igData": ""
+      }
+    },
+    {
+      "name": "Shoplift",
+      "categories": ["ab-testing"],
+      "website": "https://www.shoplift.ai",
+      "icon": "shoplift.svg",
+      "scripts": ["cdn\\.shoplift\\.ai/"],
+      "js": {
+        "shoplift": ""
+      }
+    },
+    {
+      "name": "Varify",
+      "categories": ["ab-testing"],
+      "website": "https://www.varify.io",
+      "icon": "varify.svg",
+      "scripts": ["app\\.varify\\.io/"],
+      "js": {
+        "varify": ""
+      }
+    },
+    {
+      "name": "Zoho PageSense",
+      "categories": ["ab-testing", "analytics"],
+      "website": "https://www.zoho.com/pagesense/",
+      "icon": "zoho.svg",
+      "scripts": ["cdn\\.pagesense\\.io/", "cdn-eu\\.pagesense\\.io/"],
+      "js": {
+        "pagesense": ""
+      }
+    },
+    {
+      "name": "Webtrends Optimize",
+      "categories": ["ab-testing"],
+      "website": "https://www.webtrends-optimize.com",
+      "icon": "webtrends.svg",
+      "scripts": ["c\\.webtrends-optimize\\.com/"],
+      "js": {
+        "WTOptimize": ""
+      }
+    },
+    {
+      "name": "SiteSpect",
+      "categories": ["ab-testing"],
+      "website": "https://www.sitespect.com",
+      "icon": "sitespect.svg",
+      "headers": {
+        "x-sitespect": ""
+      },
+      "cookies": {
+        "SSRT": ""
+      }
+    },
+    {
+      "name": "Oracle Maxymiser",
+      "categories": ["ab-testing", "personalization"],
+      "website": "https://www.oracle.com/cx/marketing/testing-optimization/",
+      "icon": "oracle.svg",
+      "scripts": ["service\\.maxymiser\\.net/"],
+      "js": {
+        "mmapi": ""
+      }
+    },
+    {
+      "name": "Symplify",
+      "categories": ["ab-testing"],
+      "website": "https://www.symplify.com",
+      "icon": "symplify.svg",
+      "scripts": ["cdn-sitegainer\\.com/", "sitegainer\\.com/"],
+      "js": {
+        "sitegainer": ""
+      }
+    },
+    {
+      "name": "Conductrics",
+      "categories": ["ab-testing"],
+      "website": "https://www.conductrics.com",
+      "icon": "conductrics.svg",
+      "scripts": ["cdn-v3\\.conductrics\\.com/", "conductrics\\.com/"],
+      "js": {
+        "conductrics": ""
+      }
+    },
+    {
+      "name": "Omniconvert",
+      "categories": ["ab-testing", "personalization"],
+      "website": "https://www.omniconvert.com",
+      "icon": "omniconvert.svg",
+      "scripts": ["cdn\\.omniconvert\\.com/"],
+      "js": {
+        "_mktz": ""
+      }
+    },
+    {
+      "name": "Mida",
+      "categories": ["ab-testing"],
+      "website": "https://www.mida.so",
+      "icon": "mida.svg",
+      "scripts": ["cdn\\.mida\\.so/"],
+      "js": {
+        "mdq": ""
+      }
+    },
+    {
+      "name": "Freshmarketer",
+      "categories": ["ab-testing", "marketing-automation"],
+      "website": "https://www.freshworks.com/crm/marketing/",
+      "icon": "freshmarketer.svg",
+      "scripts": ["cdn\\.freshmarketer\\.com/"],
+      "cookies": {
+        "_fmdata": ""
+      },
+      "js": {
+        "freshmarketer": ""
+      }
+    },
+    {
+      "name": "Nelio A/B Testing",
+      "categories": ["ab-testing", "wordpress-plugins"],
+      "website": "https://neliosoftware.com/testing/",
+      "icon": "nelio.svg",
+      "scripts": ["/plugins/nelio-ab-testing/"],
+      "js": {
+        "nabSettings": ""
+      },
+      "implies": ["WordPress"]
+    },
+    {
+      "name": "A/B Smartly",
+      "categories": ["ab-testing"],
+      "website": "https://www.absmartly.com",
+      "icon": "absmartly.svg",
+      "scripts": ["absmartly-sdk", "cdn\\.absmartly\\.io/"],
+      "js": {
+        "absmartly": ""
+      }
+    }
+  ]
+}

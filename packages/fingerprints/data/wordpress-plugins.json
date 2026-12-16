@@ -35,7 +35,7 @@
     },
     {
       "name": "Contact Form 7",
-      "categories": ["wordpress-plugins"],
+      "categories": ["wordpress-plugins", "form-builders"],
       "website": "https://contactform7.com",
       "icon": "cf7.svg",
       "html": ["class=\"[^\"]*wpcf7", "/wp-content/plugins/contact-form-7/"],
@@ -49,7 +49,7 @@
     },
     {
       "name": "WPForms",
-      "categories": ["wordpress-plugins"],
+      "categories": ["wordpress-plugins", "form-builders"],
       "website": "https://wpforms.com",
       "icon": "wpforms.svg",
       "html": ["class=\"[^\"]*wpforms-container", "/plugins/wpforms"],
@@ -63,7 +63,7 @@
     },
     {
       "name": "Gravity Forms",
-      "categories": ["wordpress-plugins"],
+      "categories": ["wordpress-plugins", "form-builders"],
       "website": "https://www.gravityforms.com",
       "icon": "gravityforms.svg",
       "html": ["class=\"[^\"]*gform_wrapper", "/plugins/gravityforms/"],

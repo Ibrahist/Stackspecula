@@ -63,7 +63,7 @@
     },
     {
       "name": "Hotjar",
-      "categories": ["analytics"],
+      "categories": ["analytics", "surveys"],
       "website": "https://www.hotjar.com",
       "icon": "hotjar.svg",
       "scripts": ["static\\.hotjar\\.com/", "script\\.hotjar\\.com/"],
@@ -104,7 +104,7 @@
     },
     {
       "name": "PostHog",
-      "categories": ["analytics", "feature-management"],
+      "categories": ["analytics", "feature-management", "ab-testing", "surveys"],
       "website": "https://posthog.com",
       "icon": "posthog.svg",
       "scripts": [

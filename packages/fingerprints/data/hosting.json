@@ -68,7 +68,7 @@
     },
     {
       "name": "OVHcloud",
-      "categories": ["hosting"],
+      "categories": ["hosting", "iaas"],
       "website": "https://www.ovhcloud.com",
       "icon": "ovhcloud.svg",
       "headers": {
@@ -78,7 +78,7 @@
     },
     {
       "name": "Hetzner",
-      "categories": ["hosting"],
+      "categories": ["hosting", "iaas"],
       "website": "https://www.hetzner.com",
       "icon": "hetzner.svg",
       "headers": {
@@ -88,7 +88,7 @@
     },
     {
       "name": "Linode (Akamai)",
-      "categories": ["hosting"],
+      "categories": ["hosting", "iaas"],
       "website": "https://www.linode.com",
       "icon": "linode.svg",
       "headers": {
@@ -98,7 +98,7 @@
     },
     {
       "name": "Amazon S3",
-      "categories": ["hosting"],
+      "categories": ["hosting", "iaas"],
       "website": "https://aws.amazon.com/s3/",
       "icon": "aws-s3.svg",
       "headers": {
@@ -110,7 +110,7 @@
     },
     {
       "name": "Amazon EC2",
-      "categories": ["hosting"],
+      "categories": ["hosting", "iaas"],
       "website": "https://aws.amazon.com/ec2/",
       "icon": "aws-ec2.svg",
       "url": ["\\.compute\\.amazonaws\\.com$"],
@@ -120,7 +120,7 @@
     },
     {
       "name": "Google Cloud Storage",
-      "categories": ["hosting"],
+      "categories": ["hosting", "iaas"],
       "website": "https://cloud.google.com/storage",
       "icon": "gcs.svg",
       "headers": {

@@ -1,0 +1,176 @@
+{
+  "version": "1.0.0",
+  "category": "personalization",
+  "technologies": [
+    {
+      "name": "Dynamic Yield",
+      "categories": ["personalization"],
+      "website": "https://www.dynamicyield.com",
+      "icon": "dynamicyield.svg",
+      "scripts": ["cdn\\.dynamicyield\\.com/", "cdn-eu\\.dynamicyield\\.com/"],
+      "cookies": {
+        "_dyid": "",
+        "_dyjsession": ""
+      },
+      "js": {
+        "DY.API": "",
+        "DYO": ""
+      }
+    },
+    {
+      "name": "Adobe Target",
+      "categories": ["personalization", "ab-testing"],
+      "website": "https://business.adobe.com/products/target/adobe-target.html",
+      "icon": "adobe.svg",
+      "scripts": ["tt\\.omtrdc\\.net/", "/at(?:\\.min)?\\.js"],
+      "cookies": {
+        "mbox": ""
+      },
+      "js": {
+        "adobe.target": ""
+      }
+    },
+    {
+      "name": "Monetate",
+      "categories": ["personalization", "ab-testing"],
+      "website": "https://www.monetate.com",
+      "icon": "monetate.svg",
+      "scripts": ["se\\.monetate\\.net/", "e\\.monetate\\.net/"],
+      "cookies": {
+        "mt.v": ""
+      },
+      "js": {
+        "monetateQ": ""
+      }
+    },
+    {
+      "name": "Evergage",
+      "categories": ["personalization"],
+      "website": "https://www.salesforce.com/marketing/personalization/",
+      "icon": "salesforce.svg",
+      "scripts": ["cdn\\.evergage\\.com/", "cdn\\.evgnet\\.com/"],
+      "js": {
+        "Evergage": ""
+      }
+    },
+    {
+      "name": "Nosto",
+      "categories": ["personalization"],
+      "website": "https://www.nosto.com",
+      "icon": "nosto.svg",
+      "scripts": ["connect\\.nosto\\.com/"],
+      "js": {
+        "nostojs": ""
+      }
+    },
+    {
+      "name": "Qubit",
+      "categories": ["personalization"],
+      "website": "https://www.qubit.com",
+      "icon": "qubit.svg",
+      "scripts": ["static\\.goqubit\\.com/", "ddwl4m2hdecbv\\.cloudfront\\.net/"],
+      "js": {
+        "__qubit": ""
+      }
+    },
+    {
+      "name": "Algolia Recommend",
+      "categories": ["personalization"],
+      "website": "https://www.algolia.com/products/recommendations/",
+      "icon": "algolia.svg",
+      "scripts": ["@algolia/recommend", "algoliarecommend"],
+      "js": {
+        "algoliaRecommend": ""
+      },
+      "implies": ["Algolia"]
+    },
+    {
+      "name": "Constructor.io",
+      "categories": ["personalization", "search-engines"],
+      "website": "https://constructor.io",
+      "icon": "constructor.svg",
+      "scripts": ["ac\\.cnstrc\\.com/", "cnstrc\\.com/"],
+      "js": {
+        "ConstructorIO": ""
+      }
+    },
+    {
+      "name": "RichRelevance",
+      "categories": ["personalization"],
+      "website": "https://www.algonomy.com",
+      "icon": "richrelevance.svg",
+      "scripts": ["media\\.richrelevance\\.com/", "recs\\.richrelevance\\.com/"],
+      "js": {
+        "R3_COMMON": ""
+      }
+    },
+    {
+      "name": "Certona",
+      "categories": ["personalization"],
+      "website": "https://kibocommerce.com",
+      "icon": "certona.svg",
+      "scripts": ["edge1\\.certona\\.net/"],
+      "js": {
+        "certona": ""
+      }
+    },
+    {
+      "name": "Barilliance",
+      "categories": ["personalization"],
+      "website": "https://www.barilliance.com",
+      "icon": "barilliance.svg",
+      "scripts": ["cdn\\.barilliance\\.com/"],
+      "js": {
+        "BARILLIANCE": ""
+      }
+    },
+    {
+      "name": "Clerk.io",
+      "categories": ["personalization", "search-engines"],
+      "website": "https://www.clerk.io",
+      "icon": "clerkio.svg",
+      "scripts": ["cdn\\.clerk\\.io/", "api\\.clerk\\.io/"],
+      "html": ["class=\"[^\"]*clerk-slider"]
+    },
+    {
+      "name": "Mutiny",
+      "categories": ["personalization"],
+      "website": "https://www.mutinyhq.com",
+      "icon": "mutiny.svg",
+      "scripts": ["client-registry\\.mutinycdn\\.com/", "mutinycdn\\.com/"],
+      "js": {
+        "mutiny": ""
+      }
+    },
+    {
+      "name": "Ninetailed",
+      "categories": ["personalization"],
+      "website": "https://www.ninetailed.io",
+      "icon": "ninetailed.svg",
+      "scripts": ["experience\\.ninetailed\\.co/", "@ninetailed/experience"],
+      "js": {
+        "ninetailed": ""
+      }
+    },
+    {
+      "name": "Uniform",
+      "categories": ["personalization"],
+      "website": "https://uniform.dev",
+      "icon": "uniform.svg",
+      "headers": {
+        "x-uniform-": ""
+      },
+      "scripts": ["uniform\\.app/", "@uniformdev/"]
+    },
+    {
+      "name": "Synerise",
+      "categories": ["personalization", "marketing-automation"],
+      "website": "https://www.synerise.com",
+      "icon": "synerise.svg",
+      "scripts": ["web\\.snrbox\\.com/", "snrcdn\\.net/"],
+      "js": {
+        "SR.init": ""
+      }
+    }
+  ]
+}

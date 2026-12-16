@@ -56,7 +56,7 @@
     },
     {
       "name": "AWS Elastic Load Balancing",
-      "categories": ["reverse-proxies"],
+      "categories": ["reverse-proxies", "load-balancers"],
       "website": "https://aws.amazon.com/elasticloadbalancing/",
       "icon": "aws-elb.svg",
       "headers": {
@@ -69,7 +69,7 @@
     },
     {
       "name": "Azure Front Door",
-      "categories": ["reverse-proxies", "cdn"],
+      "categories": ["reverse-proxies", "load-balancers", "cdn"],
       "website": "https://azure.microsoft.com/products/frontdoor",
       "icon": "azure-frontdoor.svg",
       "headers": {
@@ -80,7 +80,7 @@
     },
     {
       "name": "Google Cloud Load Balancing",
-      "categories": ["reverse-proxies"],
+      "categories": ["reverse-proxies", "load-balancers"],
       "website": "https://cloud.google.com/load-balancing",
       "icon": "gcp-lb.svg",
       "headers": {
@@ -112,7 +112,7 @@
     },
     {
       "name": "F5 BIG-IP",
-      "categories": ["reverse-proxies", "security"],
+      "categories": ["reverse-proxies", "load-balancers", "security"],
       "website": "https://www.f5.com/products/big-ip-services",
       "icon": "f5.svg",
       "headers": {
@@ -124,7 +124,7 @@
     },
     {
       "name": "Citrix NetScaler",
-      "categories": ["reverse-proxies"],
+      "categories": ["reverse-proxies", "load-balancers"],
       "website": "https://www.netscaler.com",
       "icon": "netscaler.svg",
       "headers": {

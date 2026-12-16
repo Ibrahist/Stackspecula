@@ -4,7 +4,7 @@
   "technologies": [
     {
       "name": "Nginx",
-      "categories": ["miscellaneous", "web-servers", "reverse-proxies"],
+      "categories": ["miscellaneous", "web-servers", "reverse-proxies", "load-balancers"],
       "website": "https://nginx.org",
       "icon": "nginx.svg",
       "headers": {
@@ -51,7 +51,7 @@
     },
     {
       "name": "Envoy",
-      "categories": ["miscellaneous", "web-servers", "reverse-proxies"],
+      "categories": ["miscellaneous", "web-servers", "reverse-proxies", "load-balancers"],
       "website": "https://www.envoyproxy.io",
       "icon": "envoy.svg",
       "headers": {
@@ -200,7 +200,7 @@
     },
     {
       "name": "Webpack",
-      "categories": ["miscellaneous"],
+      "categories": ["miscellaneous", "development"],
       "website": "https://webpack.js.org",
       "icon": "webpack.svg",
       "js": {

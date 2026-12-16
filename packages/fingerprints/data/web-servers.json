@@ -22,7 +22,7 @@
     },
     {
       "name": "Traefik",
-      "categories": ["web-servers", "reverse-proxies"],
+      "categories": ["web-servers", "reverse-proxies", "load-balancers"],
       "website": "https://traefik.io",
       "icon": "traefik.svg",
       "headers": {
@@ -33,7 +33,7 @@
     },
     {
       "name": "HAProxy",
-      "categories": ["web-servers", "reverse-proxies"],
+      "categories": ["web-servers", "reverse-proxies", "load-balancers"],
       "website": "https://www.haproxy.org",
       "icon": "haproxy.svg",
       "headers": {

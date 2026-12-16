@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { translateKey } from '../src/i18n/translate.js'
 
 describe('English UI messages', () => {
-  it('resolves all 40 category labels', () => {
-    expect(FINGERPRINT_CATEGORIES.length).toBe(40)
+  it('resolves all 49 category labels', () => {
+    expect(FINGERPRINT_CATEGORIES.length).toBe(49)
     for (const cat of FINGERPRINT_CATEGORIES) {
       const val = translateKey(`categories.${cat}`)
       expect(val).not.toBe(`categories.${cat}`)

@@ -1,0 +1,181 @@
+{
+  "version": "1.0.0",
+  "category": "mobile-frameworks",
+  "technologies": [
+    {
+      "name": "Ionic",
+      "categories": ["mobile-frameworks"],
+      "website": "https://ionicframework.com",
+      "icon": "ionic.svg",
+      "scripts": ["@ionic/core", "ionic(?:\\.bundle|\\.min)?\\.js"],
+      "html": ["<ion-app\\b", "<ion-content\\b"],
+      "dom": {
+        "ion-app, ion-content": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "Ionic": ""
+      }
+    },
+    {
+      "name": "Capacitor",
+      "categories": ["mobile-frameworks"],
+      "website": "https://capacitorjs.com",
+      "icon": "capacitor.svg",
+      "scripts": ["@capacitor/core", "/capacitor\\.js"],
+      "js": {
+        "Capacitor.isNativePlatform": ""
+      }
+    },
+    {
+      "name": "Apache Cordova",
+      "categories": ["mobile-frameworks"],
+      "website": "https://cordova.apache.org",
+      "icon": "cordova.svg",
+      "scripts": ["/cordova(?:\\.min)?\\.js"],
+      "js": {
+        "cordova.version": "^([\\d.]+)\\;version:\\1"
+      }
+    },
+    {
+      "name": "Flutter Web",
+      "categories": ["mobile-frameworks"],
+      "website": "https://flutter.dev",
+      "icon": "flutter.svg",
+      "scripts": ["flutter_bootstrap\\.js", "main\\.dart\\.js", "/flutter\\.js"],
+      "html": ["<flt-glass-pane", "<flutter-view"],
+      "js": {
+        "_flutter": ""
+      },
+      "implies": ["Dart"]
+    },
+    {
+      "name": "React Native Web",
+      "categories": ["mobile-frameworks"],
+      "website": "https://necolas.github.io/react-native-web/",
+      "icon": "react.svg",
+      "html": ["id=\"react-native-stylesheet\""],
+      "dom": {
+        "style#react-native-stylesheet": {
+          "exists": ""
+        }
+      },
+      "implies": ["React"]
+    },
+    {
+      "name": "Expo",
+      "categories": ["mobile-frameworks"],
+      "website": "https://expo.dev",
+      "icon": "expo.svg",
+      "scripts": ["/_expo/static/js/", "expo-modules-core"],
+      "html": ["/_expo/static/"],
+      "implies": ["React"]
+    },
+    {
+      "name": "Framework7",
+      "categories": ["mobile-frameworks"],
+      "website": "https://framework7.io",
+      "icon": "framework7.svg",
+      "scripts": ["framework7(?:-bundle)?(?:\\.min)?\\.js"],
+      "html": ["class=\"[^\"]*framework7-root"],
+      "js": {
+        "Framework7": ""
+      }
+    },
+    {
+      "name": "Onsen UI",
+      "categories": ["mobile-frameworks"],
+      "website": "https://onsen.io",
+      "icon": "onsenui.svg",
+      "scripts": ["onsenui(?:\\.min)?\\.js"],
+      "html": ["<ons-page\\b", "<ons-navigator\\b"],
+      "js": {
+        "ons.platform": ""
+      }
+    },
+    {
+      "name": "Quasar",
+      "categories": ["mobile-frameworks", "ui-frameworks"],
+      "website": "https://quasar.dev",
+      "icon": "quasar.svg",
+      "html": ["id=\"q-app\"", "class=\"[^\"]*q-layout"],
+      "dom": {
+        "#q-app": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "Quasar": ""
+      },
+      "implies": ["Vue.js"]
+    },
+    {
+      "name": "jQuery Mobile",
+      "categories": ["mobile-frameworks"],
+      "website": "https://jquerymobile.com",
+      "icon": "jquery.svg",
+      "scripts": ["jquery\\.mobile(?:-([\\d.]+))?(?:\\.min)?\\.js\\;version:\\1"],
+      "js": {
+        "jQuery.mobile": ""
+      },
+      "implies": ["jQuery"]
+    },
+    {
+      "name": "Sencha Touch",
+      "categories": ["mobile-frameworks"],
+      "website": "https://www.sencha.com",
+      "icon": "sencha.svg",
+      "scripts": ["sencha-touch(?:-all)?(?:\\.min)?\\.js"],
+      "js": {
+        "Ext.versions.touch": ""
+      }
+    },
+    {
+      "name": "Taro",
+      "categories": ["mobile-frameworks"],
+      "website": "https://taro.zone",
+      "icon": "taro.svg",
+      "html": ["class=\"[^\"]*taro_page"],
+      "js": {
+        "__taroAppConfig": ""
+      }
+    },
+    {
+      "name": "uni-app",
+      "categories": ["mobile-frameworks"],
+      "website": "https://uniapp.dcloud.net.cn",
+      "icon": "uniapp.svg",
+      "html": ["<uni-app\\b", "<uni-page\\b"],
+      "js": {
+        "__uniConfig": ""
+      }
+    },
+    {
+      "name": "Konsta UI",
+      "categories": ["mobile-frameworks", "ui-frameworks"],
+      "website": "https://konstaui.com",
+      "icon": "konsta.svg",
+      "html": ["class=\"[^\"]*k-app\\b[^\"]*k-(?:ios|material)"],
+      "css": ["--k-color-primary"]
+    },
+    {
+      "name": "NativeScript",
+      "categories": ["mobile-frameworks"],
+      "website": "https://nativescript.org",
+      "icon": "nativescript.svg",
+      "scripts": ["@nativescript/"],
+      "js": {
+        "__ns_require": ""
+      }
+    },
+    {
+      "name": "Ratchet",
+      "categories": ["mobile-frameworks"],
+      "website": "https://goratchet.com",
+      "icon": "ratchet.svg",
+      "scripts": ["/ratchet(?:\\.min)?\\.js"],
+      "css": ["ratchet(?:\\.min)?\\.css"]
+    }
+  ]
+}

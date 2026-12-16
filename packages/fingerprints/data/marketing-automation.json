@@ -4,7 +4,7 @@
   "technologies": [
     {
       "name": "HubSpot",
-      "categories": ["marketing-automation"],
+      "categories": ["marketing-automation", "form-builders"],
       "website": "https://www.hubspot.com",
       "icon": "hubspot.svg",
       "scripts": [

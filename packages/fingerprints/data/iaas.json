@@ -1,0 +1,174 @@
+{
+  "version": "1.0.0",
+  "category": "iaas",
+  "technologies": [
+    {
+      "name": "Amazon Web Services",
+      "categories": ["iaas"],
+      "website": "https://aws.amazon.com",
+      "icon": "aws.svg",
+      "headers": {
+        "x-amz-request-id": "",
+        "x-amz-id-2": "",
+        "x-amzn-requestid": "",
+        "x-amzn-trace-id": ""
+      }
+    },
+    {
+      "name": "Microsoft Azure",
+      "categories": ["iaas"],
+      "website": "https://azure.microsoft.com",
+      "icon": "azure.svg",
+      "headers": {
+        "x-ms-request-id": "",
+        "x-azure-ref": "",
+        "x-ms-version": ""
+      },
+      "url": ["\\.azurewebsites\\.net$", "\\.cloudapp\\.azure\\.com$"]
+    },
+    {
+      "name": "Google Cloud Platform",
+      "categories": ["iaas"],
+      "website": "https://cloud.google.com",
+      "icon": "gcp.svg",
+      "headers": {
+        "x-cloud-trace-context": "",
+        "x-goog-generation": "",
+        "server": ["^Google Frontend$"]
+      }
+    },
+    {
+      "name": "DigitalOcean",
+      "categories": ["iaas"],
+      "website": "https://www.digitalocean.com",
+      "icon": "digitalocean.svg",
+      "headers": {
+        "x-do-": ""
+      },
+      "scripts": ["\\.digitaloceanspaces\\.com/"],
+      "html": ["\\.digitaloceanspaces\\.com/"]
+    },
+    {
+      "name": "Oracle Cloud Infrastructure",
+      "categories": ["iaas"],
+      "website": "https://www.oracle.com/cloud/",
+      "icon": "oracle.svg",
+      "headers": {
+        "opc-request-id": "",
+        "x-oracle-": ""
+      }
+    },
+    {
+      "name": "IBM Cloud",
+      "categories": ["iaas"],
+      "website": "https://www.ibm.com/cloud",
+      "icon": "ibm.svg",
+      "headers": {
+        "x-global-transaction-id": "",
+        "server": ["^IBM_HTTP_Server"]
+      }
+    },
+    {
+      "name": "Alibaba Cloud",
+      "categories": ["iaas"],
+      "website": "https://www.alibabacloud.com",
+      "icon": "alibabacloud.svg",
+      "headers": {
+        "x-oss-request-id": "",
+        "eagleid": ""
+      },
+      "scripts": ["\\.aliyuncs\\.com/"]
+    },
+    {
+      "name": "Tencent Cloud",
+      "categories": ["iaas"],
+      "website": "https://www.tencentcloud.com",
+      "icon": "tencentcloud.svg",
+      "headers": {
+        "x-cos-request-id": "",
+        "x-nws-log-uuid": ""
+      },
+      "scripts": ["\\.myqcloud\\.com/"]
+    },
+    {
+      "name": "Vultr",
+      "categories": ["iaas"],
+      "website": "https://www.vultr.com",
+      "icon": "vultr.svg",
+      "headers": {
+        "x-vultr-": ""
+      },
+      "scripts": ["\\.vultrobjects\\.com/"],
+      "html": ["\\.vultrobjects\\.com/"]
+    },
+    {
+      "name": "Scaleway",
+      "categories": ["iaas"],
+      "website": "https://www.scaleway.com",
+      "icon": "scaleway.svg",
+      "headers": {
+        "x-scw-": ""
+      },
+      "scripts": ["\\.s3\\.[a-z0-9-]+\\.scw\\.cloud/"],
+      "html": ["\\.scw\\.cloud/"]
+    },
+    {
+      "name": "UpCloud",
+      "categories": ["iaas"],
+      "website": "https://upcloud.com",
+      "icon": "upcloud.svg",
+      "headers": {
+        "x-upcloud-": ""
+      },
+      "scripts": ["\\.upcloudobjects\\.com/"]
+    },
+    {
+      "name": "Exoscale",
+      "categories": ["iaas"],
+      "website": "https://www.exoscale.com",
+      "icon": "exoscale.svg",
+      "headers": {
+        "x-exoscale-": ""
+      },
+      "scripts": ["\\.exo\\.io/"]
+    },
+    {
+      "name": "Backblaze B2",
+      "categories": ["iaas"],
+      "website": "https://www.backblaze.com/cloud-storage",
+      "icon": "backblaze.svg",
+      "headers": {
+        "x-bz-file-id": ""
+      },
+      "scripts": ["\\.backblazeb2\\.com/"],
+      "html": ["\\.backblazeb2\\.com/"]
+    },
+    {
+      "name": "Wasabi",
+      "categories": ["iaas"],
+      "website": "https://wasabi.com",
+      "icon": "wasabi.svg",
+      "scripts": ["\\.wasabisys\\.com/"],
+      "html": ["\\.wasabisys\\.com/"]
+    },
+    {
+      "name": "Huawei Cloud",
+      "categories": ["iaas"],
+      "website": "https://www.huaweicloud.com",
+      "icon": "huaweicloud.svg",
+      "headers": {
+        "x-obs-request-id": ""
+      },
+      "scripts": ["\\.myhuaweicloud\\.com/"]
+    },
+    {
+      "name": "Cloudflare R2",
+      "categories": ["iaas"],
+      "website": "https://www.cloudflare.com/developer-platform/r2/",
+      "icon": "cloudflare.svg",
+      "scripts": ["\\.r2\\.dev/"],
+      "html": ["\\.r2\\.dev/"],
+      "implies": ["Cloudflare"]
+    }
+  ]
+}

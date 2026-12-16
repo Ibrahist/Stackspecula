@@ -1,0 +1,180 @@
+{
+  "version": "1.0.0",
+  "category": "load-balancers",
+  "technologies": [
+    {
+      "name": "Cloudflare Load Balancing",
+      "categories": ["load-balancers"],
+      "website": "https://www.cloudflare.com/application-services/products/load-balancing/",
+      "icon": "cloudflare.svg",
+      "cookies": {
+        "__cflb": ""
+      },
+      "implies": ["Cloudflare"]
+    },
+    {
+      "name": "AWS Classic Load Balancer",
+      "categories": ["load-balancers"],
+      "website": "https://aws.amazon.com/elasticloadbalancing/classic-load-balancer/",
+      "icon": "aws.svg",
+      "cookies": {
+        "AWSELB": "",
+        "AWSELBCORS": ""
+      }
+    },
+    {
+      "name": "Azure Application Gateway",
+      "categories": ["load-balancers"],
+      "website": "https://azure.microsoft.com/products/application-gateway/",
+      "icon": "azure.svg",
+      "cookies": {
+        "ApplicationGatewayAffinity": "",
+        "ApplicationGatewayAffinityCORS": ""
+      }
+    },
+    {
+      "name": "Oracle Cloud Load Balancing",
+      "categories": ["load-balancers"],
+      "website": "https://www.oracle.com/cloud/networking/load-balancing/",
+      "icon": "oracle.svg",
+      "headers": {
+        "x-oracle-dms-ecid": "",
+        "x-oracle-dms-rid": ""
+      },
+      "cookies": {
+        "OCI-LB": ""
+      }
+    },
+    {
+      "name": "Alibaba Cloud SLB",
+      "categories": ["load-balancers"],
+      "website": "https://www.alibabacloud.com/product/server-load-balancer",
+      "icon": "alibabacloud.svg",
+      "headers": {
+        "server": ["^Tengine/Aserver"]
+      },
+      "cookies": {
+        "acw_tc": "\\;confidence:60"
+      }
+    },
+    {
+      "name": "DigitalOcean Load Balancer",
+      "categories": ["load-balancers"],
+      "website": "https://www.digitalocean.com/products/load-balancers",
+      "icon": "digitalocean.svg",
+      "headers": {
+        "x-do-app-origin": "",
+        "x-do-orig-status": ""
+      }
+    },
+    {
+      "name": "Kemp LoadMaster",
+      "categories": ["load-balancers"],
+      "website": "https://www.progress.com/loadmaster",
+      "icon": "kemp.svg",
+      "headers": {
+        "server": ["^Kemp\\b"]
+      },
+      "cookies": {
+        "KEMP_LB": ""
+      }
+    },
+    {
+      "name": "A10 Thunder ADC",
+      "categories": ["load-balancers"],
+      "website": "https://www.a10networks.com",
+      "icon": "a10.svg",
+      "headers": {
+        "server": ["^A10\\b"]
+      },
+      "cookies": {
+        "A10-": ""
+      }
+    },
+    {
+      "name": "Radware Alteon",
+      "categories": ["load-balancers"],
+      "website": "https://www.radware.com/products/alteon/",
+      "icon": "radware.svg",
+      "cookies": {
+        "rdw_": "",
+        "alteon": ""
+      }
+    },
+    {
+      "name": "Barracuda Load Balancer",
+      "categories": ["load-balancers"],
+      "website": "https://www.barracuda.com",
+      "icon": "barracuda.svg",
+      "cookies": {
+        "BNI__BARRACUDA_LB_COOKIE": "",
+        "barra_counter_session": ""
+      }
+    },
+    {
+      "name": "Avi Networks (NSX ALB)",
+      "categories": ["load-balancers"],
+      "website": "https://www.vmware.com",
+      "icon": "avi.svg",
+      "headers": {
+        "server": ["^Avi\\b"]
+      },
+      "cookies": {
+        "AVI_COOKIE": ""
+      }
+    },
+    {
+      "name": "MetalLB",
+      "categories": ["load-balancers"],
+      "website": "https://metallb.universe.tf",
+      "icon": "metallb.svg",
+      "headers": {
+        "x-metallb-": ""
+      }
+    },
+    {
+      "name": "Vultr Load Balancer",
+      "categories": ["load-balancers"],
+      "website": "https://www.vultr.com/products/load-balancers/",
+      "icon": "vultr.svg",
+      "headers": {
+        "x-vultr-lb": ""
+      }
+    },
+    {
+      "name": "OVHcloud Load Balancer",
+      "categories": ["load-balancers"],
+      "website": "https://www.ovhcloud.com/en/network/load-balancer/",
+      "icon": "ovh.svg",
+      "headers": {
+        "x-iplb-request-id": "",
+        "x-iplb-instance": ""
+      },
+      "cookies": {
+        "SERVERID-OVH": ""
+      }
+    },
+    {
+      "name": "Linode NodeBalancers",
+      "categories": ["load-balancers"],
+      "website": "https://www.linode.com/products/nodebalancers/",
+      "icon": "linode.svg",
+      "headers": {
+        "x-nodebalancer": ""
+      },
+      "cookies": {
+        "NB_SESSION": ""
+      }
+    },
+    {
+      "name": "IBM Cloud Load Balancer",
+      "categories": ["load-balancers"],
+      "website": "https://www.ibm.com/products/load-balancer",
+      "icon": "ibm.svg",
+      "headers": {
+        "x-ibm-lb": "",
+        "x-backside-transport": ""
+      }
+    }
+  ]
+}

@@ -40,6 +40,15 @@ export const FINGERPRINT_CATEGORIES = [
   'search-engines',
   'web-frameworks',
   'caching',
+  'development',
+  'personalization',
+  'ab-testing',
+  'mobile-frameworks',
+  'digital-asset-management',
+  'surveys',
+  'load-balancers',
+  'form-builders',
+  'iaas',
   'miscellaneous',
 ] as const
 

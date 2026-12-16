@@ -20,7 +20,7 @@
     },
     {
       "name": "Split.io",
-      "categories": ["feature-management"],
+      "categories": ["feature-management", "ab-testing"],
       "website": "https://www.split.io",
       "icon": "split.svg",
       "scripts": ["sdk\\.split\\.io/", "events\\.split\\.io/", "cdn\\.split\\.io/"],
@@ -30,7 +30,7 @@
     },
     {
       "name": "Statsig",
-      "categories": ["feature-management", "analytics"],
+      "categories": ["feature-management", "ab-testing", "analytics"],
       "website": "https://www.statsig.com",
       "icon": "statsig.svg",
       "scripts": [
@@ -56,7 +56,7 @@
     },
     {
       "name": "Optimizely",
-      "categories": ["feature-management", "analytics"],
+      "categories": ["feature-management", "ab-testing", "personalization", "analytics"],
       "website": "https://www.optimizely.com",
       "icon": "optimizely.svg",
       "scripts": ["cdn\\.optimizely\\.com/", "logx\\.optimizely\\.com/"],
@@ -89,7 +89,7 @@
     },
     {
       "name": "GrowthBook",
-      "categories": ["feature-management", "analytics"],
+      "categories": ["feature-management", "ab-testing", "analytics"],
       "website": "https://www.growthbook.io",
       "icon": "growthbook.svg",
       "scripts": ["cdn\\.growthbook\\.io/", "@growthbook/growthbook"],
@@ -99,7 +99,7 @@
     },
     {
       "name": "VWO",
-      "categories": ["feature-management", "analytics"],
+      "categories": ["feature-management", "ab-testing", "personalization", "analytics"],
       "website": "https://vwo.com",
       "icon": "vwo.svg",
       "scripts": ["dev\\.visualwebsiteoptimizer\\.com/"],
@@ -113,7 +113,7 @@
     },
     {
       "name": "AB Tasty",
-      "categories": ["feature-management", "analytics"],
+      "categories": ["feature-management", "ab-testing", "personalization", "analytics"],
       "website": "https://www.abtasty.com",
       "icon": "abtasty.svg",
       "scripts": ["try\\.abtasty\\.com/"],
@@ -126,7 +126,7 @@
     },
     {
       "name": "Kameleoon",
-      "categories": ["feature-management", "analytics"],
+      "categories": ["feature-management", "ab-testing", "personalization", "analytics"],
       "website": "https://www.kameleoon.com",
       "icon": "kameleoon.svg",
       "scripts": ["kameleoon\\.eu/", "kameleoon\\.io/"],
@@ -169,7 +169,7 @@
     },
     {
       "name": "Eppo",
-      "categories": ["feature-management", "analytics"],
+      "categories": ["feature-management", "ab-testing", "analytics"],
       "website": "https://www.geteppo.com",
       "icon": "eppo.svg",
       "scripts": ["fscdn\\.eppo\\.cloud/", "eppo\\.cloud/"],

@@ -1,0 +1,148 @@
+{
+  "version": "1.0.0",
+  "category": "form-builders",
+  "technologies": [
+    {
+      "name": "Typeform",
+      "categories": ["form-builders", "surveys"],
+      "website": "https://www.typeform.com",
+      "icon": "typeform.svg",
+      "scripts": ["embed\\.typeform\\.com/"],
+      "html": ["data-tf-live", "data-tf-widget"],
+      "js": {
+        "tf.createWidget": ""
+      }
+    },
+    {
+      "name": "Jotform",
+      "categories": ["form-builders"],
+      "website": "https://www.jotform.com",
+      "icon": "jotform.svg",
+      "scripts": ["cdn\\.jotfor\\.ms/", "form\\.jotform\\.com/"],
+      "html": ["jotform-form"],
+      "js": {
+        "JotForm": ""
+      }
+    },
+    {
+      "name": "Tally",
+      "categories": ["form-builders"],
+      "website": "https://tally.so",
+      "icon": "tally.svg",
+      "scripts": ["tally\\.so/widgets/embed\\.js"],
+      "html": ["data-tally-src"],
+      "js": {
+        "Tally": ""
+      }
+    },
+    {
+      "name": "Google Forms",
+      "categories": ["form-builders", "surveys"],
+      "website": "https://docs.google.com/forms",
+      "icon": "googleforms.svg",
+      "scripts": ["docs\\.google\\.com/forms/d/"],
+      "html": ["docs\\.google\\.com/forms/d/"]
+    },
+    {
+      "name": "Formstack",
+      "categories": ["form-builders"],
+      "website": "https://www.formstack.com",
+      "icon": "formstack.svg",
+      "scripts": ["\\.formstack\\.com/forms/js\\.php"],
+      "html": ["class=\"[^\"]*fsForm"]
+    },
+    {
+      "name": "Wufoo",
+      "categories": ["form-builders"],
+      "website": "https://www.wufoo.com",
+      "icon": "wufoo.svg",
+      "scripts": ["\\.wufoo\\.com/scripts/embed/form\\.js"],
+      "html": ["wufoo\\.com/forms/"],
+      "js": {
+        "WufooForm": ""
+      }
+    },
+    {
+      "name": "Cognito Forms",
+      "categories": ["form-builders"],
+      "website": "https://www.cognitoforms.com",
+      "icon": "cognitoforms.svg",
+      "scripts": ["www\\.cognitoforms\\.com/f/seamless\\.js", "services\\.cognitoforms\\.com/"],
+      "js": {
+        "Cognito": ""
+      }
+    },
+    {
+      "name": "Paperform",
+      "categories": ["form-builders"],
+      "website": "https://paperform.co",
+      "icon": "paperform.svg",
+      "scripts": ["paperform\\.co/__embed"],
+      "html": ["data-paperform-id"]
+    },
+    {
+      "name": "Formspree",
+      "categories": ["form-builders"],
+      "website": "https://formspree.io",
+      "icon": "formspree.svg",
+      "scripts": ["formspree\\.io/f/"],
+      "html": ["action=\"https://formspree\\.io/f/"]
+    },
+    {
+      "name": "Formsite",
+      "categories": ["form-builders"],
+      "website": "https://www.formsite.com",
+      "icon": "formsite.svg",
+      "scripts": ["fs\\d+\\.formsite\\.com/"],
+      "html": ["fs\\d+\\.formsite\\.com/"]
+    },
+    {
+      "name": "123FormBuilder",
+      "categories": ["form-builders"],
+      "website": "https://www.123formbuilder.com",
+      "icon": "123formbuilder.svg",
+      "scripts": ["123formbuilder\\.com/embed/"],
+      "html": ["123formbuilder\\.com/"]
+    },
+    {
+      "name": "Zoho Forms",
+      "categories": ["form-builders"],
+      "website": "https://www.zoho.com/forms/",
+      "icon": "zoho.svg",
+      "scripts": ["forms\\.zohopublic\\.com/"],
+      "html": ["forms\\.zohopublic\\.com/"]
+    },
+    {
+      "name": "Fillout",
+      "categories": ["form-builders"],
+      "website": "https://www.fillout.com",
+      "icon": "fillout.svg",
+      "scripts": ["server\\.fillout\\.com/embed/"],
+      "html": ["data-fillout-id"]
+    },
+    {
+      "name": "FormAssembly",
+      "categories": ["form-builders"],
+      "website": "https://www.formassembly.com",
+      "icon": "formassembly.svg",
+      "scripts": ["\\.tfaforms\\.net/"],
+      "html": ["class=\"[^\"]*wFormContainer"]
+    },
+    {
+      "name": "Airtable Forms",
+      "categories": ["form-builders"],
+      "website": "https://www.airtable.com",
+      "icon": "airtable.svg",
+      "scripts": ["airtable\\.com/embed/"],
+      "html": ["airtable\\.com/embed/shr"]
+    },
+    {
+      "name": "Basin",
+      "categories": ["form-builders"],
+      "website": "https://usebasin.com",
+      "icon": "basin.svg",
+      "scripts": ["js\\.usebasin\\.com/"],
+      "html": ["action=\"https://usebasin\\.com/f/"]
+    }
+  ]
+}
