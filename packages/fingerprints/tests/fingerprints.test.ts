@@ -18,7 +18,7 @@ describe('Fingerprint database validation', () => {
   })
 
   it('fails on duplicate names, invalid regex, or missing website', () => {
-    const tempDir = mkdtempSync(join(tmpdir(), 'webnaxx-fp-'))
+    const tempDir = mkdtempSync(join(tmpdir(), 'stackspecula-fp-'))
     try {
       writeFileSync(
         join(tempDir, 'cms.json'),
@@ -68,7 +68,7 @@ describe('Community fingerprint importer', () => {
   })
 
   it('converts and merges legacy format without duplicating existing entries', () => {
-    const tempDir = mkdtempSync(join(tmpdir(), 'webnaxx-import-'))
+    const tempDir = mkdtempSync(join(tmpdir(), 'stackspecula-import-'))
     try {
       writeFileSync(
         join(tempDir, 'cms.json'),

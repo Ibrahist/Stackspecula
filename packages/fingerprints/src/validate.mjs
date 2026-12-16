@@ -44,7 +44,7 @@ function toArray(value) {
 }
 
 /**
- * Extracts the regex portion and metadata tags from a Webnaxx/Wappalyzer pattern string.
+ * Extracts the regex portion and metadata tags from a Stackspecula/Wappalyzer pattern string.
  * Format: `regex\;confidence:80\;version:\1`
  */
 export function splitPatternMetadata(rawPattern) {

@@ -10,11 +10,11 @@ const steps = [
   ['format:check'],
   ['typecheck'],
   ['validate:fingerprints'],
-  ['--filter', '@webnaxx/extension', 'exec', 'nuxt', 'prepare'],
+  ['--filter', '@stackspecula/extension', 'exec', 'nuxt', 'prepare'],
   ['test:coverage'],
   [
     '--filter',
-    '@webnaxx/extension',
+    '@stackspecula/extension',
     'exec',
     'node',
     'scripts/build-extension.mjs',

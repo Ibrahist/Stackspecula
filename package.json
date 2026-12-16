@@ -1,5 +1,5 @@
 {
-  "name": "webnaxx",
+  "name": "stackspecula",
   "version": "0.2.0",
   "private": true,
   "description": "Free & open-source cross-browser website technology detector",
@@ -11,12 +11,12 @@
     "pnpm": ">=10.0.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @webnaxx/extension dev",
-    "build:chrome": "pnpm --filter @webnaxx/extension build:chrome",
-    "build:firefox": "pnpm --filter @webnaxx/extension build:firefox",
-    "build:edge": "pnpm --filter @webnaxx/extension build:edge",
+    "dev": "pnpm --filter @stackspecula/extension dev",
+    "build:chrome": "pnpm --filter @stackspecula/extension build:chrome",
+    "build:firefox": "pnpm --filter @stackspecula/extension build:firefox",
+    "build:edge": "pnpm --filter @stackspecula/extension build:edge",
     "build:all": "pnpm build:chrome && pnpm build:firefox && pnpm build:edge",
-    "zip": "pnpm --filter @webnaxx/extension zip",
+    "zip": "pnpm --filter @stackspecula/extension zip",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint .",
@@ -26,7 +26,7 @@
     "check:privacy": "node scripts/check-privacy.mjs",
     "check:budget": "node scripts/check-budget.mjs",
     "check:manifest": "node scripts/check-manifest.mjs",
-    "validate:fingerprints": "pnpm --filter @webnaxx/fingerprints validate",
+    "validate:fingerprints": "pnpm --filter @stackspecula/fingerprints validate",
     "ci:local": "node scripts/ci-local.mjs"
   },
   "devDependencies": {

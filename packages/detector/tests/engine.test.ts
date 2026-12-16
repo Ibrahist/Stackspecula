@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { describe, expect, it } from 'vitest'
 import { detectTechnologies } from '../src/index.js'
-import type { TechnologyFingerprint } from '@webnaxx/fingerprints'
+import type { TechnologyFingerprint } from '@stackspecula/fingerprints'
 
 describe('Detection engine', () => {
   it('detects WooCommerce + WordPress + PHP via HTML, meta, scripts, and transitive implies', () => {
@@ -353,7 +353,7 @@ describe('Detection engine', () => {
   it('matches prefixed headers, hostname URL patterns with paths, and resource requests accurately', () => {
     // Prefix headers (x-railway-, x-sg-, x-goog-) + trailing-$ URL patterns on paths
     const hostingRes = detectTechnologies({
-      url: 'https://webnaxx.netlify.app/docs/getting-started',
+      url: 'https://stackspecula.netlify.app/docs/getting-started',
       headers: {
         'x-railway-edge': 'railway/us-west1',
         'x-sg-cdn': '1',

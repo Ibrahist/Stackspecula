@@ -14,7 +14,7 @@ export const COMPATIBLE_LICENSES = new Set([
   'MPL-2.0',
 ])
 
-// Common legacy Wappalyzer numeric category mappings -> Webnaxx category IDs
+// Common legacy Wappalyzer numeric category mappings -> Stackspecula category IDs
 const WAPPALYZER_CATEGORY_MAP = {
   1: 'cms',
   6: 'miscellaneous',
@@ -78,7 +78,7 @@ function normalizePatternMap(map) {
 }
 
 /**
- * Converts a Wappalyzer-style technology object `{ cats, website, ... }` into a Webnaxx TechnologyFingerprint.
+ * Converts a Wappalyzer-style technology object `{ cats, website, ... }` into a Stackspecula TechnologyFingerprint.
  */
 export function convertLegacyEntry(name, raw, fallbackCategory = 'miscellaneous') {
   if (!raw || typeof raw !== 'object') return null

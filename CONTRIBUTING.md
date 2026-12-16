@@ -1,6 +1,6 @@
-# Contributing to Webnaxx
+# Contributing to Stackspecula
 
-Thank you for contributing to Webnaxx!
+Thank you for contributing to Stackspecula!
 
 ## Adding or Updating Fingerprints
 
@@ -43,7 +43,7 @@ Before reusing any external fingerprint list:
 2. Use the license-gated importer:
 
 ```bash
-pnpm --filter @webnaxx/fingerprints exec node scripts/import-fingerprints.mjs \
+pnpm --filter @stackspecula/fingerprints exec node scripts/import-fingerprints.mjs \
   --input path/to/source.json --license MIT --category cms --dry-run
 ```
 

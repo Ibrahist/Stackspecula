@@ -157,11 +157,12 @@ describe('background session persistence across service worker restarts', () => 
     // Cookie values must never be persisted to storage.session (names only)
     expect(JSON.stringify(state.storageSession)).not.toContain('secret123')
     expect(
-      (state.storageSession.webnaxx_tab_buffer_7 as { cookies?: Record<string, string> })?.cookies,
+      (state.storageSession.stackspecula_tab_buffer_7 as { cookies?: Record<string, string> })
+        ?.cookies,
     ).toEqual({ csrftoken: '' })
 
     const initialScan = (await state.onMessageListener!(
-      { type: 'WEBNAXX_SCAN_TAB', tabId: 7, force: true },
+      { type: 'STACKSPECULA_SCAN_TAB', tabId: 7, force: true },
       {},
     )) as { status: string; result?: { technologies: Array<{ name: string }> } }
 
@@ -179,9 +180,9 @@ describe('background session persistence across service worker restarts', () => 
 
     await import('../src/entrypoints/background.js')
 
-    // Cached result should still be retrievable via WEBNAXX_GET_TAB_RESULT
+    // Cached result should still be retrievable via STACKSPECULA_GET_TAB_RESULT
     const storedResult = (await state.onMessageListener!(
-      { type: 'WEBNAXX_GET_TAB_RESULT', tabId: 7 },
+      { type: 'STACKSPECULA_GET_TAB_RESULT', tabId: 7 },
       {},
     )) as { status: string; result?: { technologies: Array<{ name: string }> } }
     expect(storedResult.status).toBe('ok')
@@ -191,7 +192,7 @@ describe('background session persistence across service worker restarts', () => 
 
     // Force rescan without reloading the page (no new onHeadersReceived event)
     const rescan = (await state.onMessageListener!(
-      { type: 'WEBNAXX_SCAN_TAB', tabId: 7, force: true },
+      { type: 'STACKSPECULA_SCAN_TAB', tabId: 7, force: true },
       {},
     )) as { status: string; result?: { technologies: Array<{ name: string }> } }
 
@@ -238,7 +239,7 @@ describe('background session persistence across service worker restarts', () => 
     })
 
     const scan = (await state.onMessageListener!(
-      { type: 'WEBNAXX_SCAN_TAB', tabId: 7, force: true },
+      { type: 'STACKSPECULA_SCAN_TAB', tabId: 7, force: true },
       {},
     )) as { status: string; result?: { technologies: Array<{ name: string }> } }
 

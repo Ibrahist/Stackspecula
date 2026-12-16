@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import type { CategoryId } from '@webnaxx/fingerprints'
+import type { CategoryId } from '@stackspecula/fingerprints'
 import { computed } from 'vue'
 import { getTechnologyReactIcon } from '~/src/utils/icons'
 

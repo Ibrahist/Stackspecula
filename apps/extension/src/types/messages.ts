@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: MIT
-import type { CategoryId, ScanResult, ScanSignals, TechnologyFingerprint } from '@webnaxx/detector'
+import type {
+  CategoryId,
+  ScanResult,
+  ScanSignals,
+  TechnologyFingerprint,
+} from '@stackspecula/detector'
 
 export type ThemeMode = 'light' | 'dark'
 
@@ -13,14 +18,14 @@ export interface ExtensionSettings {
 }
 
 export interface MainWorldGlobalsMessage {
-  source: 'webnaxx-injected'
+  source: 'stackspecula-injected'
   type: 'GLOBALS_RESULT'
   nonce: string
   globals: Record<string, string | number | boolean | null>
 }
 
 export interface MainWorldSpaNavMessage {
-  source: 'webnaxx-injected'
+  source: 'stackspecula-injected'
   type: 'SPA_NAV'
   url: string
 }
@@ -33,18 +38,18 @@ export interface DomRuleQuery {
 }
 
 export type ExtensionMessage =
-  | { type: 'WEBNAXX_PING' }
-  | { type: 'WEBNAXX_SCAN_TAB'; tabId: number; force?: boolean }
-  | { type: 'WEBNAXX_GET_TAB_RESULT'; tabId: number }
+  | { type: 'STACKSPECULA_PING' }
+  | { type: 'STACKSPECULA_SCAN_TAB'; tabId: number; force?: boolean }
+  | { type: 'STACKSPECULA_GET_TAB_RESULT'; tabId: number }
   | {
-      type: 'WEBNAXX_COLLECT_SIGNALS'
+      type: 'STACKSPECULA_COLLECT_SIGNALS'
       jsPaths?: string[]
       domSelectors?: string[]
       domRules?: Record<string, DomRuleQuery>
     }
-  | { type: 'WEBNAXX_SPA_CHANGED'; url: string }
-  | { type: 'WEBNAXX_GET_SETTINGS' }
-  | { type: 'WEBNAXX_SET_SETTINGS'; patch: Partial<ExtensionSettings> }
+  | { type: 'STACKSPECULA_SPA_CHANGED'; url: string }
+  | { type: 'STACKSPECULA_GET_SETTINGS' }
+  | { type: 'STACKSPECULA_SET_SETTINGS'; patch: Partial<ExtensionSettings> }
 
 export interface TabNetworkBuffer {
   url: string

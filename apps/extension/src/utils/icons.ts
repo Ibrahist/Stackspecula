@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { CategoryId } from '@webnaxx/fingerprints'
+import type { CategoryId } from '@stackspecula/fingerprints'
 import type { ReactIconName } from './reactIconsData.js'
 
 export interface TechnologyReactIcon {

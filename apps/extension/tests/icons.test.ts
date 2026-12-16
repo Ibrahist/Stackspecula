@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { CATEGORY_FINGERPRINT_FILES, FINGERPRINT_CATEGORIES } from '@webnaxx/fingerprints'
+import { CATEGORY_FINGERPRINT_FILES, FINGERPRINT_CATEGORIES } from '@stackspecula/fingerprints'
 import { describe, expect, it } from 'vitest'
 import {
   getCategoryIconClass,

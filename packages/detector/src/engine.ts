@@ -6,7 +6,7 @@ import {
   type DomRule,
   type PatternOrArray,
   type TechnologyFingerprint,
-} from '@webnaxx/fingerprints'
+} from '@stackspecula/fingerprints'
 import { clusterColors } from './colors.js'
 import { analyzeFonts } from './fonts.js'
 import { matchPattern, parsePattern } from './patterns.js'

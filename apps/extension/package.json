@@ -1,5 +1,5 @@
 {
-  "name": "@webnaxx/extension",
+  "name": "@stackspecula/extension",
   "version": "0.2.0",
   "private": true,
   "license": "MIT",
@@ -15,8 +15,8 @@
     "icons:generate": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
-    "@webnaxx/detector": "workspace:*",
-    "@webnaxx/fingerprints": "workspace:*",
+    "@stackspecula/detector": "workspace:*",
+    "@stackspecula/fingerprints": "workspace:*",
     "bootstrap-icons": "^1.13.2",
     "pinia": "^2.3.1",
     "webextension-polyfill": "^0.12.0"

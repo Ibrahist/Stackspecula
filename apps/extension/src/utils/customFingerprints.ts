@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-import type { CategoryId, DomRule, TechnologyFingerprint } from '@webnaxx/fingerprints'
-import { FINGERPRINT_CATEGORIES } from '@webnaxx/fingerprints'
+import type { CategoryId, DomRule, TechnologyFingerprint } from '@stackspecula/fingerprints'
+import { FINGERPRINT_CATEGORIES } from '@stackspecula/fingerprints'
 
 const VALID_CATEGORIES = new Set<string>(FINGERPRINT_CATEGORIES)
 

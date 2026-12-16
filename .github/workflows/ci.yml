@@ -65,7 +65,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @webnaxx/extension exec nuxt prepare
+      - run: pnpm --filter @stackspecula/extension exec nuxt prepare
       - run: pnpm test:coverage
       - uses: actions/upload-artifact@v4
         if: always()
@@ -101,11 +101,11 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @webnaxx/extension exec node scripts/build-extension.mjs --target=${{ matrix.target }} --zip
+      - run: pnpm --filter @stackspecula/extension exec node scripts/build-extension.mjs --target=${{ matrix.target }} --zip
       - run: pnpm check:manifest
       - run: pnpm check:budget
       - run: pnpm check:privacy
       - uses: actions/upload-artifact@v4
         with:
-          name: webnaxx-${{ matrix.target }}
-          path: dist/zips/webnaxx-${{ matrix.target }}-*.zip
+          name: stackspecula-${{ matrix.target }}
+          path: dist/zips/stackspecula-${{ matrix.target }}-*.zip

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { getFingerprints } from '@webnaxx/fingerprints'
+import { getFingerprints } from '@stackspecula/fingerprints'
 import { describe, expect, it } from 'vitest'
 import { parseCustomFingerprintsJson } from '../src/utils/customFingerprints.js'
 

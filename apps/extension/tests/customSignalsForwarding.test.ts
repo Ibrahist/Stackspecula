@@ -72,12 +72,12 @@ describe('background custom fingerprint query forwarding', () => {
     state.executeScript.mockClear()
   })
 
-  it('sends custom jsPaths and domSelectors in WEBNAXX_COLLECT_SIGNALS and matches custom js fingerprints', async () => {
+  it('sends custom jsPaths and domSelectors in STACKSPECULA_COLLECT_SIGNALS and matches custom js fingerprints', async () => {
     expect(state.onMessageListener).toBeTypeOf('function')
 
     await state.onMessageListener!(
       {
-        type: 'WEBNAXX_SET_SETTINGS',
+        type: 'STACKSPECULA_SET_SETTINGS',
         patch: {
           customFingerprints: [
             {
@@ -119,7 +119,7 @@ describe('background custom fingerprint query forwarding', () => {
     )
 
     const payload = (await state.onMessageListener!(
-      { type: 'WEBNAXX_SCAN_TAB', tabId: 42, force: true },
+      { type: 'STACKSPECULA_SCAN_TAB', tabId: 42, force: true },
       {},
     )) as { status: string; result?: { technologies: Array<{ name: string; version?: string }> } }
 
@@ -129,7 +129,7 @@ describe('background custom fingerprint query forwarding', () => {
       jsPaths?: string[]
       domSelectors?: string[]
     }
-    expect(sentMsg.type).toBe('WEBNAXX_COLLECT_SIGNALS')
+    expect(sentMsg.type).toBe('STACKSPECULA_COLLECT_SIGNALS')
     expect(sentMsg.jsPaths).toContain('MyCustomGlobal.version')
 
     expect(payload.status).toBe('ok')
@@ -141,7 +141,7 @@ describe('background custom fingerprint query forwarding', () => {
   it('forwards custom domRules and collects custom DOM attributes and properties', async () => {
     await state.onMessageListener!(
       {
-        type: 'WEBNAXX_SET_SETTINGS',
+        type: 'STACKSPECULA_SET_SETTINGS',
         patch: {
           customFingerprints: [
             {
@@ -187,7 +187,7 @@ describe('background custom fingerprint query forwarding', () => {
     })
 
     const payload = (await state.onMessageListener!(
-      { type: 'WEBNAXX_SCAN_TAB', tabId: 43, force: true },
+      { type: 'STACKSPECULA_SCAN_TAB', tabId: 43, force: true },
       {},
     )) as { status: string; result?: { technologies: Array<{ name: string; version?: string }> } }
 

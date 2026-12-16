@@ -12,7 +12,7 @@
       <div class="flex items-center gap-2.5 min-w-0">
         <img
           src="/icons/logo.svg"
-          alt="Webnaxx logo"
+          alt="Stackspecula logo"
           width="28"
           height="28"
           class="w-7 h-7 shrink-0"
@@ -20,7 +20,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm font-bold tracking-tight leading-none text-wnx-text">
-              Webnaxx
+              Stackspecula
             </span>
             <span
               class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-wnx-accent text-wnx-black font-mono-version"
@@ -651,8 +651,8 @@
 </template>
 
 <script setup lang="ts">
-import type { DetectedTechnology } from '@webnaxx/detector'
-import { FINGERPRINT_CATEGORIES, type CategoryId } from '@webnaxx/fingerprints'
+import type { DetectedTechnology } from '@stackspecula/detector'
+import { FINGERPRINT_CATEGORIES, type CategoryId } from '@stackspecula/fingerprints'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
@@ -858,7 +858,7 @@ function downloadExport(format: 'json' | 'csv' | 'md') {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `webnaxx-${host}.${format}`
+  link.download = `stackspecula-${host}.${format}`
   document.body.appendChild(link)
   link.click()
   link.remove()

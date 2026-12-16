@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MIT
 
 interface ReadGlobalsRequest {
-  source: 'webnaxx-content'
+  source: 'stackspecula-content'
   type: 'READ_GLOBALS'
   nonce: string
   paths: string[]
 }
 
 interface MainWorldWindow extends Window {
-  __webnaxxMainInjected?: boolean
+  __stackspeculaMainInjected?: boolean
 }
 
 function readPropertyPath(
@@ -53,19 +53,19 @@ export function collectGlobalsFromWindow(
 
 function bootstrapMainWorld(): void {
   const win = window as MainWorldWindow
-  if (win.__webnaxxMainInjected) return
-  win.__webnaxxMainInjected = true
+  if (win.__stackspeculaMainInjected) return
+  win.__stackspeculaMainInjected = true
 
   window.addEventListener('message', (event: MessageEvent<unknown>) => {
     if (event.source !== window) return
     const data = event.data as Partial<ReadGlobalsRequest> | null
-    if (!data || data.source !== 'webnaxx-content' || data.type !== 'READ_GLOBALS') return
+    if (!data || data.source !== 'stackspecula-content' || data.type !== 'READ_GLOBALS') return
     if (typeof data.nonce !== 'string' || !Array.isArray(data.paths)) return
 
     const globals = collectGlobalsFromWindow(window, data.paths)
     window.postMessage(
       {
-        source: 'webnaxx-injected',
+        source: 'stackspecula-injected',
         type: 'GLOBALS_RESULT',
         nonce: data.nonce,
         globals,
@@ -82,7 +82,7 @@ function bootstrapMainWorld(): void {
     lastUrl = currentUrl
     window.postMessage(
       {
-        source: 'webnaxx-injected',
+        source: 'stackspecula-injected',
         type: 'SPA_NAV',
         url: currentUrl,
       },

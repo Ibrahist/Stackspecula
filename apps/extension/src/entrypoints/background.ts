@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { detectTechnologies, type ScanResult } from '@webnaxx/detector'
+import { detectTechnologies, type ScanResult } from '@stackspecula/detector'
 import browser from 'webextension-polyfill'
 import { runOptInDeepProbes } from '../probes.js'
 import type {
@@ -19,9 +19,9 @@ import {
 } from '../utils/signals.js'
 
 const MAX_BUFFERED_URLS = 400
-const SETTINGS_KEY = 'webnaxx_settings'
-const TAB_BUFFER_PREFIX = 'webnaxx_tab_buffer_'
-const TAB_RESULT_PREFIX = 'webnaxx_tab_result_'
+const SETTINGS_KEY = 'stackspecula_settings'
+const TAB_BUFFER_PREFIX = 'stackspecula_tab_buffer_'
+const TAB_RESULT_PREFIX = 'stackspecula_tab_result_'
 const AUTO_SCAN_CACHE_TTL_MS = 30_000
 const WEB_ORIGINS = ['http://*/*', 'https://*/*']
 
@@ -216,7 +216,7 @@ async function saveSettings(patch: Partial<ExtensionSettings>): Promise<Extensio
   }
   await browser.storage.local.set({
     [SETTINGS_KEY]: cachedSettings,
-    webnaxx_theme: nextTheme,
+    stackspecula_theme: nextTheme,
   })
   return cachedSettings
 }
@@ -395,8 +395,8 @@ async function updateBadge(tabId: number, count: number | null): Promise<void> {
     if (actionWithExtras.setTitle) {
       const title =
         count === null
-          ? 'Webnaxx'
-          : `Webnaxx — ${count} ${count === 1 ? 'technology' : 'technologies'} detected`
+          ? 'Stackspecula'
+          : `Stackspecula — ${count} ${count === 1 ? 'technology' : 'technologies'} detected`
       await actionWithExtras.setTitle({ tabId, title })
     }
   } catch {
@@ -462,7 +462,7 @@ async function runTabScan(tabId: number, force = false): Promise<TabScanPayload>
     )
     await injectScriptsIntoTab(tabId)
     const contentSignals = (await browser.tabs.sendMessage(tabId, {
-      type: 'WEBNAXX_COLLECT_SIGNALS',
+      type: 'STACKSPECULA_COLLECT_SIGNALS',
       jsPaths,
       domSelectors,
       domRules,
@@ -640,16 +640,16 @@ browser.runtime.onMessage.addListener((message: unknown, sender): Promise<unknow
   const msg = message as ExtensionMessage
 
   switch (msg.type) {
-    case 'WEBNAXX_PING':
+    case 'STACKSPECULA_PING':
       return Promise.resolve({
         ok: true,
         version: browser.runtime.getManifest().version,
       })
 
-    case 'WEBNAXX_SCAN_TAB':
+    case 'STACKSPECULA_SCAN_TAB':
       return scanTab(msg.tabId, Boolean(msg.force))
 
-    case 'WEBNAXX_GET_TAB_RESULT':
+    case 'STACKSPECULA_GET_TAB_RESULT':
       return (async () => {
         const result = await loadTabResult(msg.tabId)
         return {
@@ -658,7 +658,7 @@ browser.runtime.onMessage.addListener((message: unknown, sender): Promise<unknow
         } satisfies TabScanPayload
       })()
 
-    case 'WEBNAXX_SPA_CHANGED': {
+    case 'STACKSPECULA_SPA_CHANGED': {
       const tabId = sender.tab?.id
       if (tabId === undefined) return Promise.resolve({ ok: false })
       return (async () => {
@@ -668,10 +668,10 @@ browser.runtime.onMessage.addListener((message: unknown, sender): Promise<unknow
       })()
     }
 
-    case 'WEBNAXX_GET_SETTINGS':
+    case 'STACKSPECULA_GET_SETTINGS':
       return loadSettings()
 
-    case 'WEBNAXX_SET_SETTINGS':
+    case 'STACKSPECULA_SET_SETTINGS':
       return saveSettings(msg.patch)
 
     default:

@@ -10,7 +10,7 @@
       <NuxtLink to="/" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
         <img
           src="/icons/logo.svg"
-          alt="Webnaxx logo"
+          alt="Stackspecula logo"
           width="34"
           height="34"
           class="w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-200 group-hover:scale-105"
@@ -19,7 +19,7 @@
           <span
             class="text-base sm:text-lg font-bold tracking-tight leading-none text-wnx-text group-hover:text-wnx-primary transition-colors"
           >
-            Webnaxx
+            Stackspecula
           </span>
           <span
             class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-wnx-accent text-wnx-black font-mono-version"
@@ -52,10 +52,10 @@
 
       <div class="flex items-center gap-2 shrink-0">
         <a
-          href="https://github.com/Ibrahist/Webnaxx"
+          href="https://github.com/Ibrahist/Stackspecula"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Webnaxx GitHub repository"
+          aria-label="Stackspecula GitHub repository"
           class="px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-bold bg-wnx-surface hover:bg-white border border-wnx-border hover:border-wnx-primary text-wnx-text shadow-wnx-sm transition-all inline-flex items-center gap-1.5"
         >
           <ReactIcon name="SiGithub" class="w-4 h-4" />

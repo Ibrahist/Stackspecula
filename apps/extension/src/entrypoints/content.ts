@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { ColorSample, DomObservation, FontFaceInfo, FontSample } from '@webnaxx/detector'
+import type { ColorSample, DomObservation, FontFaceInfo, FontSample } from '@stackspecula/detector'
 import browser from 'webextension-polyfill'
 import type {
   ContentCollectResponse,
@@ -23,7 +23,7 @@ function parseDocumentCookies(cookieString: string): Record<string, string> {
 }
 
 interface ContentWindow extends Window {
-  __webnaxxContentLoaded?: boolean
+  __stackspeculaContentLoaded?: boolean
 }
 
 const MAX_HTML_HEAD_CHARS = 240_000
@@ -308,11 +308,11 @@ function collectVisualSamples(): { fontSamples: FontSample[]; colorSamples: Colo
 }
 
 function injectMainWorldFallback(onLoaded: () => void): void {
-  if (document.querySelector('script[data-webnaxx-injected="1"]')) return
+  if (document.querySelector('script[data-stackspecula-injected="1"]')) return
   try {
     const script = document.createElement('script')
     script.src = browser.runtime.getURL('scripts/injected.js')
-    script.dataset.webnaxxInjected = '1'
+    script.dataset.stackspeculaInjected = '1'
     script.onload = () => {
       script.remove()
       onLoaded()
@@ -343,7 +343,7 @@ function queryMainWorldGlobals(
       const data = event.data as Partial<MainWorldMessage> | null
       if (
         !data ||
-        data.source !== 'webnaxx-injected' ||
+        data.source !== 'stackspecula-injected' ||
         data.type !== 'GLOBALS_RESULT' ||
         data.nonce !== nonce
       ) {
@@ -360,7 +360,7 @@ function queryMainWorldGlobals(
       if (settled) return
       window.postMessage(
         {
-          source: 'webnaxx-content',
+          source: 'stackspecula-content',
           type: 'READ_GLOBALS',
           nonce,
           paths,
@@ -482,7 +482,7 @@ function setupSpaObservers(): void {
     }
     debounceTimer = window.setTimeout(() => {
       void browser.runtime.sendMessage({
-        type: 'WEBNAXX_SPA_CHANGED',
+        type: 'STACKSPECULA_SPA_CHANGED',
         url: nextUrl,
       } satisfies ExtensionMessage)
     }, SPA_DEBOUNCE_MS)
@@ -491,7 +491,7 @@ function setupSpaObservers(): void {
   window.addEventListener('message', (event: MessageEvent<unknown>) => {
     if (event.source !== window) return
     const data = event.data as Partial<MainWorldMessage> | null
-    if (data?.source === 'webnaxx-injected' && data.type === 'SPA_NAV' && data.url) {
+    if (data?.source === 'stackspecula-injected' && data.type === 'SPA_NAV' && data.url) {
       scheduleSpaNotify(data.url)
     }
   })
@@ -508,8 +508,8 @@ function setupSpaObservers(): void {
 
 function bootstrapContentScript(): void {
   const win = window as ContentWindow
-  if (win.__webnaxxContentLoaded) return
-  win.__webnaxxContentLoaded = true
+  if (win.__stackspeculaContentLoaded) return
+  win.__stackspeculaContentLoaded = true
 
   setupSpaObservers()
 
@@ -518,9 +518,9 @@ function bootstrapContentScript(): void {
       typeof message === 'object' &&
       message !== null &&
       'type' in message &&
-      (message as ExtensionMessage).type === 'WEBNAXX_COLLECT_SIGNALS'
+      (message as ExtensionMessage).type === 'STACKSPECULA_COLLECT_SIGNALS'
     ) {
-      const msg = message as Extract<ExtensionMessage, { type: 'WEBNAXX_COLLECT_SIGNALS' }>
+      const msg = message as Extract<ExtensionMessage, { type: 'STACKSPECULA_COLLECT_SIGNALS' }>
       return collectPageSignals({
         jsPaths: msg.jsPaths,
         domSelectors: msg.domSelectors,

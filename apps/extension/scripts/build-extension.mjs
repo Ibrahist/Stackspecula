@@ -84,7 +84,7 @@ async function buildExtensionScripts(outScriptsDir) {
         minify: 'esbuild',
         lib: {
           entry: item.entry,
-          name: `Webnaxx_${item.name}`,
+          name: `Stackspecula_${item.name}`,
           formats: ['iife'],
           fileName: () => `${item.name}.js`,
         },
@@ -217,7 +217,7 @@ async function main() {
     console.log(`Built ${target} extension at ${targetDir}`)
 
     if (shouldZip) {
-      const zipPath = resolve(repoRoot, 'dist/zips', `webnaxx-${target}-v${pkg.version}.zip`)
+      const zipPath = resolve(repoRoot, 'dist/zips', `stackspecula-${target}-v${pkg.version}.zip`)
       await createZipArchive(targetDir, zipPath)
     }
   }

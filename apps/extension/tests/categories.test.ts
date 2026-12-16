@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { FINGERPRINT_CATEGORIES, type CategoryId } from '@webnaxx/fingerprints'
+import { FINGERPRINT_CATEGORIES, type CategoryId } from '@stackspecula/fingerprints'
 import { describe, expect, it } from 'vitest'
 import { translateKey } from '../src/i18n/translate.js'
 import { sortCategoriesForDisplay } from '../src/utils/categories.js'

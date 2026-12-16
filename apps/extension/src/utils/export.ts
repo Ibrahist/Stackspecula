@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { ScanResult } from '@webnaxx/detector'
+import type { ScanResult } from '@stackspecula/detector'
 
 export function sanitizeWebsiteUrl(raw: string): string {
   try {
@@ -52,7 +52,7 @@ export function formatAsCsv(result: ScanResult): string {
 
 export function formatAsMarkdown(result: ScanResult): string {
   const lines: string[] = [
-    `# Webnaxx Scan Report`,
+    `# Stackspecula Scan Report`,
     '',
     `- **URL:** ${result.url}`,
     `- **Title:** ${result.title || 'Untitled'}`,
@@ -106,7 +106,7 @@ export function formatShareableSummary(result: ScanResult): string {
     .slice(0, 5)
     .join(', ')
 
-  const parts = [`Webnaxx Stack Scan — ${result.url}`]
+  const parts = [`Stackspecula Stack Scan — ${result.url}`]
   parts.push(`Technologies (${result.technologies.length}): ${topTechs || 'None detected'}`)
   if (topFonts) parts.push(`Fonts: ${topFonts}`)
   if (topColors) parts.push(`Colors: ${topColors}`)

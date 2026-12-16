@@ -1,5 +1,5 @@
 {
-  "name": "@webnaxx/detector",
+  "name": "@stackspecula/detector",
   "version": "0.2.0",
   "private": true,
   "license": "MIT",
@@ -10,7 +10,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@webnaxx/fingerprints": "workspace:*"
+    "@stackspecula/fingerprints": "workspace:*"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

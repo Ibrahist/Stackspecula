@@ -202,10 +202,10 @@ importers:
 
   apps/extension:
     dependencies:
-      '@webnaxx/detector':
+      '@stackspecula/detector':
         specifier: workspace:*
         version: link:../../packages/detector
-      '@webnaxx/fingerprints':
+      '@stackspecula/fingerprints':
         specifier: workspace:*
         version: link:../../packages/fingerprints
       bootstrap-icons:
@@ -269,7 +269,7 @@ importers:
 
   packages/detector:
     dependencies:
-      '@webnaxx/fingerprints':
+      '@stackspecula/fingerprints':
         specifier: workspace:*
         version: link:../fingerprints
     devDependencies:

@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Webnaxx is licensed under the MIT License (see `LICENSE`). It bundles or depends on the following third-party components:
+Stackspecula is licensed under the MIT License (see `LICENSE`). It bundles or depends on the following third-party components:
 
 ## Quicksand Font (`@fontsource/quicksand`)
 
