@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { ColorSample, DomObservation, FontFaceInfo, FontSample } from '@stackspecula/detector'
+import type { ColorSample, DomObservation, FontFaceInfo, FontSample } from '@revert247/detector'
 import browser from 'webextension-polyfill'
 import type {
   ContentCollectResponse,
@@ -23,14 +23,14 @@ function parseDocumentCookies(cookieString: string): Record<string, string> {
 }
 
 interface ContentWindow extends Window {
-  __stackspeculaContentLoaded?: boolean
+  __revert247ContentLoaded?: boolean
 }
 
 const MAX_HTML_HEAD_CHARS = 240_000
 const MAX_HTML_TAIL_CHARS = 80_000
-const MAX_INLINE_SCRIPT_CHARS = 48_000
-const MAX_CSS_CHARS = 150_000
-const MAX_RESOURCE_URLS = 600
+const MAX_INLINE_SCRIPT_CHARS = 56_000
+const MAX_CSS_CHARS = 180_000
+const MAX_RESOURCE_URLS = 800
 const MAX_DOM_MATCHES_PER_RULE = 20
 const MAX_SAMPLED_ELEMENTS = 250
 const MAIN_WORLD_TIMEOUT_MS = 400
@@ -103,7 +103,7 @@ function collectCssSignals(): string[] {
     try {
       const rules = sheet.cssRules
       if (!rules) continue
-      const limit = Math.min(rules.length, 150)
+      const limit = Math.min(rules.length, 200)
       for (let i = 0; i < limit; i += 1) {
         const ruleText = rules[i]?.cssText
         if (ruleText) pushChunk(ruleText)
@@ -337,11 +337,11 @@ function collectVisualSamples(): { fontSamples: FontSample[]; colorSamples: Colo
 }
 
 function injectMainWorldFallback(onLoaded: () => void): void {
-  if (document.querySelector('script[data-stackspecula-injected="1"]')) return
+  if (document.querySelector('script[data-revert247-injected="1"]')) return
   try {
     const script = document.createElement('script')
     script.src = browser.runtime.getURL('scripts/injected.js')
-    script.dataset.stackspeculaInjected = '1'
+    script.dataset.revert247Injected = '1'
     script.onload = () => {
       script.remove()
       onLoaded()
@@ -372,7 +372,7 @@ function queryMainWorldGlobals(
       const data = event.data as Partial<MainWorldMessage> | null
       if (
         !data ||
-        data.source !== 'stackspecula-injected' ||
+        data.source !== 'revert247-injected' ||
         data.type !== 'GLOBALS_RESULT' ||
         data.nonce !== nonce
       ) {
@@ -389,7 +389,7 @@ function queryMainWorldGlobals(
       if (settled) return
       window.postMessage(
         {
-          source: 'stackspecula-content',
+          source: 'revert247-content',
           type: 'READ_GLOBALS',
           nonce,
           paths,
@@ -431,30 +431,68 @@ export async function collectPageSignals(queryLists?: {
       )
 
       const requests = new Set<string>()
+      const resolveHttpUrl = (raw: string | null | undefined): string | null => {
+        if (!raw) return null
+        const trimmed = raw.trim()
+        if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) return null
+        if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed
+        if (trimmed.startsWith('//')) return `${window.location.protocol}${trimmed}`
+        if (trimmed.startsWith('/')) {
+          try {
+            return new URL(trimmed, window.location.href).href
+          } catch {
+            return null
+          }
+        }
+        return null
+      }
+
       const addRequest = (url: string | null | undefined) => {
-        if (!url || requests.size >= MAX_RESOURCE_URLS) return
-        if (url.startsWith('http://') || url.startsWith('https://')) {
-          requests.add(url)
+        if (requests.size >= MAX_RESOURCE_URLS) return
+        const resolved = resolveHttpUrl(url)
+        if (resolved) {
+          requests.add(resolved)
         }
       }
 
-      for (const iframe of Array.from(document.querySelectorAll('iframe[src]'))) {
-        addRequest((iframe as HTMLIFrameElement).src)
+      const addSrcsetUrls = (srcset: string | null | undefined) => {
+        if (!srcset || requests.size >= MAX_RESOURCE_URLS) return
+        for (const candidate of srcset.split(',')) {
+          const urlToken = candidate.trim().split(/\s+/)[0]
+          if (urlToken) addRequest(urlToken)
+          if (requests.size >= MAX_RESOURCE_URLS) break
+        }
+      }
+
+      for (const iframe of Array.from(
+        document.querySelectorAll('iframe[src], iframe[data-src], embed[src], object[data]'),
+      )) {
+        addRequest(
+          iframe.getAttribute('src') ??
+            iframe.getAttribute('data-src') ??
+            iframe.getAttribute('data'),
+        )
       }
 
       for (const link of Array.from(
         document.querySelectorAll(
-          'link[rel="preconnect"][href], link[rel="dns-prefetch"][href], link[rel="preload"][href], link[rel="modulepreload"][href], link[rel*="icon"][href]',
+          'link[rel="preconnect"][href], link[rel="dns-prefetch"][href], link[rel="preload"][href], link[rel="modulepreload"][href], link[rel*="icon"][href], link[rel="manifest"][href]',
         ),
       )) {
         addRequest((link as HTMLLinkElement).href)
       }
 
       for (const media of Array.from(
-        document.querySelectorAll('video[src], video source[src], audio source[src], img[src]'),
+        document.querySelectorAll(
+          'video[src], video[poster], video source[src], audio source[src], img[src], img[data-src], img[srcset], img[data-srcset], source[srcset]',
+        ),
       )) {
-        const src = (media as HTMLImageElement | HTMLSourceElement | HTMLVideoElement).src
-        addRequest(src)
+        const el = media as HTMLImageElement | HTMLSourceElement | HTMLVideoElement
+        if ('src' in el && el.src) addRequest(el.src)
+        addRequest(media.getAttribute('data-src'))
+        addRequest(media.getAttribute('poster'))
+        addSrcsetUrls(media.getAttribute('srcset'))
+        addSrcsetUrls(media.getAttribute('data-srcset'))
       }
 
       for (const form of Array.from(document.querySelectorAll('form[action]'))) {
@@ -491,16 +529,41 @@ export async function collectPageSignals(queryLists?: {
       if (rawHtml.length > MAX_HTML_HEAD_CHARS + MAX_HTML_TAIL_CHARS) {
         let inlineChars = 0
         const inlineSnippets: string[] = []
-        for (const scriptEl of Array.from(document.querySelectorAll('script:not([src])'))) {
+        if (document.body) {
+          const bodyAttrs = Array.from(document.body.attributes)
+            .slice(0, 12)
+            .map((a) => `${a.name}="${a.value.slice(0, 200)}"`)
+            .join(' ')
+          if (bodyAttrs) {
+            inlineSnippets.push(`<body ${bodyAttrs}>`)
+          }
+        }
+        const inlineScripts = Array.from(document.querySelectorAll('script:not([src])'))
+        // Prioritize scripts with explicit id/class/JSON-LD signatures before generic inline blocks
+        inlineScripts.sort((a, b) => {
+          const scoreA = a.id || a.className || a.getAttribute('type')?.includes('json') ? 0 : 1
+          const scoreB = b.id || b.className || b.getAttribute('type')?.includes('json') ? 0 : 1
+          return scoreA - scoreB
+        })
+        for (const scriptEl of inlineScripts) {
           if (inlineChars >= MAX_INLINE_SCRIPT_CHARS) break
           const content = scriptEl.textContent?.trim() ?? ''
           if (!content) continue
+          const idAttr = scriptEl.id ? ` id="${scriptEl.id}"` : ''
+          const classAttr = scriptEl.className ? ` class="${String(scriptEl.className)}"` : ''
           const slice = content.slice(0, Math.min(4000, MAX_INLINE_SCRIPT_CHARS - inlineChars))
-          inlineSnippets.push(`<script>${slice}</script>`)
+          inlineSnippets.push(`<script${idAttr}${classAttr}>${slice}</script>`)
           inlineChars += slice.length
         }
         if (inlineSnippets.length > 0) {
           html = `${html}\n${inlineSnippets.join('\n')}`
+        }
+      }
+
+      const fontFaces = collectFontFaceInfo()
+      for (const face of fontFaces) {
+        for (const srcUrl of face.srcUrls) {
+          addRequest(srcUrl)
         }
       }
 
@@ -519,7 +582,7 @@ export async function collectPageSignals(queryLists?: {
         js: jsGlobals,
         css: collectCssSignals(),
         fontSamples,
-        fontFaces: collectFontFaceInfo(),
+        fontFaces,
         colorSamples,
       })
     })
@@ -538,7 +601,7 @@ function setupSpaObservers(): void {
     }
     debounceTimer = window.setTimeout(() => {
       void browser.runtime.sendMessage({
-        type: 'STACKSPECULA_SPA_CHANGED',
+        type: 'REVERT247_SPA_CHANGED',
         url: nextUrl,
       } satisfies ExtensionMessage)
     }, SPA_DEBOUNCE_MS)
@@ -547,7 +610,7 @@ function setupSpaObservers(): void {
   window.addEventListener('message', (event: MessageEvent<unknown>) => {
     if (event.source !== window) return
     const data = event.data as Partial<MainWorldMessage> | null
-    if (data?.source === 'stackspecula-injected' && data.type === 'SPA_NAV' && data.url) {
+    if (data?.source === 'revert247-injected' && data.type === 'SPA_NAV' && data.url) {
       scheduleSpaNotify(data.url)
     }
   })
@@ -564,8 +627,8 @@ function setupSpaObservers(): void {
 
 function bootstrapContentScript(): void {
   const win = window as ContentWindow
-  if (win.__stackspeculaContentLoaded) return
-  win.__stackspeculaContentLoaded = true
+  if (win.__revert247ContentLoaded) return
+  win.__revert247ContentLoaded = true
 
   setupSpaObservers()
 
@@ -574,9 +637,9 @@ function bootstrapContentScript(): void {
       typeof message === 'object' &&
       message !== null &&
       'type' in message &&
-      (message as ExtensionMessage).type === 'STACKSPECULA_COLLECT_SIGNALS'
+      (message as ExtensionMessage).type === 'REVERT247_COLLECT_SIGNALS'
     ) {
-      const msg = message as Extract<ExtensionMessage, { type: 'STACKSPECULA_COLLECT_SIGNALS' }>
+      const msg = message as Extract<ExtensionMessage, { type: 'REVERT247_COLLECT_SIGNALS' }>
       return collectPageSignals({
         jsPaths: msg.jsPaths,
         domSelectors: msg.domSelectors,

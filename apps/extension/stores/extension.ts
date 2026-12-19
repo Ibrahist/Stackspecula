@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-import { detectTechnologies, type ScanResult } from '@stackspecula/detector'
-import { FINGERPRINT_CATEGORIES } from '@stackspecula/fingerprints'
+import { detectTechnologies, type ScanResult } from '@revert247/detector'
+import { FINGERPRINT_CATEGORIES } from '@revert247/fingerprints'
 import { defineStore } from 'pinia'
 import type {
   ExtensionMessage,
@@ -25,7 +25,7 @@ export interface ActiveTabSummary {
   rawMessage?: string
 }
 
-const SETTINGS_KEY = 'stackspecula_settings'
+const SETTINGS_KEY = 'revert247_settings'
 
 async function getBrowserApi() {
   try {
@@ -72,7 +72,7 @@ export const useExtensionStore = defineStore('extension', {
       if (api?.runtime?.sendMessage) {
         try {
           const loaded = (await api.runtime.sendMessage({
-            type: 'STACKSPECULA_GET_SETTINGS',
+            type: 'REVERT247_GET_SETTINGS',
           } satisfies ExtensionMessage)) as ExtensionSettings | undefined
           if (loaded && typeof loaded === 'object') {
             const mode: ThemeMode = loaded.theme === 'dark' ? 'dark' : 'light'
@@ -156,7 +156,7 @@ export const useExtensionStore = defineStore('extension', {
       if (api?.runtime?.sendMessage) {
         try {
           const saved = (await api.runtime.sendMessage({
-            type: 'STACKSPECULA_SET_SETTINGS',
+            type: 'REVERT247_SET_SETTINGS',
             patch: plainPatch,
           } satisfies ExtensionMessage)) as ExtensionSettings | undefined
           if (saved && typeof saved === 'object') {
@@ -173,7 +173,7 @@ export const useExtensionStore = defineStore('extension', {
       if (api?.storage?.local) {
         await api.storage.local.set({
           [SETTINGS_KEY]: JSON.parse(JSON.stringify(this.settings)),
-          stackspecula_theme: this.theme,
+          revert247_theme: this.theme,
         })
       }
     },
@@ -249,7 +249,7 @@ export const useExtensionStore = defineStore('extension', {
 
       try {
         const response = (await api.runtime.sendMessage({
-          type: 'STACKSPECULA_PING',
+          type: 'REVERT247_PING',
         } satisfies ExtensionMessage)) as { ok?: boolean } | undefined
         this.pingOk = Boolean(response?.ok)
       } catch {
@@ -267,7 +267,7 @@ export const useExtensionStore = defineStore('extension', {
       this.scanning = true
       try {
         const payload = (await api.runtime.sendMessage({
-          type: 'STACKSPECULA_SCAN_TAB',
+          type: 'REVERT247_SCAN_TAB',
           tabId: this.activeTab.tabId,
           force,
         } satisfies ExtensionMessage)) as TabScanPayload | undefined
@@ -310,8 +310,8 @@ export const useExtensionStore = defineStore('extension', {
     loadDemoScan() {
       this.scanResult = detectTechnologies(
         {
-          url: 'https://demo.stackspecula.org',
-          title: 'Stackspecula Interactive Demo Stack',
+          url: 'https://demo.revert247.org',
+          title: 'Revert247 Interactive Demo Stack',
           headers: {
             server: 'cloudflare',
             'cf-ray': 'demo-ray-id',
@@ -322,7 +322,7 @@ export const useExtensionStore = defineStore('extension', {
           },
           html: '<div id="__nuxt"></div>',
           scripts: [
-            'https://demo.stackspecula.org/_nuxt/entry.js',
+            'https://demo.revert247.org/_nuxt/entry.js',
             'https://www.googletagmanager.com/gtag/js?id=G-DEMO',
           ],
           css: ['--tw-border-spacing-x: 0;--tw-ring-offset-shadow: 0 0 #0000;'],

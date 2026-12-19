@@ -10,11 +10,11 @@ const steps = [
   ['format:check'],
   ['typecheck'],
   ['validate:fingerprints'],
-  ['--filter', '@stackspecula/extension', 'exec', 'nuxt', 'prepare'],
+  ['--filter', '@revert247/extension', 'exec', 'nuxt', 'prepare'],
   ['test:coverage'],
   [
     '--filter',
-    '@stackspecula/extension',
+    '@revert247/extension',
     'exec',
     'node',
     'scripts/build-extension.mjs',

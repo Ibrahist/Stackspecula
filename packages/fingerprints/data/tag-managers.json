@@ -8,6 +8,9 @@
       "website": "https://tealium.com",
       "icon": "tealium.svg",
       "scripts": ["tags\\.tiqcdn\\.com/utag/"],
+      "cookies": {
+        "utag_main": ""
+      },
       "js": {
         "utag.link": "",
         "utag_data": ""
@@ -19,6 +22,10 @@
       "website": "https://business.adobe.com/products/experience-platform/launch.html",
       "icon": "adobe-launch.svg",
       "scripts": ["assets\\.adobedtm\\.com/"],
+      "cookies": {
+        "AMCV_": "",
+        "s_ecid": ""
+      },
       "js": {
         "_satellite.track": ""
       }
@@ -50,7 +57,8 @@
       "icon": "commandersact.svg",
       "scripts": ["cdn\\.tagcommander\\.com/"],
       "js": {
-        "tC": ""
+        "tC.privacy": "",
+        "tc_vars": ""
       }
     },
     {
@@ -69,6 +77,10 @@
       "website": "https://www.rudderstack.com",
       "icon": "rudderstack.svg",
       "scripts": ["cdn\\.rudderlabs\\.com/"],
+      "cookies": {
+        "rl_anonymous_id": "",
+        "rl_user_id": ""
+      },
       "js": {
         "rudderanalytics": ""
       }
@@ -79,6 +91,10 @@
       "website": "https://snowplow.io",
       "icon": "snowplow.svg",
       "scripts": ["/(?:snowplow|sp-[\\d.]+)\\.js", "cdn\\.jsdelivr\\.net/npm/@snowplow/"],
+      "cookies": {
+        "_sp_id.": "",
+        "_sp_ses.": ""
+      },
       "js": {
         "snowplow": ""
       }

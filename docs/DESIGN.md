@@ -1,10 +1,10 @@
-# Stackspecula Design System
+# Revert247 Design System
 
-> **Note:** This document defines the **Stackspecula extension UI brand palette** and typography. It is separate from the _Primary Colors_ detection feature, which inspects the color palette of scanned websites.
+> **Note:** This document defines the **Revert247 extension UI brand palette** and typography. It is separate from the _Primary Colors_ detection feature, which inspects the color palette of scanned websites.
 
 ## Brand Identity
 
-Stackspecula pairs soft, friendly rounded geometry with high-contrast black, blue, and yellow surfaces to feel approachable yet technical.
+Revert247 pairs soft, friendly rounded geometry with high-contrast black, blue, and yellow surfaces to feel approachable yet technical.
 
 ### Typography
 

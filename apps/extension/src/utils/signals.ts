@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MIT
-import type { ScanSignals, TechnologyFingerprint } from '@stackspecula/detector'
-import { FINGERPRINT_CATEGORIES, getFingerprints } from '@stackspecula/fingerprints'
+import type { ScanSignals, TechnologyFingerprint } from '@revert247/detector'
+import { FINGERPRINT_CATEGORIES, getFingerprints } from '@revert247/fingerprints'
 import type { DomRuleQuery, ExtensionSettings, TabNetworkBuffer } from '../types/messages.js'
 
 export const DEFAULT_SETTINGS: ExtensionSettings = {
   theme: 'light',
   enabledCategories: [...FINGERPRINT_CATEGORIES],
+  knownCategories: [...FINGERPRINT_CATEGORIES],
   ignoredHosts: [],
   enableDeepProbes: false,
   autoRescanSpa: true,

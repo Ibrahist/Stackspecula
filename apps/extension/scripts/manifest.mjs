@@ -8,7 +8,7 @@
 export function createManifest(target, version) {
   const base = {
     manifest_version: 3,
-    name: 'Stackspecula',
+    name: 'Revert247',
     version,
     description:
       'Free & open-source web technology profiler that reveals what software and tools power a website.',
@@ -19,7 +19,7 @@ export function createManifest(target, version) {
       128: 'icons/icon-128.png',
     },
     action: {
-      default_title: 'Stackspecula',
+      default_title: 'Revert247',
       default_popup: 'index.html',
       default_icon: {
         16: 'icons/icon-16.png',
@@ -53,7 +53,7 @@ export function createManifest(target, version) {
       },
       browser_specific_settings: {
         gecko: {
-          id: 'stackspecula@stackspecula.org',
+          id: 'revert247@revert247.org',
           strict_min_version: '140.0',
           data_collection_permissions: {
             required: ['none'],

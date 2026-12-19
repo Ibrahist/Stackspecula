@@ -13,7 +13,8 @@
       "html": ["/wp-content/", "/wp-includes/"],
       "scripts": ["/wp-content/", "/wp-includes/"],
       "headers": {
-        "x-pingback": ["xmlrpc\\.php"]
+        "x-pingback": ["xmlrpc\\.php"],
+        "link": ["api\\.w\\.org"]
       },
       "cookies": {
         "wordpress_logged_in_": "",
@@ -34,11 +35,13 @@
       "icon": "shopify.svg",
       "headers": {
         "x-shopid": "",
-        "x-shopify-stage": ""
+        "x-shopify-stage": "",
+        "x-shopify-": ""
       },
       "cookies": {
         "_shopify_s": "",
-        "_shopify_y": ""
+        "_shopify_y": "",
+        "_shopify_": ""
       },
       "html": ["cdn\\.shopify\\.com/"],
       "scripts": ["cdn\\.shopify\\.com/", "monorail-edge\\.shopifysvc\\.com/", "shop\\.app/"],
@@ -61,6 +64,7 @@
       },
       "headers": {
         "x-drupal-cache": "",
+        "x-drupal-": "",
         "x-generator": ["^Drupal\\s*([\\d.]+)?\\;version:\\1"]
       },
       "js": {
@@ -79,7 +83,8 @@
         "generator": ["^Wix\\.com Website Builder"]
       },
       "headers": {
-        "x-wix-request-id": ""
+        "x-wix-request-id": "",
+        "x-wix-": ""
       },
       "scripts": ["static\\.parastorage\\.com/", "static\\.wixstatic\\.com/"],
       "html": ["wix-warmup-data", "data-mesh-id="]
@@ -93,6 +98,11 @@
         "generator": ["^Webflow"]
       },
       "html": ["data-wf-domain=", "data-wf-page=", "data-wf-site="],
+      "dom": {
+        "html[data-wf-site]": {
+          "exists": ""
+        }
+      },
       "scripts": [
         "website-files\\.com/",
         "webflow\\.[a-z0-9]+\\.js",
@@ -108,7 +118,8 @@
         "generator": ["^Ghost\\s+([\\d.]+)\\;version:\\1"]
       },
       "headers": {
-        "x-ghost-cache-status": ""
+        "x-ghost-cache-status": "",
+        "x-ghost-": ""
       },
       "implies": ["Node.js"],
       "scripts": ["/public/cards\\.min\\.js", "/public/member-attribution\\.min\\.js"],
@@ -130,6 +141,9 @@
       "categories": ["cms"],
       "website": "https://www.squarespace.com",
       "icon": "squarespace.svg",
+      "headers": {
+        "server": ["^Squarespace$"]
+      },
       "html": ["<!-- This is Squarespace\\. -->", "static1\\.squarespace\\.com/"],
       "js": {
         "Static.SQUARESPACE_CONTEXT": ""
@@ -144,8 +158,12 @@
       "categories": ["cms", "ecommerce"],
       "website": "https://business.adobe.com/products/magento/magento-commerce.html",
       "icon": "magento.svg",
+      "headers": {
+        "x-magento-": ""
+      },
       "cookies": {
-        "mage-cache-sessid": ""
+        "mage-cache-sessid": "",
+        "mage-": ""
       },
       "html": ["text/x-magento-init", "/static/version\\d+/"],
       "scripts": ["mage/cookies"],
@@ -158,6 +176,10 @@
       "icon": "woocommerce.svg",
       "meta": {
         "generator": ["^WooCommerce\\s+([\\d.]+)\\;version:\\1"]
+      },
+      "cookies": {
+        "woocommerce_": "",
+        "wp_woocommerce_session_": ""
       },
       "html": ["class=\"[^\"]*woocommerce-page", "/plugins/woocommerce/"],
       "scripts": ["/woocommerce(?:\\.min)?\\.js"],

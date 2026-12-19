@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { describe, expect, it } from 'vitest'
 import { detectTechnologies } from '../src/index.js'
-import type { TechnologyFingerprint } from '@stackspecula/fingerprints'
+import type { TechnologyFingerprint } from '@revert247/fingerprints'
 
 describe('Detection engine', () => {
   it('detects WooCommerce + WordPress + PHP via HTML, meta, scripts, and transitive implies', () => {
@@ -353,7 +353,7 @@ describe('Detection engine', () => {
   it('matches prefixed headers, hostname URL patterns with paths, and resource requests accurately', () => {
     // Prefix headers (x-railway-, x-sg-, x-goog-) + trailing-$ URL patterns on paths
     const hostingRes = detectTechnologies({
-      url: 'https://stackspecula.netlify.app/docs/getting-started',
+      url: 'https://revert247.netlify.app/docs/getting-started',
       headers: {
         'x-railway-edge': 'railway/us-west1',
         'x-sg-cdn': '1',
@@ -487,5 +487,77 @@ describe('Detection engine', () => {
     )
     expect(extendedRes.grouped['form-builders'].map((t) => t.name)).toContain('Typeform')
     expect(extendedRes.grouped.iaas.map((t) => t.name)).toContain('Amazon Web Services')
+
+    // Geolocation & Maps categories
+    const geoMapsRes = detectTechnologies({
+      url: 'https://maps.example.com/',
+      scripts: [
+        'https://js.maxmind.com/js/apis/geoip2/v2.1/geoip2.js',
+        'https://maps.googleapis.com/maps/api/js?key=DEMO',
+        'https://api.mapbox.com/mapbox-gl-js/v3.7.0/mapbox-gl.js',
+      ],
+      js: {
+        geoip2: true,
+        'google.maps.Map': true,
+        'mapboxgl.Map': true,
+      },
+    })
+    expect(geoMapsRes.grouped.geolocation.map((t) => t.name)).toContain('MaxMind')
+    expect(geoMapsRes.grouped.maps.map((t) => t.name)).toContain('Google Maps')
+    expect(geoMapsRes.grouped.maps.map((t) => t.name)).toContain('Mapbox')
+    expect(geoMapsRes.technologies.find((t) => t.name === 'Mapbox')?.version).toBe('3.7.0')
+  })
+
+  it('supports wildcard/dotted cookie prefix matching, Link header WordPress detection, and prevents prose false positives', () => {
+    const detected = detectTechnologies({
+      url: 'https://enterprise.example.com/',
+      headers: {
+        link: '<https://enterprise.example.com/wp-json/>; rel="https://api.w.org/"',
+        'x-nextjs-cache': 'HIT',
+      },
+      cookies: {
+        BIGipServerpool_web_prod: '',
+        '_pk_id.1.abcd': '',
+        '_hp2_id.98765': '',
+        __stripe_mid: '',
+        _fbp: '',
+        _uetvid: '',
+      },
+      js: {
+        'webpackChunk*': true,
+        '__sveltekit_*': true,
+      },
+    })
+    const names = detected.technologies.map((t) => t.name)
+    expect(names).toContain('WordPress')
+    expect(names).toContain('Next.js')
+    expect(names).toContain('F5 BIG-IP')
+    expect(names).toContain('Matomo')
+    expect(names).toContain('Heap')
+    expect(names).toContain('Stripe')
+    expect(names).toContain('Meta Pixel')
+    expect(names).toContain('Microsoft Advertising')
+    expect(names).toContain('Webpack')
+    expect(names).toContain('SvelteKit')
+
+    // Prose mentioning tool names or generic session-/short globals must NOT trigger false positives
+    const proseOnly = detectTechnologies({
+      url: 'https://blog.example.com/article',
+      html: '<article><p>Comparing eleventy, meilisearch, nitropack, mantisbt, and struts2 in modern stacks.</p></article>',
+      cookies: { 'session-id': '' },
+      js: { si: true, bc: true, Wt: true, tC: true, hj: true },
+    })
+    const proseNames = proseOnly.technologies.map((t) => t.name)
+    expect(proseNames).not.toContain('Eleventy')
+    expect(proseNames).not.toContain('Meilisearch')
+    expect(proseNames).not.toContain('NitroPack')
+    expect(proseNames).not.toContain('MantisBT')
+    expect(proseNames).not.toContain('Apache Struts')
+    expect(proseNames).not.toContain('Shopware')
+    expect(proseNames).not.toContain('Vercel Speed Insights')
+    expect(proseNames).not.toContain('Brightcove')
+    expect(proseNames).not.toContain('Wt')
+    expect(proseNames).not.toContain('Commanders Act')
+    expect(proseNames).not.toContain('Hotjar')
   })
 })

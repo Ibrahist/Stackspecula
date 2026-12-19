@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { ScanSignals } from '@stackspecula/detector'
+import type { ScanSignals } from '@revert247/detector'
 
 const PROBE_COOLDOWN_MS = 5 * 60 * 1000
 const PROBE_TIMEOUT_MS = 2500

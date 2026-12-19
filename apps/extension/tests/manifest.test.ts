@@ -29,7 +29,7 @@ describe('MV3 manifest generator', () => {
     if (!('browser_specific_settings' in manifest)) {
       throw new Error('Expected browser_specific_settings on Firefox manifest')
     }
-    expect(manifest.browser_specific_settings.gecko.id).toBe('stackspecula@stackspecula.org')
+    expect(manifest.browser_specific_settings.gecko.id).toBe('revert247@revert247.org')
     expect(manifest.browser_specific_settings.gecko.strict_min_version).toBe('140.0')
     expect(manifest.browser_specific_settings.gecko.data_collection_permissions).toEqual({
       required: ['none'],

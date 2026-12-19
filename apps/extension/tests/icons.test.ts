@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { CATEGORY_FINGERPRINT_FILES, FINGERPRINT_CATEGORIES } from '@stackspecula/fingerprints'
+import { CATEGORY_FINGERPRINT_FILES, FINGERPRINT_CATEGORIES } from '@revert247/fingerprints'
 import { describe, expect, it } from 'vitest'
 import {
   getCategoryIconClass,
@@ -9,8 +9,8 @@ import {
 import { REACT_ICONS } from '../src/utils/reactIconsData.js'
 
 describe('React Icons mapping', () => {
-  it('provides a valid react-icons definition for all 49 detection categories', () => {
-    expect(FINGERPRINT_CATEGORIES.length).toBe(49)
+  it('provides a valid react-icons definition for all 51 detection categories', () => {
+    expect(FINGERPRINT_CATEGORIES.length).toBe(51)
     for (const cat of FINGERPRINT_CATEGORIES) {
       const iconName = getCategoryReactIcon(cat)
       const def = REACT_ICONS[iconName]
@@ -108,11 +108,14 @@ describe('React Icons mapping', () => {
     expect(getTechnologyReactIcon('Typeform', ['form-builders']).icon).toBe('SiTypeform')
     expect(getTechnologyReactIcon('SurveyMonkey', ['surveys']).icon).toBe('SiSurveymonkey')
     expect(getTechnologyReactIcon('Amazon Web Services', ['iaas']).icon).toBe('FaAws')
+    expect(getTechnologyReactIcon('Google Maps', ['maps']).icon).toBe('SiGooglemaps')
+    expect(getTechnologyReactIcon('Leaflet', ['maps']).icon).toBe('SiLeaflet')
+    expect(getTechnologyReactIcon('MaxMind', ['geolocation']).icon).toBe('LuLocateFixed')
     expect(getTechnologyReactIcon('UnknownCustomHost', ['hosting']).icon).toBe('LuHardDrive')
     expect(getTechnologyReactIcon('UnknownCustomTool', ['cdn']).icon).toBe('LuGlobe')
   })
 
-  it('resolves every technology across all 49 fingerprint files to a valid non-empty SVG', () => {
+  it('resolves every technology across all 51 fingerprint files to a valid non-empty SVG', () => {
     for (const file of CATEGORY_FINGERPRINT_FILES) {
       for (const tech of file.technologies) {
         const spec = getTechnologyReactIcon(tech.name, tech.categories)

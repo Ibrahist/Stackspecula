@@ -39,6 +39,9 @@
         "static\\.klaviyo\\.com/",
         "a\\.klaviyo\\.com/"
       ],
+      "cookies": {
+        "__kla_id": ""
+      },
       "js": {
         "klaviyo": ""
       }
@@ -82,6 +85,9 @@
       "website": "https://www.salesforce.com/products/marketing-cloud/marketing-automation/",
       "icon": "pardot.svg",
       "scripts": ["pi\\.pardot\\.com/pd\\.js"],
+      "cookies": {
+        "pardot": ""
+      },
       "js": {
         "piAId": ""
       }
@@ -92,6 +98,10 @@
       "website": "https://www.intercom.com",
       "icon": "intercom.svg",
       "scripts": ["widget\\.intercom\\.io/widget/"],
+      "cookies": {
+        "intercom-id-": "",
+        "intercom-session-": ""
+      },
       "js": {
         "Intercom": ""
       }
@@ -102,6 +112,9 @@
       "website": "https://www.salesloft.com/platform/drift",
       "icon": "drift.svg",
       "scripts": ["js\\.driftt\\.com/include/"],
+      "cookies": {
+        "driftt_aid": ""
+      },
       "js": {
         "drift.load": ""
       }
@@ -112,6 +125,9 @@
       "website": "https://crisp.chat",
       "icon": "crisp.svg",
       "scripts": ["client\\.crisp\\.chat/l\\.js"],
+      "cookies": {
+        "crisp-client": ""
+      },
       "js": {
         "$crisp": ""
       }
@@ -122,8 +138,12 @@
       "website": "https://www.zendesk.com",
       "icon": "zendesk.svg",
       "scripts": ["static\\.zdassets\\.com/ekr/snippet\\.js"],
+      "cookies": {
+        "__zlcmid": ""
+      },
       "js": {
-        "zE": ""
+        "zE": "\\;confidence:50",
+        "zESettings": ""
       }
     },
     {
@@ -160,6 +180,9 @@
       "website": "https://www.braze.com",
       "icon": "braze.svg",
       "scripts": ["js\\.appboycdn\\.com/", "sdk\\.iad-.*\\.braze\\.com/"],
+      "cookies": {
+        "ab.storage.": ""
+      },
       "js": {
         "braze.initialize": "",
         "appboy": ""

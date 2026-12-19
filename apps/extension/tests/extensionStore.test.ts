@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { TechnologyFingerprint } from '@stackspecula/fingerprints'
+import type { TechnologyFingerprint } from '@revert247/fingerprints'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -20,7 +20,7 @@ vi.mock('webextension-polyfill', () => ({
             type?: string
             patch?: Record<string, unknown>
           }
-          if (cloned.type === 'STACKSPECULA_SET_SETTINGS' && cloned.patch) {
+          if (cloned.type === 'REVERT247_SET_SETTINGS' && cloned.patch) {
             state.backgroundSettings = {
               ...(state.backgroundSettings ?? {}),
               ...cloned.patch,

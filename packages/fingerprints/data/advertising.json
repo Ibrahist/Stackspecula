@@ -13,7 +13,8 @@
         "googleads\\.g\\.doubleclick\\.net/"
       ],
       "cookies": {
-        "_gcl_au": ""
+        "_gcl_au": "",
+        "_gcl_aw": ""
       },
       "html": ["gtag\\(['\"](?:config|event)['\"],\\s*['\"]AW-"]
     },
@@ -28,7 +29,8 @@
         "facebook\\.com/tr\\?"
       ],
       "cookies": {
-        "_fbp": ""
+        "_fbp": "",
+        "_fbc": ""
       },
       "js": {
         "fbq": ""
@@ -78,6 +80,9 @@
         "snap\\.licdn\\.com/li\\.lms-analytics/",
         "px\\.ads\\.linkedin\\.com/collect"
       ],
+      "cookies": {
+        "li_fat_id": ""
+      },
       "js": {
         "_linkedin_data_partner_ids": ""
       }
@@ -98,6 +103,9 @@
       "website": "https://ads.pinterest.com",
       "icon": "pinterest-ads.svg",
       "scripts": ["s\\.pinimg\\.com/ct/core\\.js", "ct\\.pinterest\\.com/v3/"],
+      "cookies": {
+        "_pin_unauth": ""
+      },
       "js": {
         "pintrk": ""
       }
@@ -108,6 +116,9 @@
       "website": "https://forbusiness.snapchat.com",
       "icon": "snapchat-ads.svg",
       "scripts": ["sc-static\\.net/scevent\\.min\\.js"],
+      "cookies": {
+        "_scid": ""
+      },
       "js": {
         "snaptr": ""
       }
@@ -118,6 +129,9 @@
       "website": "https://www.redditforbusiness.com",
       "icon": "reddit-ads.svg",
       "scripts": ["redditstatic\\.com/ads/pixel\\.js"],
+      "cookies": {
+        "_rdt_uuid": ""
+      },
       "js": {
         "rdt": ""
       }
@@ -128,6 +142,9 @@
       "website": "https://www.criteo.com",
       "icon": "criteo.svg",
       "scripts": ["static\\.criteo\\.net/js/ld/ld\\.js"],
+      "cookies": {
+        "cto_bundle": ""
+      },
       "js": {
         "criteo_q": ""
       }
@@ -158,6 +175,10 @@
       "website": "https://ads.microsoft.com",
       "icon": "bing-ads.svg",
       "scripts": ["bat\\.bing\\.com/bat\\.js"],
+      "cookies": {
+        "_uetvid": "",
+        "_uetsid": ""
+      },
       "js": {
         "uetq": ""
       }
@@ -188,6 +209,9 @@
       "website": "https://www.adroll.com",
       "icon": "adroll.svg",
       "scripts": ["s\\.adroll\\.com/j/roundtrip\\.js"],
+      "cookies": {
+        "__adroll_fpc": ""
+      },
       "js": {
         "adroll_adv_id": ""
       }

@@ -19,7 +19,7 @@
       "headers": {
         "x-nitro-cache": ""
       },
-      "html": ["nitropack", "nitro-telemetry"]
+      "html": ["nitro-lazy", "data-nitro-", "nitro-telemetry"]
     },
     {
       "name": "WP Rocket",

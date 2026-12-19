@@ -6,7 +6,7 @@ import {
   type DomRule,
   type PatternOrArray,
   type TechnologyFingerprint,
-} from '@stackspecula/fingerprints'
+} from '@revert247/fingerprints'
 import { clusterColors } from './colors.js'
 import { analyzeFonts } from './fonts.js'
 import { matchPattern, parsePattern } from './patterns.js'
@@ -152,20 +152,28 @@ function evaluateMapPatterns(
     const lowerKey = rawKey.toLowerCase()
     let values = observed.get(lowerKey)
 
-    if (
-      !values &&
-      (allowPrefixKeyMatch
-        ? lowerKey.endsWith('-') || lowerKey.endsWith('_')
-        : lowerKey.endsWith('-'))
-    ) {
-      const collected: string[] = []
-      for (const [obsKey, obsValues] of observed.entries()) {
-        if (obsKey.startsWith(lowerKey)) {
-          collected.push(...obsValues)
+    if (!values) {
+      const isWildcardPrefix = lowerKey.endsWith('*') && lowerKey.length > 1
+      const prefix = isWildcardPrefix
+        ? lowerKey.slice(0, -1)
+        : allowPrefixKeyMatch
+          ? lowerKey.endsWith('-') || lowerKey.endsWith('_') || lowerKey.endsWith('.')
+            ? lowerKey
+            : null
+          : lowerKey.endsWith('-')
+            ? lowerKey
+            : null
+
+      if (prefix) {
+        const collected: string[] = []
+        for (const [obsKey, obsValues] of observed.entries()) {
+          if (obsKey.startsWith(prefix)) {
+            collected.push(...obsValues)
+          }
         }
-      }
-      if (collected.length > 0) {
-        values = collected
+        if (collected.length > 0) {
+          values = collected
+        }
       }
     }
 

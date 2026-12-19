@@ -32,7 +32,7 @@
           </h1>
 
           <p class="text-sm sm:text-base lg:text-lg text-wnx-muted mt-5 leading-relaxed max-w-2xl">
-            Stackspecula is a privacy-first Manifest V3 extension for
+            Revert247 is a privacy-first Manifest V3 extension for
             <strong class="text-wnx-text font-bold">Chrome, Brave, Edge, and Firefox</strong>.
             Inspect frameworks, CMS platforms, HTTP headers, typography provenance, and perceptual
             CIELAB color palettes entirely on your device — never sending visited URLs anywhere.
@@ -738,7 +738,7 @@
               Auditable, least-privilege browser access
             </h2>
             <p class="text-sm text-wnx-muted mt-3 leading-relaxed">
-              Stackspecula bundles all fonts, icons, and fingerprint databases directly inside the
+              Revert247 bundles all fonts, icons, and fingerprint databases directly inside the
               package and makes zero network calls by default. Optional same-origin deep probes
               (<code class="font-mono-version text-wnx-text">/robots.txt</code> and
               <code class="font-mono-version text-wnx-text">/wp-json</code> with
@@ -813,19 +813,19 @@
             <p class="text-sm text-wnx-muted mt-1.5 max-w-2xl">
               Visit the GitHub
               <a
-                href="https://github.com/Ibrahist/Stackspecula/releases/latest"
+                href="https://github.com/Ibrahist/Revert247/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="font-bold text-wnx-primary hover:underline"
               >
                 Latest Release
               </a>
-              page of the Stackspecula repository, download the archive for your browser, extract
-              it, and load it using the steps below.
+              page of the Revert247 repository, download the archive for your browser, extract it,
+              and load it using the steps below.
             </p>
           </div>
           <a
-            href="https://github.com/Ibrahist/Stackspecula/releases/latest"
+            href="https://github.com/Ibrahist/Revert247/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
             class="px-5 py-2.5 rounded-full text-xs font-bold bg-wnx-primary hover:bg-wnx-primary-hover text-white shadow-wnx-sm transition-colors inline-flex items-center gap-2 self-start md:self-auto shrink-0"
@@ -855,7 +855,7 @@
                 </div>
               </div>
               <a
-                href="https://github.com/Ibrahist/Stackspecula/releases/latest"
+                href="https://github.com/Ibrahist/Revert247/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
@@ -868,14 +868,14 @@
             <div
               class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
             >
-              stackspecula-chrome-*.zip
+              revert247-chrome-*.zip
             </div>
 
             <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
               <li>
                 Go to the
                 <a
-                  href="https://github.com/Ibrahist/Stackspecula/releases/latest"
+                  href="https://github.com/Ibrahist/Revert247/releases/latest"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="font-bold text-wnx-primary hover:underline"
@@ -883,7 +883,7 @@
                   GitHub Latest Release
                 </a>
                 page, download
-                <code class="font-mono-version text-wnx-text">stackspecula-chrome-*.zip</code>, and
+                <code class="font-mono-version text-wnx-text">revert247-chrome-*.zip</code>, and
                 extract it.
               </li>
               <li>
@@ -895,8 +895,7 @@
               </li>
               <li>
                 Click <strong class="text-wnx-text">Load unpacked</strong>, select the extracted
-                folder, and pin <strong class="text-wnx-text">Stackspecula</strong> from the
-                toolbar.
+                folder, and pin <strong class="text-wnx-text">Revert247</strong> from the toolbar.
               </li>
             </ol>
           </div>
@@ -920,7 +919,7 @@
                 </div>
               </div>
               <a
-                href="https://github.com/Ibrahist/Stackspecula/releases/latest"
+                href="https://github.com/Ibrahist/Revert247/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
@@ -933,14 +932,14 @@
             <div
               class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
             >
-              stackspecula-chrome-*.zip
+              revert247-chrome-*.zip
             </div>
 
             <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
               <li>
                 Go to the
                 <a
-                  href="https://github.com/Ibrahist/Stackspecula/releases/latest"
+                  href="https://github.com/Ibrahist/Revert247/releases/latest"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="font-bold text-wnx-primary hover:underline"
@@ -948,7 +947,7 @@
                   GitHub Latest Release
                 </a>
                 page, download
-                <code class="font-mono-version text-wnx-text">stackspecula-chrome-*.zip</code>, and
+                <code class="font-mono-version text-wnx-text">revert247-chrome-*.zip</code>, and
                 extract it.
               </li>
               <li>
@@ -960,8 +959,7 @@
               </li>
               <li>
                 Click <strong class="text-wnx-text">Load unpacked</strong>, select the extracted
-                folder, and pin <strong class="text-wnx-text">Stackspecula</strong> in Brave’s
-                toolbar.
+                folder, and pin <strong class="text-wnx-text">Revert247</strong> in Brave’s toolbar.
               </li>
             </ol>
           </div>
@@ -984,7 +982,7 @@
                 </div>
               </div>
               <a
-                href="https://github.com/Ibrahist/Stackspecula/releases/latest"
+                href="https://github.com/Ibrahist/Revert247/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
@@ -997,14 +995,14 @@
             <div
               class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
             >
-              stackspecula-edge-*.zip
+              revert247-edge-*.zip
             </div>
 
             <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
               <li>
                 Go to the
                 <a
-                  href="https://github.com/Ibrahist/Stackspecula/releases/latest"
+                  href="https://github.com/Ibrahist/Revert247/releases/latest"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="font-bold text-wnx-primary hover:underline"
@@ -1012,7 +1010,7 @@
                   GitHub Latest Release
                 </a>
                 page, download
-                <code class="font-mono-version text-wnx-text">stackspecula-edge-*.zip</code>, and
+                <code class="font-mono-version text-wnx-text">revert247-edge-*.zip</code>, and
                 extract it.
               </li>
               <li>
@@ -1025,7 +1023,7 @@
               </li>
               <li>
                 Click <strong class="text-wnx-text">Load unpacked</strong>, select the extracted
-                folder, and pin <strong class="text-wnx-text">Stackspecula</strong> to the toolbar.
+                folder, and pin <strong class="text-wnx-text">Revert247</strong> to the toolbar.
               </li>
             </ol>
           </div>
@@ -1049,7 +1047,7 @@
                 </div>
               </div>
               <a
-                href="https://github.com/Ibrahist/Stackspecula/releases/latest"
+                href="https://github.com/Ibrahist/Revert247/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="px-3 py-1.5 rounded-full text-xs font-bold bg-wnx-surface border border-wnx-border hover:border-wnx-primary text-wnx-text inline-flex items-center gap-1.5 transition-colors"
@@ -1062,14 +1060,14 @@
             <div
               class="rounded-2xl bg-wnx-surface border border-wnx-border px-4 py-3 font-mono-version text-xs text-wnx-text mb-4 break-all"
             >
-              stackspecula-firefox-*.zip
+              revert247-firefox-*.zip
             </div>
 
             <ol class="space-y-2.5 text-sm text-wnx-muted list-decimal list-inside">
               <li>
                 Go to the
                 <a
-                  href="https://github.com/Ibrahist/Stackspecula/releases/latest"
+                  href="https://github.com/Ibrahist/Revert247/releases/latest"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="font-bold text-wnx-primary hover:underline"
@@ -1077,7 +1075,7 @@
                   GitHub Latest Release
                 </a>
                 page, download
-                <code class="font-mono-version text-wnx-text">stackspecula-firefox-*.zip</code>, and
+                <code class="font-mono-version text-wnx-text">revert247-firefox-*.zip</code>, and
                 extract the archive.
               </li>
               <li>
@@ -1107,7 +1105,7 @@ import {
   CATEGORY_FINGERPRINT_FILES,
   type CategoryId,
   type TechnologyFingerprint,
-} from '@stackspecula/fingerprints'
+} from '@revert247/fingerprints'
 import { computed, ref } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import { useScrollReveal } from '~/composables/useScrollReveal'
@@ -1317,7 +1315,7 @@ const architectureSteps: Array<{
 const permissionsList = [
   {
     name: 'activeTab',
-    purpose: 'Inspect the current website only when you invoke Stackspecula',
+    purpose: 'Inspect the current website only when you invoke Revert247',
     scope: 'User-initiated',
   },
   {

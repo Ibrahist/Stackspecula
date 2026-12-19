@@ -26,15 +26,19 @@
       "categories": ["search-engines"],
       "website": "https://www.meilisearch.com",
       "icon": "meilisearch.svg",
-      "scripts": ["meilisearch", "instant-meilisearch", "\\.meilisearch\\.io/"],
-      "html": ["meilisearch"]
+      "scripts": [
+        "instant-meilisearch",
+        "/meilisearch(?:\\.umd)?(?:\\.min)?\\.js",
+        "\\.meilisearch\\.io/"
+      ],
+      "html": ["meilisearch-docsearch", "instant-meilisearch", "data-meilisearch"]
     },
     {
       "name": "Typesense",
       "categories": ["search-engines"],
       "website": "https://typesense.org",
       "icon": "typesense.svg",
-      "scripts": ["typesense", "\\.typesense\\.net/"],
+      "scripts": ["/typesense(?:\\.min)?\\.js", "typesense-instantsearch", "\\.typesense\\.net/"],
       "html": ["typesense-instantsearch"]
     },
     {

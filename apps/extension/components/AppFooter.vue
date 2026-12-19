@@ -6,11 +6,11 @@
         <!-- Brand & Developer Column -->
         <div class="lg:col-span-5 min-w-0 flex flex-col gap-4">
           <NuxtLink to="/" class="inline-flex items-center gap-2.5 group w-fit">
-            <img src="/icons/logo.svg" alt="Stackspecula logo" width="32" height="32" />
+            <img src="/icons/logo.svg" alt="Revert247 logo" width="32" height="32" />
             <span
               class="text-base font-bold tracking-tight text-wnx-text group-hover:text-wnx-primary transition-colors"
             >
-              Stackspecula
+              Revert247
             </span>
           </NuxtLink>
 
@@ -53,7 +53,7 @@
             </li>
             <li>
               <a
-                href="https://github.com/Ibrahist/Stackspecula"
+                href="https://github.com/Ibrahist/Revert247"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="hover:text-wnx-primary transition-colors"
@@ -63,7 +63,7 @@
             </li>
             <li>
               <a
-                href="https://github.com/Ibrahist/Stackspecula/releases"
+                href="https://github.com/Ibrahist/Revert247/releases"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="hover:text-wnx-primary transition-colors"
@@ -73,7 +73,7 @@
             </li>
             <li>
               <a
-                href="https://github.com/Ibrahist/Stackspecula/issues"
+                href="https://github.com/Ibrahist/Revert247/issues"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="hover:text-wnx-primary transition-colors"
@@ -140,7 +140,7 @@
       <div
         class="mt-8 pt-6 border-t border-wnx-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-wnx-muted text-center sm:text-left"
       >
-        <p>Stackspecula · MIT License · Self-Hosted Fonts (SIL OFL 1.1) · 100% Local Analysis</p>
+        <p>Revert247 · MIT License · Self-Hosted Fonts (SIL OFL 1.1) · 100% Local Analysis</p>
         <a
           href="https://github.com/Ibrahist"
           target="_blank"

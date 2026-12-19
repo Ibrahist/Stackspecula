@@ -1,0 +1,135 @@
+{
+  "version": "1.0.0",
+  "category": "geolocation",
+  "technologies": [
+    {
+      "name": "MaxMind",
+      "categories": ["geolocation"],
+      "website": "https://www.maxmind.com",
+      "icon": "maxmind.svg",
+      "scripts": ["js\\.maxmind\\.com/js/apis/geoip2/", "geoip-js\\.com/"],
+      "js": {
+        "geoip2": ""
+      }
+    },
+    {
+      "name": "IPinfo",
+      "categories": ["geolocation"],
+      "website": "https://ipinfo.io",
+      "icon": "ipinfo.svg",
+      "scripts": ["ipinfo\\.io/json", "ipinfo\\.io/\\?token="],
+      "html": ["https?://ipinfo\\.io/"]
+    },
+    {
+      "name": "ipapi",
+      "categories": ["geolocation"],
+      "website": "https://ipapi.co",
+      "icon": "ipapi.svg",
+      "scripts": ["ipapi\\.co/json", "api\\.ipapi\\.com/", "api\\.ipapi\\.is/"]
+    },
+    {
+      "name": "ipstack",
+      "categories": ["geolocation"],
+      "website": "https://ipstack.com",
+      "icon": "ipstack.svg",
+      "scripts": ["api\\.ipstack\\.com/"]
+    },
+    {
+      "name": "IPGeolocation",
+      "categories": ["geolocation"],
+      "website": "https://ipgeolocation.io",
+      "icon": "ipgeolocation.svg",
+      "scripts": ["api\\.ipgeolocation\\.io/ipgeo"]
+    },
+    {
+      "name": "Abstract IP Geolocation",
+      "categories": ["geolocation"],
+      "website": "https://www.abstractapi.com/api/ip-geolocation-api",
+      "icon": "abstractapi.svg",
+      "scripts": ["ipgeolocation\\.abstractapi\\.com/"]
+    },
+    {
+      "name": "GeoJS",
+      "categories": ["geolocation"],
+      "website": "https://www.geojs.io",
+      "icon": "geojs.svg",
+      "scripts": ["get\\.geojs\\.io/v1/ip/geo"]
+    },
+    {
+      "name": "ip-api",
+      "categories": ["geolocation"],
+      "website": "https://ip-api.com",
+      "icon": "ip-api.svg",
+      "scripts": ["pro\\.ip-api\\.com/json", "ip-api\\.com/json"]
+    },
+    {
+      "name": "ipdata",
+      "categories": ["geolocation"],
+      "website": "https://ipdata.co",
+      "icon": "ipdata.svg",
+      "scripts": ["api\\.ipdata\\.co/"]
+    },
+    {
+      "name": "DB-IP",
+      "categories": ["geolocation"],
+      "website": "https://db-ip.com",
+      "icon": "dbip.svg",
+      "scripts": ["api\\.db-ip\\.com/v2/"]
+    },
+    {
+      "name": "IP2Location",
+      "categories": ["geolocation"],
+      "website": "https://www.ip2location.com",
+      "icon": "ip2location.svg",
+      "scripts": ["api\\.ip2location\\.io/", "api\\.ip2location\\.com/"]
+    },
+    {
+      "name": "Geoapify",
+      "categories": ["geolocation", "maps"],
+      "website": "https://www.geoapify.com",
+      "icon": "geoapify.svg",
+      "scripts": ["api\\.geoapify\\.com/v1/", "@geoapify/geocoder-autocomplete"]
+    },
+    {
+      "name": "GeoTargetly",
+      "categories": ["geolocation", "personalization"],
+      "website": "https://geotargetly.com",
+      "icon": "geotargetly.svg",
+      "scripts": ["geotargetly-api-\\d\\.com/", "geotargetly\\.com/"],
+      "js": {
+        "geotargetly": ""
+      }
+    },
+    {
+      "name": "Radar",
+      "categories": ["geolocation", "maps"],
+      "website": "https://radar.com",
+      "icon": "radar.svg",
+      "scripts": ["js\\.radar\\.com/", "api\\.radar\\.io/"],
+      "js": {
+        "Radar.initialize": ""
+      }
+    },
+    {
+      "name": "Loqate",
+      "categories": ["geolocation"],
+      "website": "https://www.loqate.com",
+      "icon": "loqate.svg",
+      "scripts": ["services\\.postcodeanywhere\\.co\\.uk/", "api\\.addressy\\.com/"],
+      "js": {
+        "pca.Address": ""
+      }
+    },
+    {
+      "name": "Smarty",
+      "categories": ["geolocation"],
+      "website": "https://www.smarty.com",
+      "icon": "smarty.svg",
+      "scripts": [
+        "us-autocomplete-pro\\.api\\.smartystreets\\.com/",
+        "api\\.smarty\\.com/",
+        "d79i1fxsrar4t\\.cloudfront\\.net/jquery\\.liveaddress/"
+      ]
+    }
+  ]
+}

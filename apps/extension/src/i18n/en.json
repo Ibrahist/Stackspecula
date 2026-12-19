@@ -44,7 +44,7 @@
     "statusScanFailed": "Scan failed",
     "siteEnabled": "On for this site",
     "siteDisabled": "Off for this site",
-    "sitePausedHint": "Stackspecula is turned off for {host}. Toggle back on to scan this site.",
+    "sitePausedHint": "Revert247 is turned off for {host}. Toggle back on to scan this site.",
     "donatePrompt": "You want to contribute/donate?",
     "toggleTheme": "Toggle dark or light theme"
   },
@@ -97,6 +97,8 @@
     "load-balancers": "Load Balancers",
     "form-builders": "Form Builders",
     "iaas": "IaaS",
+    "geolocation": "Geolocation",
+    "maps": "Maps",
     "miscellaneous": "Miscellaneous"
   },
   "fonts": {
@@ -111,7 +113,7 @@
     "accent": "Accent"
   },
   "options": {
-    "title": "Stackspecula Settings",
+    "title": "Revert247 Settings",
     "subtitle": "Local-first extension configuration",
     "categoriesTitle": "Enabled Categories",
     "categoriesDesc": "Choose which detection categories appear in scan results.",
@@ -127,13 +129,13 @@
     "autoRescan": "Auto re-scan on SPA route changes",
     "autoRescanDesc": "Re-runs local detection when History API or DOM mutations change routes.",
     "hostPermTitle": "Automatic Background Scan & HTTP Header Capture",
-    "hostPermDesc": "Allows Stackspecula to automatically scan HTTP/HTTPS tabs, update the pinned badge without clicking, and capture initial response headers & Set-Cookie names.",
+    "hostPermDesc": "Allows Revert247 to automatically scan HTTP/HTTPS tabs, update the pinned badge without clicking, and capture initial response headers & Set-Cookie names.",
     "grantPerm": "Enable Auto-Scan & Headers",
     "revokePerm": "Revoke Access",
     "permGranted": "Granted",
     "permNotGranted": "Not granted (activeTab only)",
     "customTitle": "Custom Fingerprints (JSON)",
-    "customDesc": "Import custom Stackspecula technology rules validated locally (cookie rules match names only).",
+    "customDesc": "Import custom Revert247 technology rules validated locally (cookie rules match names only).",
     "customPlaceholder": "[{\"name\":\"MyApp\",\"categories\":[\"miscellaneous\"],\"website\":\"https://example.com\",\"icon\":\"app.svg\",\"html\":[\"my-app\"]}]",
     "uploadCustomLabel": "Upload custom fingerprint JSON file",
     "customJsonLabel": "Custom fingerprints JSON",

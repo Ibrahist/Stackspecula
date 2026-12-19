@@ -72,7 +72,7 @@
         "va\\.vercel-scripts\\.com/v1/speed-insights/"
       ],
       "js": {
-        "si": "\\;confidence:40"
+        "siq": ""
       },
       "implies": ["Vercel"]
     },

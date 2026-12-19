@@ -143,7 +143,7 @@
       "scripts": ["players\\.brightcove\\.net/", "edge\\.api\\.brightcove\\.com/"],
       "html": ["data-video-id=\"[^\"]*\"[^>]*data-account="],
       "js": {
-        "bc": "\\;confidence:40",
+        "bc.videojs": "",
         "brightcove": ""
       }
     },

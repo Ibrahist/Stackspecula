@@ -56,6 +56,10 @@
       "website": "https://matomo.org",
       "icon": "matomo.svg",
       "scripts": ["/matomo\\.js", "/piwik\\.js", "matomo\\.php"],
+      "cookies": {
+        "_pk_id.": "",
+        "_pk_ses.": ""
+      },
       "js": {
         "Matomo": "",
         "_paq": ""
@@ -67,8 +71,12 @@
       "website": "https://www.hotjar.com",
       "icon": "hotjar.svg",
       "scripts": ["static\\.hotjar\\.com/", "script\\.hotjar\\.com/"],
+      "cookies": {
+        "_hjSessionUser_": "",
+        "_hjSession_": ""
+      },
       "js": {
-        "hj": "",
+        "hj.q": "",
         "_hjSettings.hjid": ""
       }
     },
@@ -78,6 +86,9 @@
       "website": "https://mixpanel.com",
       "icon": "mixpanel.svg",
       "scripts": ["cdn\\.mxpnl\\.com/", "api-js\\.mixpanel\\.com/"],
+      "cookies": {
+        "mp_": "\\;confidence:40"
+      },
       "js": {
         "mixpanel.track": ""
       }
@@ -88,8 +99,12 @@
       "website": "https://amplitude.com",
       "icon": "amplitude.svg",
       "scripts": ["cdn\\.amplitude\\.com/", "api2\\.amplitude\\.com/"],
+      "cookies": {
+        "AMP_": ""
+      },
       "js": {
-        "amplitude.getInstance": ""
+        "amplitude.getInstance": "",
+        "amplitude.track": ""
       }
     },
     {
@@ -115,6 +130,9 @@
         "eu-assets\\.i\\.posthog\\.com/",
         "app\\.posthog\\.com/"
       ],
+      "cookies": {
+        "ph_": "\\;confidence:40"
+      },
       "js": {
         "posthog.capture": ""
       }
@@ -135,6 +153,10 @@
       "website": "https://clarity.microsoft.com",
       "icon": "clarity.svg",
       "scripts": ["clarity\\.ms/tag/"],
+      "cookies": {
+        "_clck": "",
+        "_clsk": ""
+      },
       "js": {
         "clarity": ""
       }
@@ -145,6 +167,10 @@
       "website": "https://www.heap.io",
       "icon": "heap.svg",
       "scripts": ["cdn\\.heapanalytics\\.com/"],
+      "cookies": {
+        "_hp2_id.": "",
+        "_hp2_ses_props.": ""
+      },
       "js": {
         "heap.track": ""
       }

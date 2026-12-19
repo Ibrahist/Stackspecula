@@ -1,5 +1,5 @@
 {
-  "name": "@stackspecula/detector",
+  "name": "@revert247/detector",
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
@@ -10,7 +10,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@stackspecula/fingerprints": "workspace:*"
+    "@revert247/fingerprints": "workspace:*"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

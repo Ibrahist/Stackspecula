@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { detectTechnologies } from '@stackspecula/detector'
+import { detectTechnologies } from '@revert247/detector'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { resetProbeRateLimit, runOptInDeepProbes } from '../src/probes.js'
 

@@ -4,13 +4,14 @@ import type {
   ScanResult,
   ScanSignals,
   TechnologyFingerprint,
-} from '@stackspecula/detector'
+} from '@revert247/detector'
 
 export type ThemeMode = 'light' | 'dark'
 
 export interface ExtensionSettings {
   theme: ThemeMode
   enabledCategories: CategoryId[]
+  knownCategories?: CategoryId[]
   ignoredHosts: string[]
   enableDeepProbes: boolean
   autoRescanSpa: boolean
@@ -18,14 +19,14 @@ export interface ExtensionSettings {
 }
 
 export interface MainWorldGlobalsMessage {
-  source: 'stackspecula-injected'
+  source: 'revert247-injected'
   type: 'GLOBALS_RESULT'
   nonce: string
   globals: Record<string, string | number | boolean | null>
 }
 
 export interface MainWorldSpaNavMessage {
-  source: 'stackspecula-injected'
+  source: 'revert247-injected'
   type: 'SPA_NAV'
   url: string
 }
@@ -38,18 +39,18 @@ export interface DomRuleQuery {
 }
 
 export type ExtensionMessage =
-  | { type: 'STACKSPECULA_PING' }
-  | { type: 'STACKSPECULA_SCAN_TAB'; tabId: number; force?: boolean }
-  | { type: 'STACKSPECULA_GET_TAB_RESULT'; tabId: number }
+  | { type: 'REVERT247_PING' }
+  | { type: 'REVERT247_SCAN_TAB'; tabId: number; force?: boolean }
+  | { type: 'REVERT247_GET_TAB_RESULT'; tabId: number }
   | {
-      type: 'STACKSPECULA_COLLECT_SIGNALS'
+      type: 'REVERT247_COLLECT_SIGNALS'
       jsPaths?: string[]
       domSelectors?: string[]
       domRules?: Record<string, DomRuleQuery>
     }
-  | { type: 'STACKSPECULA_SPA_CHANGED'; url: string }
-  | { type: 'STACKSPECULA_GET_SETTINGS' }
-  | { type: 'STACKSPECULA_SET_SETTINGS'; patch: Partial<ExtensionSettings> }
+  | { type: 'REVERT247_SPA_CHANGED'; url: string }
+  | { type: 'REVERT247_GET_SETTINGS' }
+  | { type: 'REVERT247_SET_SETTINGS'; patch: Partial<ExtensionSettings> }
 
 export interface TabNetworkBuffer {
   url: string

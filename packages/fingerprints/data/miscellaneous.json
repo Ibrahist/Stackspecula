@@ -113,7 +113,15 @@
       "categories": ["miscellaneous", "payment-processors"],
       "website": "https://stripe.com",
       "icon": "stripe.svg",
-      "scripts": ["js\\.stripe\\.com/v(\\d+)/\\;version:\\1"],
+      "scripts": [
+        "js\\.stripe\\.com/v(\\d+)/\\;version:\\1",
+        "js\\.stripe\\.com/",
+        "m\\.stripe\\.network/"
+      ],
+      "cookies": {
+        "__stripe_mid": "",
+        "__stripe_sid": ""
+      },
       "js": {
         "Stripe": ""
       }
@@ -134,17 +142,35 @@
       "website": "https://www.cloudflare.com/products/turnstile/",
       "icon": "turnstile.svg",
       "scripts": ["challenges\\.cloudflare\\.com/turnstile/"],
-      "html": ["class=\"cf-turnstile\""]
+      "html": ["class=\"[^\"]*cf-turnstile"],
+      "js": {
+        "turnstile.render": ""
+      },
+      "dom": {
+        ".cf-turnstile": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "reCAPTCHA",
       "categories": ["miscellaneous", "security"],
       "website": "https://www.google.com/recaptcha/",
       "icon": "recaptcha.svg",
-      "scripts": ["google\\.com/recaptcha/api\\.js", "gstatic\\.com/recaptcha/"],
-      "html": ["class=\"g-recaptcha\""],
+      "scripts": [
+        "google\\.com/recaptcha/api\\.js",
+        "recaptcha\\.net/recaptcha/api\\.js",
+        "gstatic\\.com/recaptcha/"
+      ],
+      "html": ["class=\"[^\"]*g-recaptcha"],
       "js": {
-        "grecaptcha.execute": ""
+        "grecaptcha.execute": "",
+        "grecaptcha.render": ""
+      },
+      "dom": {
+        ".g-recaptcha, .grecaptcha-badge": {
+          "exists": ""
+        }
       }
     },
     {
@@ -152,8 +178,16 @@
       "categories": ["miscellaneous", "security"],
       "website": "https://www.hcaptcha.com",
       "icon": "hcaptcha.svg",
-      "scripts": ["js\\.hcaptcha\\.com/1/api\\.js"],
-      "html": ["class=\"h-captcha\""]
+      "scripts": ["js\\.hcaptcha\\.com/1/api\\.js", "hcaptcha\\.com/1/api\\.js"],
+      "html": ["class=\"[^\"]*h-captcha"],
+      "js": {
+        "hcaptcha.render": ""
+      },
+      "dom": {
+        ".h-captcha": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "PWA",
@@ -161,6 +195,11 @@
       "website": "https://web.dev/explore/progressive-web-apps",
       "icon": "pwa.svg",
       "html": ["rel=\"manifest\""],
+      "dom": {
+        "link[rel=\"manifest\"]": {
+          "exists": ""
+        }
+      },
       "js": {
         "navigator.serviceWorker.controller": ""
       }
@@ -204,7 +243,8 @@
       "website": "https://webpack.js.org",
       "icon": "webpack.svg",
       "js": {
-        "webpackChunk": "",
+        "webpackChunk*": "",
+        "webpackJsonp*": "",
         "__webpack_require__": ""
       }
     },
@@ -276,7 +316,7 @@
       "website": "https://struts.apache.org",
       "icon": "struts.svg",
       "url": ["\\.action(?:\\?|$)"],
-      "html": ["org\\.apache\\.struts", "struts2"],
+      "html": ["org\\.apache\\.struts", "/struts/utils\\.js", "struts2-"],
       "implies": ["Java"]
     },
     {
@@ -422,7 +462,7 @@
       },
       "html": ["Wt\\.emit\\(", "class=\"Wt-domRoot\""],
       "js": {
-        "Wt": ""
+        "Wt._p_": ""
       },
       "implies": ["C++"]
     },

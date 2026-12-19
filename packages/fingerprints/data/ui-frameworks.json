@@ -14,9 +14,13 @@
         "--tw-ring-shadow",
         "--tw-translate-x",
         "--tw-font-weight",
+        "--tw-border-style",
+        "--tw-leading",
+        "--tw-tracking",
+        "--tw-inset-shadow",
         "/tailwindcss",
         "--tw-ring-color",
-        "--spacing:"
+        "--spacing:\\;confidence:35"
       ],
       "html": [
         "class=\"[^\"]*\\b(?:sm|md|lg|xl|2xl):(?:flex|grid|px-|py-|text-|bg-|grid-cols-|col-span-)",
@@ -44,6 +48,11 @@
       "js": {
         "bootstrap.Tooltip.VERSION": "^([\\d.]+)\\;version:\\1",
         "bootstrap.Modal.VERSION": "^([\\d.]+)\\;version:\\1"
+      },
+      "dom": {
+        "[data-bs-toggle], [data-bs-theme]": {
+          "exists": ""
+        }
       }
     },
     {
@@ -140,6 +149,11 @@
       "icon": "vuetify.svg",
       "html": ["class=\"[^\"]*\\bv-application\\b"],
       "css": ["\\.v-application\\b", "\\.v-app-bar\\b", "--v-theme-primary"],
+      "dom": {
+        ".v-application": {
+          "exists": ""
+        }
+      },
       "implies": ["Vue.js"]
     },
     {
@@ -149,6 +163,11 @@
       "icon": "primevue.svg",
       "html": ["data-pc-name=\"(?:button|datatable|dialog|inputtext)\""],
       "css": ["\\.p-component\\b", "\\.p-datatable\\b", "--p-primary-"],
+      "dom": {
+        "[data-pc-name]": {
+          "exists": ""
+        }
+      },
       "implies": ["Vue.js"]
     },
     {
@@ -158,7 +177,12 @@
       "icon": "shoelace.svg",
       "html": ["<sl-button", "<sl-dialog"],
       "css": ["--sl-color-primary-"],
-      "scripts": ["/@shoelace-style/shoelace"]
+      "scripts": ["/@shoelace-style/shoelace"],
+      "dom": {
+        "sl-button, sl-dialog, sl-drawer": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Radix UI",
@@ -196,6 +220,11 @@
       "icon": "mantine.svg",
       "html": ["data-mantine-color-scheme"],
       "css": ["\\.mantine-Button-root", "--mantine-color-"],
+      "dom": {
+        "[data-mantine-color-scheme]": {
+          "exists": ""
+        }
+      },
       "implies": ["React"]
     },
     {

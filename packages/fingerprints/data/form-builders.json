@@ -9,6 +9,11 @@
       "icon": "typeform.svg",
       "scripts": ["embed\\.typeform\\.com/"],
       "html": ["data-tf-live", "data-tf-widget"],
+      "dom": {
+        "[data-tf-live], [data-tf-widget], iframe[src*=\"form.typeform.com\"]": {
+          "exists": ""
+        }
+      },
       "js": {
         "tf.createWidget": ""
       }
@@ -31,6 +36,11 @@
       "icon": "tally.svg",
       "scripts": ["tally\\.so/widgets/embed\\.js"],
       "html": ["data-tally-src"],
+      "dom": {
+        "iframe[data-tally-src], iframe[src*=\"tally.so/embed\"]": {
+          "exists": ""
+        }
+      },
       "js": {
         "Tally": ""
       }

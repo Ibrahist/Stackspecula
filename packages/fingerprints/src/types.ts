@@ -49,6 +49,8 @@ export const FINGERPRINT_CATEGORIES = [
   'load-balancers',
   'form-builders',
   'iaas',
+  'geolocation',
+  'maps',
   'miscellaneous',
 ] as const
 

@@ -81,7 +81,7 @@ function lintFirefox() {
   const pnpmCmd = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm'
   const res = spawnSync(
     pnpmCmd,
-    ['--filter', '@stackspecula/extension', 'exec', 'web-ext', 'lint', '--source-dir', firefoxDir],
+    ['--filter', '@revert247/extension', 'exec', 'web-ext', 'lint', '--source-dir', firefoxDir],
     {
       cwd: repoRoot,
       stdio: 'inherit',

@@ -10,11 +10,13 @@
       "headers": {
         "server": ["^cloudflare$"],
         "cf-ray": "",
-        "cf-cache-status": ""
+        "cf-cache-status": "",
+        "cf-": ""
       },
       "cookies": {
         "__cf_bm": "",
-        "cf_clearance": ""
+        "cf_clearance": "",
+        "__cfduid": ""
       },
       "scripts": ["challenges\\.cloudflare\\.com/", "imagedelivery\\.net/", "/cdn-cgi/"]
     },
@@ -26,7 +28,8 @@
       "headers": {
         "x-served-by": ["cache-"],
         "fastly-restarts": "",
-        "x-fastly-request-id": ""
+        "x-fastly-request-id": "",
+        "fastly-": ""
       },
       "scripts": ["\\.fastly\\.net/", "\\.fastlylb\\.net/"]
     },

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { detectTechnologies } from '@stackspecula/detector'
+import { detectTechnologies } from '@revert247/detector'
 import { describe, expect, it } from 'vitest'
 import {
   formatAsCsv,
@@ -42,13 +42,13 @@ describe('Export utilities', () => {
     expect(csv).toContain('Nuxt')
 
     const md = formatAsMarkdown(sampleResult)
-    expect(md).toContain('# Stackspecula Scan Report')
+    expect(md).toContain('# Revert247 Scan Report')
     expect(md).toContain('## Primary Fonts')
     expect(md).toContain('## Primary Colors')
     expect(md).toContain('#2563EB')
 
     const summary = formatShareableSummary(sampleResult)
-    expect(summary).toContain('Stackspecula Stack Scan — https://demo.example.com')
+    expect(summary).toContain('Revert247 Stack Scan — https://demo.example.com')
     expect(summary).toContain('Nuxt')
   })
 

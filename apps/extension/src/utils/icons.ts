@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { CategoryId } from '@stackspecula/fingerprints'
+import type { CategoryId } from '@revert247/fingerprints'
 import type { ReactIconName } from './reactIconsData.js'
 
 export interface TechnologyReactIcon {
@@ -56,6 +56,8 @@ export const CATEGORY_REACT_ICON: Record<CategoryId, ReactIconName> = {
   'load-balancers': 'LuScale',
   'form-builders': 'LuFileInput',
   iaas: 'LuServerCog',
+  geolocation: 'LuLocateFixed',
+  maps: 'LuMap',
   miscellaneous: 'LuCpu',
 }
 
@@ -108,6 +110,8 @@ export const CATEGORY_REACT_ICON_COLOR: Record<CategoryId, string> = {
   'load-balancers': '#0891B2',
   'form-builders': '#4F46E5',
   iaas: '#334155',
+  geolocation: '#059669',
+  maps: '#2563EB',
   miscellaneous: '#64748B',
 }
 
@@ -472,6 +476,17 @@ const TECHNOLOGY_REACT_ICON_MAP: Array<[RegExp, TechnologyReactIcon]> = [
   [/backblaze/i, { icon: 'SiBackblaze', color: '#E21E29' }],
   [/scaleway/i, { icon: 'SiScaleway', color: '#4F0599' }],
   [/huawei/i, { icon: 'SiHuawei', color: '#FF0000' }],
+  // Maps & Geolocation
+  [/google maps/i, { icon: 'SiGooglemaps', color: '#4285F4' }],
+  [/openstreetmap/i, { icon: 'SiOpenstreetmap', color: '#7EBC6F' }],
+  [/maplibre/i, { icon: 'SiMaplibre', color: '#396CB2' }],
+  [/openlayers/i, { icon: 'SiOpenlayers', color: '#1F6B75' }],
+  [/here maps/i, { icon: 'SiHere', color: '#00AFAA' }],
+  [/tomtom/i, { icon: 'SiTomtom', color: '#DF1B12' }],
+  [/arcgis/i, { icon: 'SiArcgis', color: '#2C7AC3' }],
+  [/apple mapkit/i, { icon: 'FaApple', color: '#0F172A' }],
+  [/cesium/i, { icon: 'SiCesium', color: '#6CADDF' }],
+  [/\bcarto\b/i, { icon: 'SiCarto', color: '#EB1510' }],
 
   // Analytics, Ads, Live Chat, Marketing & Security
   [/google analytics/i, { icon: 'SiGoogleanalytics', color: '#E37400' }],
@@ -598,6 +613,8 @@ export const CATEGORY_ICON_CLASS: Record<CategoryId, string> = {
   'load-balancers': 'bi-hdd-rack-fill',
   'form-builders': 'bi-ui-checks-grid',
   iaas: 'bi-clouds-fill',
+  geolocation: 'bi-geo-alt-fill',
+  maps: 'bi-map-fill',
   miscellaneous: 'bi-cpu-fill',
 }
 

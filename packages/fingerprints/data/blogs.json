@@ -75,7 +75,7 @@
         "generator": ["^Eleventy\\s*v?([\\d.]+)?\\;version:\\1"]
       },
       "implies": ["Node.js"],
-      "html": ["Built with Eleventy", "eleventy"]
+      "html": ["Built with Eleventy", "content=\"Eleventy"]
     },
     {
       "name": "Pelican",

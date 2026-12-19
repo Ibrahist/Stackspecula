@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import type { CategoryId, DomRule, TechnologyFingerprint } from '@stackspecula/fingerprints'
+import type { CategoryId, DomRule, TechnologyFingerprint } from '@revert247/fingerprints'
 
 export type { CategoryId, DomRule, TechnologyFingerprint }
 

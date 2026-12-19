@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
-import { FINGERPRINT_CATEGORIES } from '@stackspecula/fingerprints'
+import { FINGERPRINT_CATEGORIES } from '@revert247/fingerprints'
 import { describe, expect, it } from 'vitest'
 import { translateKey } from '../src/i18n/translate.js'
 
 describe('English UI messages', () => {
-  it('resolves all 49 category labels', () => {
-    expect(FINGERPRINT_CATEGORIES.length).toBe(49)
+  it('resolves all 51 category labels', () => {
+    expect(FINGERPRINT_CATEGORIES.length).toBe(51)
     for (const cat of FINGERPRINT_CATEGORIES) {
       const val = translateKey(`categories.${cat}`)
       expect(val).not.toBe(`categories.${cat}`)

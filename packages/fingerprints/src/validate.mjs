@@ -56,6 +56,8 @@ export const FINGERPRINT_CATEGORIES = [
   'load-balancers',
   'form-builders',
   'iaas',
+  'geolocation',
+  'maps',
   'miscellaneous',
 ]
 
@@ -65,7 +67,7 @@ function toArray(value) {
 }
 
 /**
- * Extracts the regex portion and metadata tags from a Stackspecula/Wappalyzer pattern string.
+ * Extracts the regex portion and metadata tags from a Revert247/Wappalyzer pattern string.
  * Format: `regex\;confidence:80\;version:\1`
  */
 export function splitPatternMetadata(rawPattern) {

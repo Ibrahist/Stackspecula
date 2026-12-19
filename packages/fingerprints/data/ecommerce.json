@@ -16,6 +16,10 @@
       "js": {
         "BCData": ""
       },
+      "cookies": {
+        "SHOP_SESSION_TOKEN": "",
+        "fornax_anonymousId": ""
+      },
       "headers": {
         "x-bc-storefront-type": ""
       }
@@ -41,7 +45,8 @@
       },
       "cookies": {
         "sw-cache-hash": "",
-        "session-": "\\;confidence:25"
+        "sw-states": "",
+        "sw-currency": ""
       },
       "implies": ["PHP"]
     },
@@ -113,9 +118,10 @@
       "categories": ["ecommerce", "payment-processors"],
       "website": "https://www.paddle.com",
       "icon": "paddle.svg",
-      "scripts": ["cdn\\.paddle\\.com/paddle/"],
+      "scripts": ["cdn\\.paddle\\.com/paddle/", "cdn\\.paddle\\.com/paddle/v2/paddle\\.js"],
       "js": {
-        "Paddle.Setup": ""
+        "Paddle.Setup": "",
+        "Paddle.Initialize": ""
       }
     },
     {

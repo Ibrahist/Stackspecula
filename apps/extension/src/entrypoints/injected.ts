@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MIT
 
 interface ReadGlobalsRequest {
-  source: 'stackspecula-content'
+  source: 'revert247-content'
   type: 'READ_GLOBALS'
   nonce: string
   paths: string[]
 }
 
 interface MainWorldWindow extends Window {
-  __stackspeculaMainInjected?: boolean
+  __revert247MainInjected?: boolean
 }
 
 function readPropertyPath(
@@ -37,7 +37,21 @@ function readPropertyPath(
   return undefined
 }
 
-function hasReactMountRoot(): boolean {
+function hasReactMountRoot(root: unknown): boolean {
+  try {
+    const hook = (root as { __REACT_DEVTOOLS_GLOBAL_HOOK__?: { renderers?: { size?: number } } })
+      ?.__REACT_DEVTOOLS_GLOBAL_HOOK__
+    if (hook?.renderers && typeof hook.renderers.size === 'number' && hook.renderers.size > 0) {
+      return true
+    }
+  } catch {
+    // Ignore devtools hook access errors
+  }
+
+  if (document.querySelector('[data-reactroot], [data-reactid]')) {
+    return true
+  }
+
   const candidates = [
     document.getElementById('root'),
     document.getElementById('__next'),
@@ -65,7 +79,15 @@ function hasReactMountRoot(): boolean {
   return false
 }
 
-function hasVueMountRoot(): boolean {
+function hasVueMountRoot(root: unknown): boolean {
+  try {
+    if ((root as { __VUE__?: unknown })?.__VUE__ === true) {
+      return true
+    }
+  } catch {
+    // Ignore global access errors
+  }
+
   const candidates = [
     document.getElementById('__nuxt'),
     document.getElementById('app'),
@@ -87,16 +109,49 @@ export function collectGlobalsFromWindow(
   paths: string[],
 ): Record<string, string | number | boolean | null> {
   const globals: Record<string, string | number | boolean | null> = {}
+  let rootKeys: string[] | null = null
+
+  const getRootKeys = (): string[] => {
+    if (rootKeys !== null) return rootKeys
+    try {
+      rootKeys = root && typeof root === 'object' ? Object.keys(root) : []
+    } catch {
+      rootKeys = []
+    }
+    return rootKeys
+  }
+
   for (const path of paths) {
     if (path === '__REACT_FIBER__') {
-      if (typeof document !== 'undefined' && hasReactMountRoot()) {
+      if (typeof document !== 'undefined' && hasReactMountRoot(root)) {
         globals[path] = true
       }
       continue
     }
     if (path === '__VUE_MOUNT__') {
-      if (typeof document !== 'undefined' && hasVueMountRoot()) {
+      if (typeof document !== 'undefined' && hasVueMountRoot(root)) {
         globals[path] = true
+      }
+      continue
+    }
+    if (path === '__NEXT_RSC__') {
+      try {
+        if (Array.isArray((root as { __next_f?: unknown })?.__next_f)) {
+          globals[path] = true
+        }
+      } catch {
+        // Ignore access errors
+      }
+      continue
+    }
+    if (path.endsWith('*') && path.length > 1 && !path.includes('.')) {
+      const prefix = path.slice(0, -1)
+      const matchedKey = getRootKeys().find((k) => k.startsWith(prefix))
+      if (matchedKey) {
+        const val = readPropertyPath(root, matchedKey)
+        if (val !== undefined) {
+          globals[path] = val
+        }
       }
       continue
     }
@@ -110,19 +165,19 @@ export function collectGlobalsFromWindow(
 
 function bootstrapMainWorld(): void {
   const win = window as MainWorldWindow
-  if (win.__stackspeculaMainInjected) return
-  win.__stackspeculaMainInjected = true
+  if (win.__revert247MainInjected) return
+  win.__revert247MainInjected = true
 
   window.addEventListener('message', (event: MessageEvent<unknown>) => {
     if (event.source !== window) return
     const data = event.data as Partial<ReadGlobalsRequest> | null
-    if (!data || data.source !== 'stackspecula-content' || data.type !== 'READ_GLOBALS') return
+    if (!data || data.source !== 'revert247-content' || data.type !== 'READ_GLOBALS') return
     if (typeof data.nonce !== 'string' || !Array.isArray(data.paths)) return
 
     const globals = collectGlobalsFromWindow(window, data.paths)
     window.postMessage(
       {
-        source: 'stackspecula-injected',
+        source: 'revert247-injected',
         type: 'GLOBALS_RESULT',
         nonce: data.nonce,
         globals,
@@ -139,7 +194,7 @@ function bootstrapMainWorld(): void {
     lastUrl = currentUrl
     window.postMessage(
       {
-        source: 'stackspecula-injected',
+        source: 'revert247-injected',
         type: 'SPA_NAV',
         url: currentUrl,
       },

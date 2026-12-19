@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://stackspecula.org/schemas/fingerprint.schema.json",
-  "title": "Stackspecula Category Fingerprint File",
+  "$id": "https://revert247.org/schemas/fingerprint.schema.json",
+  "title": "Revert247 Category Fingerprint File",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "category", "technologies"],
@@ -73,6 +73,8 @@
         "load-balancers",
         "form-builders",
         "iaas",
+        "geolocation",
+        "maps",
         "miscellaneous"
       ]
     },

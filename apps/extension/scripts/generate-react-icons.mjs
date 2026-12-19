@@ -352,6 +352,16 @@ const ICONS_TO_EXTRACT = {
     'SiScaleway',
     'SiHuawei',
     'SiNativescript',
+    // Maps & Geolocation
+    'SiGooglemaps',
+    'SiOpenstreetmap',
+    'SiMaplibre',
+    'SiHere',
+    'SiTomtom',
+    'SiArcgis',
+    'SiCesium',
+    'SiOpenlayers',
+    'SiCarto',
   ],
   fa6: [
     'FaJava',
@@ -442,6 +452,8 @@ const ICONS_TO_EXTRACT = {
     'LuScale',
     'LuFileInput',
     'LuServerCog',
+    'LuLocateFixed',
+    'LuMap',
   ],
 }
 

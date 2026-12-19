@@ -202,10 +202,10 @@ importers:
 
   apps/extension:
     dependencies:
-      '@stackspecula/detector':
+      '@revert247/detector':
         specifier: workspace:*
         version: link:../../packages/detector
-      '@stackspecula/fingerprints':
+      '@revert247/fingerprints':
         specifier: workspace:*
         version: link:../../packages/fingerprints
       bootstrap-icons:
@@ -269,7 +269,7 @@ importers:
 
   packages/detector:
     dependencies:
-      '@stackspecula/fingerprints':
+      '@revert247/fingerprints':
         specifier: workspace:*
         version: link:../fingerprints
     devDependencies:

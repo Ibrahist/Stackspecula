@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
-import { detectTechnologies, type ScanResult } from '@stackspecula/detector'
+import { detectTechnologies, type ScanResult } from '@revert247/detector'
+import { FINGERPRINT_CATEGORIES, type CategoryId } from '@revert247/fingerprints'
 import browser from 'webextension-polyfill'
 import { runOptInDeepProbes } from '../probes.js'
 import type {
@@ -18,36 +19,119 @@ import {
   parseSetCookieHeader,
 } from '../utils/signals.js'
 
-const MAX_BUFFERED_URLS = 600
+const MAX_BUFFERED_URLS = 800
 const SAME_ORIGIN_TECH_HEADERS = new Set([
   'server',
+  'via',
+  'link',
   'x-powered-by',
   'x-runtime',
   'x-aspnet-version',
   'x-aspnetmvc-version',
-  'x-drupal-cache',
-  'x-drupal-dynamic-cache',
   'x-generator',
-  'x-vercel-id',
-  'x-vercel-cache',
-  'x-nf-request-id',
-  'cf-ray',
-  'x-amz-cf-id',
   'x-served-by',
   'x-cache',
-  'x-shopify-stage',
-  'x-github-request-id',
-  'x-render-origin-server',
-  'fly-request-id',
-  'x-railway-edge',
+  'x-cache-hits',
+  'x-varnish',
+  'x-proxy-cache',
+  'x-application-context',
+  'x-arequestid',
+  'x-sitespect',
+  'x-pingback',
+  'x-backside-transport',
+  'x-global-transaction-id',
+  'x-nodebalancer',
+  'x-krakend',
+  'x-squid-error',
+  'eagleid',
   'alt-svc',
   'strict-transport-security',
   'content-security-policy',
 ])
-const SETTINGS_KEY = 'stackspecula_settings'
-const TAB_BUFFER_PREFIX = 'stackspecula_tab_buffer_'
-const TAB_RESULT_PREFIX = 'stackspecula_tab_result_'
+const SAME_ORIGIN_TECH_HEADER_PREFIXES = [
+  'cf-',
+  'fly-',
+  'fastly-',
+  'opc-',
+  'sg-optimizer-',
+  'x-amz-',
+  'x-amzn-',
+  'x-ms-',
+  'x-azure-',
+  'x-goog-',
+  'x-cloud-',
+  'x-do-',
+  'x-sg-',
+  'x-ovh-',
+  'x-hetzner-',
+  'x-linode-',
+  'x-vultr-',
+  'x-scw-',
+  'x-upcloud-',
+  'x-exoscale-',
+  'x-bz-',
+  'x-obs-',
+  'x-oss-',
+  'x-cos-',
+  'x-nws-',
+  'x-oracle-',
+  'x-ibm-',
+  'x-iplb-',
+  'x-vercel-',
+  'x-nf-',
+  'x-railway-',
+  'x-traefik-',
+  'x-haproxy-',
+  'x-kong-',
+  'x-envoy-',
+  'x-pomerium-',
+  'x-tyk-',
+  'x-metallb-',
+  'x-uniform-',
+  'x-drupal-',
+  'x-wp-',
+  'x-kinsta-',
+  'x-pantheon-',
+  'x-wpe-',
+  'x-fastly-',
+  'x-nextjs-',
+  'x-nuxt-',
+  'x-shopify-',
+  'x-github-',
+  'x-gitlab-',
+  'x-render-',
+  'x-firebase-',
+  'x-hcdn-',
+  'x-litespeed-',
+  'x-datadome',
+  'x-ghost-',
+  'x-wix-',
+  'x-magento-',
+]
+
+function isSameOriginTechHeader(name: string): boolean {
+  if (SAME_ORIGIN_TECH_HEADERS.has(name)) return true
+  return SAME_ORIGIN_TECH_HEADER_PREFIXES.some((prefix) => name.startsWith(prefix))
+}
+
+const POST_V1_CATEGORIES: readonly CategoryId[] = [
+  'development',
+  'personalization',
+  'ab-testing',
+  'mobile-frameworks',
+  'digital-asset-management',
+  'surveys',
+  'load-balancers',
+  'form-builders',
+  'iaas',
+  'geolocation',
+  'maps',
+]
+const SETTINGS_KEY = 'revert247_settings'
+const TAB_BUFFER_PREFIX = 'revert247_tab_buffer_'
+const TAB_RESULT_PREFIX = 'revert247_tab_result_'
 const AUTO_SCAN_CACHE_TTL_MS = 30_000
+const ASYNC_REFRESH_DEBOUNCE_MS = 1_200
 const WEB_ORIGINS = ['http://*/*', 'https://*/*']
 
 interface SessionStorageArea {
@@ -69,6 +153,8 @@ interface SerializedTabNetworkBuffer {
 const tabBuffers = new Map<number, TabNetworkBuffer>()
 const tabResults = new Map<number, ScanResult>()
 const inFlightScans = new Map<number, Promise<TabScanPayload>>()
+const pendingAsyncRefreshTimers = new Map<number, ReturnType<typeof setTimeout>>()
+const refreshedUrlsByTab = new Map<number, string>()
 
 function getSessionStorage(): SessionStorageArea | null {
   const storage = browser.storage as unknown as
@@ -189,6 +275,12 @@ async function loadTabResult(tabId: number): Promise<ScanResult | undefined> {
 }
 
 async function deleteTabState(tabId: number): Promise<void> {
+  const timer = pendingAsyncRefreshTimers.get(tabId)
+  if (timer !== undefined) {
+    clearTimeout(timer)
+    pendingAsyncRefreshTimers.delete(tabId)
+  }
+  refreshedUrlsByTab.delete(tabId)
   tabBuffers.delete(tabId)
   tabResults.delete(tabId)
   const session = getSessionStorage()
@@ -223,9 +315,26 @@ async function loadSettings(): Promise<ExtensionSettings> {
   const stored = (raw[SETTINGS_KEY] ?? {}) as Partial<ExtensionSettings>
   const theme = stored.theme === 'dark' ? 'dark' : 'light'
 
+  const validSet = new Set<CategoryId>(FINGERPRINT_CATEGORIES)
+  let enabledCategories: CategoryId[] = Array.isArray(stored.enabledCategories)
+    ? stored.enabledCategories.filter((c): c is CategoryId => validSet.has(c))
+    : [...FINGERPRINT_CATEGORIES]
+
+  if (Array.isArray(stored.enabledCategories)) {
+    const knownSet = Array.isArray(stored.knownCategories)
+      ? new Set<CategoryId>(stored.knownCategories)
+      : new Set<CategoryId>(FINGERPRINT_CATEGORIES.filter((c) => !POST_V1_CATEGORIES.includes(c)))
+    const newlyIntroduced = FINGERPRINT_CATEGORIES.filter((c) => !knownSet.has(c))
+    if (newlyIntroduced.length > 0) {
+      enabledCategories = [...new Set([...enabledCategories, ...newlyIntroduced])]
+    }
+  }
+
   cachedSettings = {
     ...DEFAULT_SETTINGS,
     ...stored,
+    enabledCategories,
+    knownCategories: [...FINGERPRINT_CATEGORIES],
     theme,
   }
   return cachedSettings
@@ -237,11 +346,12 @@ async function saveSettings(patch: Partial<ExtensionSettings>): Promise<Extensio
   cachedSettings = {
     ...current,
     ...patch,
+    knownCategories: [...FINGERPRINT_CATEGORIES],
     theme: nextTheme,
   }
   await browser.storage.local.set({
     [SETTINGS_KEY]: cachedSettings,
-    stackspecula_theme: nextTheme,
+    revert247_theme: nextTheme,
   })
   return cachedSettings
 }
@@ -308,7 +418,7 @@ const onHeadersReceived = (details: browser.WebRequest.OnHeadersReceivedDetailsT
       if (name === 'set-cookie') {
         parseSetCookieHeader(value, existing.cookies)
         mutated = true
-      } else if (SAME_ORIGIN_TECH_HEADERS.has(name) && !(name in existing.headers)) {
+      } else if (isSameOriginTechHeader(name) && !(name in existing.headers)) {
         existing.headers[name] = [value]
         mutated = true
       }
@@ -335,12 +445,34 @@ function recordCompletedRequest(
   buf.updatedAt = Date.now()
 }
 
+function scheduleAsyncBadgeRefresh(tabId: number, requestType: string): void {
+  if (requestType !== 'script' && requestType !== 'xmlhttprequest' && requestType !== 'sub_frame') {
+    return
+  }
+  const existingResult = tabResults.get(tabId)
+  if (!existingResult || !existingResult.url) return
+  if (refreshedUrlsByTab.get(tabId) === existingResult.url) return
+  if (Date.now() - existingResult.scannedAt < 800) return
+
+  const prev = pendingAsyncRefreshTimers.get(tabId)
+  if (prev !== undefined) clearTimeout(prev)
+
+  const targetUrl = existingResult.url
+  const timer = setTimeout(() => {
+    pendingAsyncRefreshTimers.delete(tabId)
+    refreshedUrlsByTab.set(tabId, targetUrl)
+    void autoScanTab(tabId, true)
+  }, ASYNC_REFRESH_DEBOUNCE_MS)
+  pendingAsyncRefreshTimers.set(tabId, timer)
+}
+
 const onRequestCompleted = (details: browser.WebRequest.OnCompletedDetailsType) => {
   if (details.tabId < 0) return
   const existing = tabBuffers.get(details.tabId)
   if (existing) {
     recordCompletedRequest(existing, details)
     void persistTabBuffer(details.tabId, existing)
+    scheduleAsyncBadgeRefresh(details.tabId, details.type)
     return
   }
 
@@ -348,6 +480,7 @@ const onRequestCompleted = (details: browser.WebRequest.OnCompletedDetailsType) 
     const restored = (await loadTabBuffer(details.tabId)) ?? getOrCreateBuffer(details.tabId)
     recordCompletedRequest(restored, details)
     await persistTabBuffer(details.tabId, restored)
+    scheduleAsyncBadgeRefresh(details.tabId, details.type)
   })()
 }
 
@@ -447,8 +580,8 @@ async function updateBadge(tabId: number, count: number | null): Promise<void> {
     if (actionWithExtras.setTitle) {
       const title =
         count === null
-          ? 'Stackspecula'
-          : `Stackspecula — ${count} ${count === 1 ? 'technology' : 'technologies'} detected`
+          ? 'Revert247'
+          : `Revert247 — ${count} ${count === 1 ? 'technology' : 'technologies'} detected`
       await actionWithExtras.setTitle({ tabId, title })
     }
   } catch {
@@ -498,9 +631,14 @@ async function runTabScan(tabId: number, force = false): Promise<TabScanPayload>
   }
 
   const cached = await loadTabResult(tabId)
+  const existingBuffer = await loadTabBuffer(tabId)
+  const hasNewerNetworkActivity = Boolean(
+    cached && existingBuffer && existingBuffer.updatedAt > cached.scannedAt,
+  )
   if (
     !force &&
     cached &&
+    !hasNewerNetworkActivity &&
     cached.url === url &&
     Date.now() - cached.scannedAt < AUTO_SCAN_CACHE_TTL_MS
   ) {
@@ -514,7 +652,7 @@ async function runTabScan(tabId: number, force = false): Promise<TabScanPayload>
     )
     await injectScriptsIntoTab(tabId)
     const contentSignals = (await browser.tabs.sendMessage(tabId, {
-      type: 'STACKSPECULA_COLLECT_SIGNALS',
+      type: 'REVERT247_COLLECT_SIGNALS',
       jsPaths,
       domSelectors,
       domRules,
@@ -625,6 +763,12 @@ browser.permissions?.onRemoved?.addListener(() => {
 
 browser.tabs?.onUpdated?.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status === 'loading' && changeInfo.url) {
+    const timer = pendingAsyncRefreshTimers.get(tabId)
+    if (timer !== undefined) {
+      clearTimeout(timer)
+      pendingAsyncRefreshTimers.delete(tabId)
+    }
+    refreshedUrlsByTab.delete(tabId)
     tabResults.delete(tabId)
     void updateBadge(tabId, null)
     return
@@ -692,16 +836,16 @@ browser.runtime.onMessage.addListener((message: unknown, sender): Promise<unknow
   const msg = message as ExtensionMessage
 
   switch (msg.type) {
-    case 'STACKSPECULA_PING':
+    case 'REVERT247_PING':
       return Promise.resolve({
         ok: true,
         version: browser.runtime.getManifest().version,
       })
 
-    case 'STACKSPECULA_SCAN_TAB':
+    case 'REVERT247_SCAN_TAB':
       return scanTab(msg.tabId, Boolean(msg.force))
 
-    case 'STACKSPECULA_GET_TAB_RESULT':
+    case 'REVERT247_GET_TAB_RESULT':
       return (async () => {
         const result = await loadTabResult(msg.tabId)
         return {
@@ -710,7 +854,7 @@ browser.runtime.onMessage.addListener((message: unknown, sender): Promise<unknow
         } satisfies TabScanPayload
       })()
 
-    case 'STACKSPECULA_SPA_CHANGED': {
+    case 'REVERT247_SPA_CHANGED': {
       const tabId = sender.tab?.id
       if (tabId === undefined) return Promise.resolve({ ok: false })
       return (async () => {
@@ -720,10 +864,10 @@ browser.runtime.onMessage.addListener((message: unknown, sender): Promise<unknow
       })()
     }
 
-    case 'STACKSPECULA_GET_SETTINGS':
+    case 'REVERT247_GET_SETTINGS':
       return loadSettings()
 
-    case 'STACKSPECULA_SET_SETTINGS':
+    case 'REVERT247_SET_SETTINGS':
       return saveSettings(msg.patch)
 
     default:

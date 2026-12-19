@@ -136,7 +136,7 @@
       "cookies": {
         "MANTIS_STRING_COOKIE": ""
       },
-      "html": ["Powered by <a[^>]+MantisBT", "mantisbt"],
+      "html": ["Powered by <a[^>]+MantisBT", "mantis_bug_file"],
       "implies": ["PHP"]
     },
     {

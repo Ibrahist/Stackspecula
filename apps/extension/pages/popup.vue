@@ -12,7 +12,7 @@
       <div class="flex items-center gap-2.5 min-w-0">
         <img
           src="/icons/logo.svg"
-          alt="Stackspecula logo"
+          alt="Revert247 logo"
           width="28"
           height="28"
           class="w-7 h-7 shrink-0"
@@ -20,7 +20,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="text-sm font-bold tracking-tight leading-none text-wnx-text">
-              Stackspecula
+              Revert247
             </span>
           </div>
           <p class="text-[11px] text-wnx-primary truncate font-mono-version max-w-[300px] mt-0.5">
@@ -646,8 +646,8 @@
 </template>
 
 <script setup lang="ts">
-import type { DetectedTechnology } from '@stackspecula/detector'
-import { FINGERPRINT_CATEGORIES, type CategoryId } from '@stackspecula/fingerprints'
+import type { DetectedTechnology } from '@revert247/detector'
+import { FINGERPRINT_CATEGORIES, type CategoryId } from '@revert247/fingerprints'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from '~/composables/useI18n'
@@ -856,7 +856,7 @@ function downloadExport(format: 'json' | 'csv' | 'md') {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `stackspecula-${host}.${format}`
+  link.download = `revert247-${host}.${format}`
   document.body.appendChild(link)
   link.click()
   link.remove()

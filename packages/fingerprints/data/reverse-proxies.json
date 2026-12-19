@@ -119,7 +119,7 @@
         "server": ["^BigIP$"]
       },
       "cookies": {
-        "BIGipServer": ""
+        "BIGipServer*": ""
       }
     },
     {
@@ -131,7 +131,8 @@
         "via": ["NS-CACHE"]
       },
       "cookies": {
-        "NSC_": ""
+        "NSC_": "",
+        "citrix_ns_id": ""
       }
     },
     {

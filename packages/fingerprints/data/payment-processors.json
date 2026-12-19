@@ -90,9 +90,9 @@
       "categories": ["payment-processors"],
       "website": "https://www.checkout.com",
       "icon": "checkoutcom.svg",
-      "scripts": ["cdn\\.checkout\\.com/js/framesv2\\.min\\.js"],
+      "scripts": ["cdn\\.checkout\\.com/js/framesv2\\.min\\.js", "cdn\\.checkout\\.com/js/"],
       "js": {
-        "Frames": "\\;confidence:60"
+        "Frames.init": ""
       }
     },
     {
@@ -110,8 +110,13 @@
       "categories": ["payment-processors"],
       "website": "https://www.apple.com/apple-pay/",
       "icon": "applepay.svg",
-      "scripts": ["applepay\\.cdn-apple\\.com/jsapi/"],
-      "html": ["apple-pay-button"]
+      "scripts": ["applepay\\.cdn-apple\\.com/jsapi/", "applepay\\.cdn-apple\\.com/"],
+      "html": ["apple-pay-button"],
+      "dom": {
+        "apple-pay-button": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Google Pay",

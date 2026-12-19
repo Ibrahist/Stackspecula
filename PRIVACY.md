@@ -1,17 +1,17 @@
 # Privacy Policy
 
-Stackspecula is built with a **local-first, zero-telemetry** privacy architecture that makes **zero network calls by default**.
+Revert247 is built with a **local-first, zero-telemetry** privacy architecture that makes **zero network calls by default**.
 
-## What Stackspecula Does Not Collect
+## What Revert247 Does Not Collect
 
-- **Zero telemetry or third-party calls:** Stackspecula never sends usage metrics, crash reports, page URLs, or scan results to Stackspecula or any external server.
+- **Zero telemetry or third-party calls:** Revert247 never sends usage metrics, crash reports, page URLs, or scan results to Revert247 or any external server.
 - **Zero remote assets:** All UI fonts (Quicksand WOFF2), icons, stylesheets, and fingerprint databases are bundled locally inside the extension package.
 - **Zero remote code execution:** Strict Manifest V3 CSP (`script-src 'self'; object-src 'self';`) forbids `eval()`, `new Function()`, and external scripts.
-- **Cookie names only:** When inspecting `document.cookie` or `Set-Cookie` headers, Stackspecula records only cookie **names** and immediately discards cookie values (session IDs, auth tokens, and CSRF tokens are never stored; custom cookie fingerprints therefore match cookie names only).
+- **Cookie names only:** When inspecting `document.cookie` or `Set-Cookie` headers, Revert247 records only cookie **names** and immediately discards cookie values (session IDs, auth tokens, and CSRF tokens are never stored; custom cookie fingerprints therefore match cookie names only).
 
 ## Opt-in Deep Probes
 
-Deep probes are **disabled by default**. When you explicitly enable them in **Options**, Stackspecula makes rate-limited (5-minute cooldown per origin) same-origin `GET /robots.txt` and `GET /wp-json` requests directly to the visited site with `credentials: 'omit'`. No data is sent to Stackspecula or any third-party host.
+Deep probes are **disabled by default**. When you explicitly enable them in **Options**, Revert247 makes rate-limited (5-minute cooldown per origin) same-origin `GET /robots.txt` and `GET /wp-json` requests directly to the visited site with `credentials: 'omit'`. No data is sent to Revert247 or any third-party host.
 
 ## Local & Session Storage
 
@@ -22,7 +22,7 @@ Deep probes are **disabled by default**. When you explicitly enable them in **Op
 
 | Permission                                 | Purpose                                                                                  | Scope                                              |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `activeTab`                                | Inspect the active website only when you open Stackspecula                               | Temporary, user-initiated                          |
+| `activeTab`                                | Inspect the active website only when you open Revert247                                  | Temporary, user-initiated                          |
 | `scripting`                                | Inject the content and main-world global reader on the active tab                        | Active tab only                                    |
 | `storage`                                  | Save local preferences (`storage.local`) and ephemeral per-tab state (`storage.session`) | Local device only; session state cleared on close  |
 | `webRequest`                               | Observe HTTP response headers and cookie names locally when host access is granted       | Local session storage; cleared on tab close/revoke |

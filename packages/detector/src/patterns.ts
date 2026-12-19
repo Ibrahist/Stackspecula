@@ -15,7 +15,7 @@ export interface PatternMatch {
 }
 
 /**
- * Parses a Stackspecula/Wappalyzer pattern string (`regex\;confidence:80\;version:\1`).
+ * Parses a Revert247/Wappalyzer pattern string (`regex\;confidence:80\;version:\1`).
  */
 export function parsePattern(rawPattern: string, defaultConfidence = 100): ParsedPattern {
   const parts = rawPattern.split('\\;')

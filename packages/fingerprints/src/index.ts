@@ -16,6 +16,7 @@ import ecommerce from '../data/ecommerce.json'
 import featureManagement from '../data/feature-management.json'
 import fontScripts from '../data/font-scripts.json'
 import formBuilders from '../data/form-builders.json'
+import geolocation from '../data/geolocation.json'
 import hosting from '../data/hosting.json'
 import iaas from '../data/iaas.json'
 import issueTrackers from '../data/issue-trackers.json'
@@ -23,6 +24,7 @@ import javascriptFrameworks from '../data/javascript-frameworks.json'
 import javascriptLibraries from '../data/javascript-libraries.json'
 import liveChat from '../data/live-chat.json'
 import loadBalancers from '../data/load-balancers.json'
+import maps from '../data/maps.json'
 import marketingAutomation from '../data/marketing-automation.json'
 import miscellaneous from '../data/miscellaneous.json'
 import mobileFrameworks from '../data/mobile-frameworks.json'
@@ -101,6 +103,8 @@ export const CATEGORY_FINGERPRINT_FILES: CategoryFingerprintFile[] = [
   loadBalancers as unknown as CategoryFingerprintFile,
   formBuilders as unknown as CategoryFingerprintFile,
   iaas as unknown as CategoryFingerprintFile,
+  geolocation as unknown as CategoryFingerprintFile,
+  maps as unknown as CategoryFingerprintFile,
   miscellaneous as unknown as CategoryFingerprintFile,
 ]
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-import { FINGERPRINT_CATEGORIES, type CategoryId } from '@stackspecula/fingerprints'
+import { FINGERPRINT_CATEGORIES, type CategoryId } from '@revert247/fingerprints'
 import { describe, expect, it } from 'vitest'
 import { translateKey } from '../src/i18n/translate.js'
 import { sortCategoriesForDisplay } from '../src/utils/categories.js'
@@ -35,7 +35,7 @@ describe('sortCategoriesForDisplay', () => {
     ])
   })
 
-  it('orders all 49 categories with tech-stack first followed by A-Z labels', () => {
+  it('orders all 51 categories with tech-stack first followed by A-Z labels', () => {
     const sorted = sortCategoriesForDisplay(
       FINGERPRINT_CATEGORIES,
       (id) => id,

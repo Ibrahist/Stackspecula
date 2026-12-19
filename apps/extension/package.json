@@ -1,5 +1,5 @@
 {
-  "name": "@stackspecula/extension",
+  "name": "@revert247/extension",
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
@@ -15,8 +15,8 @@
     "icons:generate": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
-    "@stackspecula/detector": "workspace:*",
-    "@stackspecula/fingerprints": "workspace:*",
+    "@revert247/detector": "workspace:*",
+    "@revert247/fingerprints": "workspace:*",
     "bootstrap-icons": "^1.13.2",
     "pinia": "^2.3.1",
     "webextension-polyfill": "^0.12.0"

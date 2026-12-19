@@ -7,7 +7,11 @@
       "categories": ["live-chat"],
       "website": "https://www.livechat.com",
       "icon": "livechat.svg",
-      "scripts": ["cdn\\.livechatinc\\.com/tracking\\.js"],
+      "scripts": ["cdn\\.livechatinc\\.com/tracking\\.js", "cdn\\.livechatinc\\.com/"],
+      "cookies": {
+        "__lc_cid": "",
+        "__lc_cst": ""
+      },
       "js": {
         "LiveChatWidget": ""
       }
@@ -67,9 +71,14 @@
       "categories": ["live-chat"],
       "website": "https://www.helpscout.com",
       "icon": "helpscout.svg",
-      "scripts": ["beacon-v2\\.helpscout\\.net"],
+      "scripts": ["beacon-v2\\.helpscout\\.net", "helpscout\\.net/"],
+      "dom": {
+        "#beacon-container": {
+          "exists": ""
+        }
+      },
       "js": {
-        "Beacon": ""
+        "Beacon": "\\;confidence:50"
       }
     },
     {
@@ -77,7 +86,12 @@
       "categories": ["live-chat"],
       "website": "https://www.chatwoot.com",
       "icon": "chatwoot.svg",
-      "scripts": ["/packs/js/sdk\\.js"],
+      "scripts": ["app\\.chatwoot\\.com/packs/js/sdk\\.js", "/packs/js/sdk\\.js\\;confidence:35"],
+      "dom": {
+        ".woot-widget-holder, .woot--bubble-holder": {
+          "exists": ""
+        }
+      },
       "js": {
         "$chatwoot": "",
         "chatwootSDK": ""

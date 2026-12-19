@@ -1,6 +1,6 @@
-# Contributing to Stackspecula
+# Contributing to Revert247
 
-Thank you for contributing to Stackspecula!
+Thank you for contributing to Revert247!
 
 ## Adding or Updating Fingerprints
 
@@ -43,7 +43,7 @@ Before reusing any external fingerprint list:
 2. Use the license-gated importer:
 
 ```bash
-pnpm --filter @stackspecula/fingerprints exec node scripts/import-fingerprints.mjs \
+pnpm --filter @revert247/fingerprints exec node scripts/import-fingerprints.mjs \
   --input path/to/source.json --license MIT --category cms --dry-run
 ```
 

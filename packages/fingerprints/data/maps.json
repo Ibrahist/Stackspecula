@@ -1,0 +1,193 @@
+{
+  "version": "1.0.0",
+  "category": "maps",
+  "technologies": [
+    {
+      "name": "Google Maps",
+      "categories": ["maps"],
+      "website": "https://maps.google.com",
+      "icon": "googlemaps.svg",
+      "scripts": ["maps\\.googleapis\\.com/maps/api/js", "maps\\.google\\.com/maps/api/js"],
+      "html": ["google\\.com/maps/embed", "maps\\.google\\.com/maps\\?"],
+      "dom": {
+        "iframe[src*=\"google.com/maps/embed\"], .gm-style": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "google.maps.Map": ""
+      }
+    },
+    {
+      "name": "Mapbox",
+      "categories": ["maps"],
+      "website": "https://www.mapbox.com",
+      "icon": "mapbox.svg",
+      "scripts": [
+        "api\\.mapbox\\.com/mapbox-gl-js/v([\\d.]+)/\\;version:\\1",
+        "api\\.mapbox\\.com/mapbox"
+      ],
+      "css": ["\\.mapboxgl-map"],
+      "dom": {
+        ".mapboxgl-map": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "mapboxgl.Map": ""
+      }
+    },
+    {
+      "name": "Leaflet",
+      "categories": ["maps", "javascript-libraries"],
+      "website": "https://leafletjs.com",
+      "icon": "leaflet.svg",
+      "scripts": [
+        "/leaflet(?:\\.min)?\\.js",
+        "unpkg\\.com/leaflet@([\\d.]+)\\;version:\\1",
+        "cdn\\.jsdelivr\\.net/npm/leaflet@([\\d.]+)\\;version:\\1"
+      ],
+      "css": ["\\.leaflet-container"],
+      "dom": {
+        ".leaflet-container": {
+          "exists": ""
+        }
+      },
+      "js": {
+        "L.map": ""
+      }
+    },
+    {
+      "name": "OpenStreetMap",
+      "categories": ["maps"],
+      "website": "https://www.openstreetmap.org",
+      "icon": "openstreetmap.svg",
+      "scripts": ["tile\\.openstreetmap\\.org/", "openstreetmap\\.org/export/embed\\.html"],
+      "html": ["openstreetmap\\.org/export/embed\\.html"]
+    },
+    {
+      "name": "MapLibre GL JS",
+      "categories": ["maps", "javascript-libraries"],
+      "website": "https://maplibre.org",
+      "icon": "maplibre.svg",
+      "scripts": ["maplibre-gl(?:\\.min)?\\.js", "unpkg\\.com/maplibre-gl@([\\d.]+)\\;version:\\1"],
+      "css": ["\\.maplibregl-map"],
+      "js": {
+        "maplibregl.Map": ""
+      }
+    },
+    {
+      "name": "OpenLayers",
+      "categories": ["maps", "javascript-libraries"],
+      "website": "https://openlayers.org",
+      "icon": "openlayers.svg",
+      "scripts": ["/ol(?:\\.min)?\\.js", "cdn\\.jsdelivr\\.net/npm/ol@([\\d.]+)\\;version:\\1"],
+      "css": ["\\.ol-viewport"],
+      "js": {
+        "ol.Map": ""
+      }
+    },
+    {
+      "name": "HERE Maps",
+      "categories": ["maps"],
+      "website": "https://www.here.com",
+      "icon": "here.svg",
+      "scripts": ["js\\.api\\.here\\.com/v3/"],
+      "js": {
+        "H.Map": ""
+      }
+    },
+    {
+      "name": "TomTom Maps",
+      "categories": ["maps"],
+      "website": "https://developer.tomtom.com",
+      "icon": "tomtom.svg",
+      "scripts": ["api\\.tomtom\\.com/maps-sdk-for-web/"],
+      "js": {
+        "tt.map": ""
+      }
+    },
+    {
+      "name": "ArcGIS Maps SDK",
+      "categories": ["maps"],
+      "website": "https://developers.arcgis.com",
+      "icon": "arcgis.svg",
+      "scripts": ["js\\.arcgis\\.com/([\\d.]+)/\\;version:\\1", "arcgis\\.com/sharing/"],
+      "css": ["\\.esri-view"]
+    },
+    {
+      "name": "Apple MapKit JS",
+      "categories": ["maps"],
+      "website": "https://developer.apple.com/maps/web/",
+      "icon": "apple.svg",
+      "scripts": ["cdn\\.apple-mapkit\\.com/mk/"],
+      "js": {
+        "mapkit.Map": ""
+      }
+    },
+    {
+      "name": "Bing Maps",
+      "categories": ["maps"],
+      "website": "https://www.bingmapsportal.com",
+      "icon": "bingmaps.svg",
+      "scripts": ["bing\\.com/api/maps/mapcontrol", "dev\\.virtualearth\\.net/"],
+      "js": {
+        "Microsoft.Maps.Map": ""
+      }
+    },
+    {
+      "name": "Yandex Maps",
+      "categories": ["maps"],
+      "website": "https://yandex.com/maps-api",
+      "icon": "yandex.svg",
+      "scripts": ["api-maps\\.yandex\\.ru/"],
+      "js": {
+        "ymaps.Map": ""
+      }
+    },
+    {
+      "name": "CesiumJS",
+      "categories": ["maps", "javascript-libraries"],
+      "website": "https://cesium.com",
+      "icon": "cesium.svg",
+      "scripts": [
+        "cesium\\.com/downloads/cesiumjs/releases/([\\d.]+)/\\;version:\\1",
+        "/Cesium\\.js"
+      ],
+      "css": ["\\.cesium-viewer"],
+      "js": {
+        "Cesium.Viewer": ""
+      }
+    },
+    {
+      "name": "CARTO",
+      "categories": ["maps"],
+      "website": "https://carto.com",
+      "icon": "carto.svg",
+      "scripts": ["libs\\.cartocdn\\.com/", "carto\\.com/api/"],
+      "js": {
+        "carto": ""
+      }
+    },
+    {
+      "name": "MapTiler",
+      "categories": ["maps"],
+      "website": "https://www.maptiler.com",
+      "icon": "maptiler.svg",
+      "scripts": ["cdn\\.maptiler\\.com/maptiler-sdk-js/", "api\\.maptiler\\.com/maps/"],
+      "js": {
+        "maptilersdk": ""
+      }
+    },
+    {
+      "name": "Deck.gl",
+      "categories": ["maps", "javascript-libraries"],
+      "website": "https://deck.gl",
+      "icon": "deckgl.svg",
+      "scripts": ["unpkg\\.com/deck\\.gl", "cdn\\.jsdelivr\\.net/npm/deck\\.gl"],
+      "js": {
+        "deck.DeckGL": ""
+      }
+    }
+  ]
+}

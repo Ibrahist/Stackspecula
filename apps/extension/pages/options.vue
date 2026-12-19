@@ -6,8 +6,8 @@
       class="wnx-ext-header sticky top-0 z-30 w-full border-b border-wnx-border bg-white/95 backdrop-blur-md px-4 sm:px-6 py-3 flex items-center justify-between gap-3"
     >
       <div class="flex items-center gap-2.5">
-        <img src="/icons/logo.svg" alt="Stackspecula logo" width="30" height="30" class="w-7 h-7" />
-        <span class="text-base font-bold tracking-tight text-wnx-text">Stackspecula</span>
+        <img src="/icons/logo.svg" alt="Revert247 logo" width="30" height="30" class="w-7 h-7" />
+        <span class="text-base font-bold tracking-tight text-wnx-text">Revert247</span>
       </div>
       <div class="flex items-center gap-2">
         <button
@@ -297,7 +297,7 @@
 </template>
 
 <script setup lang="ts">
-import { FINGERPRINT_CATEGORIES, type CategoryId } from '@stackspecula/fingerprints'
+import { FINGERPRINT_CATEGORIES, type CategoryId } from '@revert247/fingerprints'
 import { computed, ref } from 'vue'
 import { useI18n } from '~/composables/useI18n'
 import { useScrollReveal } from '~/composables/useScrollReveal'

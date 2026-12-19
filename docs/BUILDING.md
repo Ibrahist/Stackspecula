@@ -1,6 +1,6 @@
 # Reproducible Build Instructions
 
-These instructions describe how to reproduce the exact Chrome, Brave, Edge, and Firefox Stackspecula extension packages from source (including for Firefox Add-ons / AMO source-code review).
+These instructions describe how to reproduce the exact Chrome, Brave, Edge, and Firefox Revert247 extension packages from source (including for Firefox Add-ons / AMO source-code review).
 
 ## Build Environment
 
@@ -10,11 +10,11 @@ These instructions describe how to reproduce the exact Chrome, Brave, Edge, and 
 
 ## Steps to Reproduce
 
-1. Unpack the source archive (`stackspecula-source-v<version>.zip`) or check out the release tag:
+1. Unpack the source archive (`revert247-source-v<version>.zip`) or check out the release tag:
 
 ```bash
-git clone https://github.com/Ibrahist/Stackspecula.git
-cd Stackspecula
+git clone https://github.com/Ibrahist/Revert247.git
+cd Revert247
 git checkout v0.1.1
 ```
 
@@ -37,13 +37,13 @@ pnpm test:coverage
 4. Generate browser extension bundles and deterministic `.zip` archives:
 
 ```bash
-pnpm --filter @stackspecula/extension exec node scripts/build-extension.mjs --all --zip
+pnpm --filter @revert247/extension exec node scripts/build-extension.mjs --all --zip
 pnpm check:manifest
 pnpm check:budget
 pnpm check:privacy
 ```
 
 5. Resulting artifacts:
-   - `dist/chrome/` & `dist/zips/stackspecula-chrome-v0.1.1.zip`
-   - `dist/edge/` & `dist/zips/stackspecula-edge-v0.1.1.zip`
-   - `dist/firefox/` & `dist/zips/stackspecula-firefox-v0.1.1.zip`
+   - `dist/chrome/` & `dist/zips/revert247-chrome-v0.1.1.zip`
+   - `dist/edge/` & `dist/zips/revert247-edge-v0.1.1.zip`
+   - `dist/firefox/` & `dist/zips/revert247-firefox-v0.1.1.zip`

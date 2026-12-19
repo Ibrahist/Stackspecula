@@ -16,7 +16,7 @@ export default defineNuxtConfig({
     baseURL: './',
     buildAssetsDir: 'assets/',
     head: {
-      title: 'Stackspecula — Website Technology Detector',
+      title: 'Revert247 — Website Technology Detector',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },

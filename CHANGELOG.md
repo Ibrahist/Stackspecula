@@ -1,21 +1,21 @@
 # Changelog
 
-All notable changes to **Stackspecula** are documented in this file.
+All notable changes to **Revert247** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - 2026-12-16
+## [1.0.0] - 2026-12-19
 
 ### Added
 
-- **Stackspecula identity & icon:** Rebranded the entire extension, workspace packages, documentation, and store assets to **Stackspecula** with the blue Code Sight icon (`16px`, `32px`, `48px`, `128px`, and SVG).
-- **40 detection categories & 673 built-in signatures:** Full-stack profiling across Tech Stack, Advertising, Analytics, Authentication, Blogs, Caching, CDN, CMS, Cookie Compliance, Customer Data Platform, Databases, Ecommerce, Feature Management, Font Scripts, Hosting, Issue Trackers, JavaScript Frameworks, JavaScript Libraries, Live Chat, Marketing Automation, Miscellaneous (including Java, C#, C++, and Ruby ecosystems), Operating Systems, PaaS, Page Builders, Payment Processors, Performance, Primary Colors, Primary Fonts, Programming Languages, Reverse Proxies, RUM, Search Engines, Security, Static Site Generators, Tag Managers, UI Frameworks, Video Players, Web Frameworks, Web Servers, and WordPress Plugins.
-- **Automatic background scanning & pinned badge counts:** Enabled HTTP/HTTPS `host_permissions` (`http://*/*`, `https://*/*`) and automatic background scanning on `tabs.onUpdated`, `tabs.onActivated`, `runtime.onInstalled`, and `runtime.onStartup` across Chrome, Brave, Edge, and Firefox so the detected technology count appears on the pinned toolbar icon without clicking.
-- **Clean extension-only popup controls:** Dedicated `760px` two-column masonry popup ordered with **Tech Stack** first followed alphabetically (A–Z), **Dark / Light** theme switcher, per-site **On/Off for this site** toggle, live search, JSON/CSV/Markdown/Copy exports, **377 self-hosted React Icons**, percentage-free cards, and bottom **"You want to contribute/donate?"** GitHub link.
-- **High-accuracy detection engine & collectors across all 40 categories:**
-  - Production **React 18/19** (`__reactContainer$` / `__reactFiber$`) and **Vue 3** (`__vue_app__`) mount-root detection in the main-world probe.
-  - Stylesheet URLs included alongside script and request URLs during resource matching, plus `img[src]`, `video`/`source`, `link[rel*="icon"]`, `form[action]`, mid-page inline `<script>` sampling, `document.body` CSS custom properties, Navigation Timing `nextHopProtocol` (HTTP/3), multi-element DOM rule inspection, and same-origin `xmlhttprequest` response headers & cookies.
-  - Strengthened 204+ technology fingerprints across all 37 categories and tightened false-positive rules (`Fastly`, `Go`, `Elixir`, `Jitsu`, `Snowplow`, `Ping Identity`, `Quantcast Choice`, `Tailwind CSS` vs `Bootstrap 5`, `Fontisto`, `PlanetScale`).
+- **51 detection categories & 849 built-in signatures:** Full-stack profiling across Tech Stack, A/B Testing, Advertising, Analytics, Authentication, Blogs, Caching, CDN, CMS, Cookie Compliance, Customer Data Platform, Databases, Development, Digital Asset Management, Ecommerce, Feature Management, Font Scripts, Form Builders, Geolocation, Hosting, IaaS, Issue Trackers, JavaScript Frameworks, JavaScript Libraries, Live Chat, Load Balancers, Maps, Marketing Automation, Miscellaneous (including Java, C#, C++, and Ruby ecosystems), Mobile Frameworks, Operating Systems, PaaS, Page Builders, Payment Processors, Performance, Personalization, Primary Colors, Primary Fonts, Programming Languages, Reverse Proxies, RUM, Search Engines, Security, Static Site Generators, Surveys, Tag Managers, UI Frameworks, Video Players, Web Frameworks, Web Servers, and WordPress Plugins.
+- **Automatic background scanning, async refresh & pinned badge counts:** Enabled HTTP/HTTPS `host_permissions` (`http://*/*`, `https://*/*`) and automatic background scanning on `tabs.onUpdated`, `tabs.onActivated`, `runtime.onInstalled`, and `runtime.onStartup` across Chrome, Brave, Edge, and Firefox, with automatic stale-cache invalidation and debounced refresh when async/GTM scripts finish loading.
+- **Clean extension-only popup controls:** Dedicated `760px` two-column masonry popup ordered with **Tech Stack** first followed alphabetically (A–Z), **Dark / Light** theme switcher, per-site **On/Off for this site** toggle, live search, JSON/CSV/Markdown/Copy exports, **419 self-hosted React Icons**, percentage-free cards, and bottom **"You want to contribute/donate?"** GitHub link.
+- **High-accuracy detection engine & collectors across all 51 categories:**
+  - Wildcard & dotted cookie/header prefix matching (`BIGipServer*`, `_pk_id.*`, `_hp2_id.*`, `_sp_id.*`, `ab.storage.*`, `_shopify_*`, `woocommerce_*`) and wildcard main-world JS global probes (`webpackChunk*`, `webpackJsonp*`, `__sveltekit_*`).
+  - Production **React 18/19** (`__reactContainer$` / `__reactFiber$` / devtools hook), **Vue 3** (`__vue_app__` / `__VUE__`), and **Next.js App Router** (`__NEXT_RSC__`) mount detection in the main-world probe.
+  - Responsive & lazy asset URL extraction (`img[srcset]`, `source[srcset]`, `img[data-src]`, `img[data-srcset]`, `video[poster]`, `iframe[data-src]`, `embed[src]`, `object[data]`, `link[rel="manifest"]`, and `@font-face` `src` URLs), Navigation Timing `nextHopProtocol` (HTTP/3), prioritized inline `<script>` & `<body>` sampling on large pages, and 55+ same-origin XHR/fetch tech header prefixes.
+  - Hardened multi-signal rules and false-positive elimination across all 51 categories (`Eleventy`, `Meilisearch`, `NitroPack`, `MantisBT`, `Apache Struts`, `Shopware`, `Vercel Speed Insights`, `Brightcove`, `Wt`, `Commanders Act`, `Hotjar`, `Tailwind CSS` vs `Bootstrap 5`, `Fastly`, `Go`, `Elixir`, `Jitsu`, `Snowplow`, `Ping Identity`, `Quantcast Choice`, `Fontisto`, `PlanetScale`).
 
-[1.0.0]: https://github.com/Ibrahist/Stackspecula/releases/tag/v1.0.0
+[1.0.0]: https://github.com/Ibrahist/Revert247/releases/tag/v1.0.0

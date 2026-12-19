@@ -70,6 +70,12 @@
       "website": "https://bricksbuilder.io",
       "icon": "bricks.svg",
       "html": ["class=\"[^\"]*brxe-section", "/themes/bricks/"],
+      "scripts": ["/wp-content/themes/bricks/"],
+      "dom": {
+        ".brxe-section": {
+          "exists": ""
+        }
+      },
       "implies": ["WordPress"]
     },
     {
@@ -78,6 +84,12 @@
       "website": "https://oxygenbuilder.com",
       "icon": "oxygen.svg",
       "html": ["class=\"[^\"]*ct-section", "/plugins/oxygen/"],
+      "scripts": ["/wp-content/plugins/oxygen/"],
+      "dom": {
+        ".ct-section": {
+          "exists": ""
+        }
+      },
       "implies": ["WordPress"]
     },
     {
@@ -85,7 +97,13 @@
       "categories": ["page-builders", "wordpress-plugins"],
       "website": "https://www.brizy.io",
       "icon": "brizy.svg",
-      "html": ["class=\"[^\"]*brz-section", "/plugins/brizy/"]
+      "html": ["class=\"[^\"]*brz-section", "/plugins/brizy/"],
+      "scripts": ["/wp-content/plugins/brizy/"],
+      "dom": {
+        ".brz-section": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "Framer",
@@ -146,7 +164,13 @@
       "categories": ["page-builders"],
       "website": "https://getshogun.com",
       "icon": "shogun.svg",
-      "html": ["class=\"[^\"]*shogun-root", "getshogun\\.com/"]
+      "html": ["class=\"[^\"]*shogun-root", "getshogun\\.com/"],
+      "scripts": ["getshogun\\.com/"],
+      "dom": {
+        ".shogun-root": {
+          "exists": ""
+        }
+      }
     },
     {
       "name": "GemPages",
@@ -154,6 +178,7 @@
       "website": "https://gempages.net",
       "icon": "gempages.svg",
       "html": ["gempages\\.net/", "class=\"[^\"]*gf_"],
+      "scripts": ["gempages\\.net/"],
       "implies": ["Shopify"]
     },
     {
@@ -161,8 +186,13 @@
       "categories": ["page-builders"],
       "website": "https://pagefly.io",
       "icon": "pagefly.svg",
-      "html": ["__pf=", "data-pf-type"],
+      "html": ["__pagefly", "data-pf-type"],
       "scripts": ["cdn\\.pagefly\\.io/"],
+      "dom": {
+        "[data-pf-type]": {
+          "exists": ""
+        }
+      },
       "implies": ["Shopify"]
     }
   ]
